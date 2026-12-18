@@ -76,7 +76,22 @@ python make_share_report.py
 Paper و دموی زنده به‌طور پیش‌فرض روی preset **`javid`** (قوانین کامل + امتیاز ۲۴تایی + R:R≥۲٫۵) اجرا می‌شوند.  
 `paper_journal.py` ژورنال سیگنال/نتیجه و گیت آمادگی فاز ۲ را می‌سازد — **Train مدل ML نداریم**.  
 `demo_trader.py` حساب **Demo مجازی** می‌سازد (۱۰٬۰۰۰ USDT، ریسک ۱٪، کارمزد/اسلیپیج) بدون API صرافی و بدون دور زدن گیت‌ها.  
-مسیر: Paper → Demo مجازی → (بعد از `phase2_ready`) Testnet → Live.  
+مسیر: Paper → Demo مجازی → (بعد از `phase2_ready`) **Futures Testnet** → Live.
+
+### Binance Futures Testnet
+
+1. در [testnet.binancefuture.com](https://testnet.binancefuture.com/) حساب تست بساز و API Key بگیر  
+2. محیطی:
+
+```bash
+set BINANCE_TESTNET_API_KEY=...
+set BINANCE_TESTNET_API_SECRET=...
+set ENABLE_TESTNET_ORDERS=1
+python testnet_trader.py --status
+python testnet_trader.py --symbol BTCUSDT --live
+```
+
+بدون `ENABLE_TESTNET_ORDERS=1` فقط dry-run است. Mainnet عمداً پشتیبانی نمی‌شود.  
 هشدار تلگرام اختیاری (گروه مشترک تیم):
 
 1. با [@BotFather](https://t.me/BotFather) یک بات بساز و `TELEGRAM_BOT_TOKEN` بگیر  

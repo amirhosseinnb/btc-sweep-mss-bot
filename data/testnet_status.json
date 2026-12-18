@@ -1,0 +1,16 @@
+{
+  "network": "binance_futures_testnet",
+  "base_url": "https://testnet.binancefuture.com",
+  "credentials_present": false,
+  "orders_enabled": false,
+  "note_fa": "کلید Testnet یا فلگ ENABLE_TESTNET_ORDERS هنوز فعال نیست",
+  "updated_at": {
+    "gregorian": "2026-12-18 11:33",
+    "jalali": "1405/09/27 11:33",
+    "label": "2026-12-18 11:33 · 1405/09/27 11:33"
+  },
+  "preset": "javid",
+  "risk_per_trade": 0.01,
+  "leverage": 1,
+  "symbol": "BTCUSDT"
+}

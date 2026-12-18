@@ -13,6 +13,8 @@ on:
       - "paper_trader.py"
       - "paper_journal.py"
       - "demo_trader.py"
+      - "binance_testnet.py"
+      - "testnet_trader.py"
       - "live_diagnostics.py"
       - "build_performance_json.py"
       - "scoring.py"
@@ -69,10 +71,21 @@ jobs:
       - name: Sync virtual Demo account
         run: python demo_trader.py --days 400 --no-resolve
 
+      - name: Refresh Testnet status (no live orders in CI)
+        env:
+          BINANCE_TESTNET_API_KEY: ${{ secrets.BINANCE_TESTNET_API_KEY }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.BINANCE_TESTNET_API_SECRET }}
+          # Never enable order placement from GitHub Actions by default.
+          ENABLE_TESTNET_ORDERS: "0"
+        run: python testnet_trader.py --status
+
       - name: Refresh live snapshot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BINANCE_TESTNET_API_KEY: ${{ secrets.BINANCE_TESTNET_API_KEY }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.BINANCE_TESTNET_API_SECRET }}
+          ENABLE_TESTNET_ORDERS: "0"
         run: python update_live_site.py
 
       - name: Rebuild performance + readiness report
@@ -88,6 +101,8 @@ jobs:
             docs/paper_readiness.json share/paper_readiness.json \
             docs/paper_journal.json share/paper_journal.json \
             docs/demo_account.json share/demo_account.json \
+            docs/testnet_status.json share/testnet_status.json \
+            data/testnet_status.json data/testnet_orders.csv data/testnet_state.json \
             data/paper_signals.csv data/paper_checks.csv \
             data/paper_outcomes.json data/paper_readiness.json \
             data/demo_account.json data/demo_equity.json data/demo_trades.csv \

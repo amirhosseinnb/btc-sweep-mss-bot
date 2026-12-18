@@ -237,8 +237,9 @@ def build() -> dict:
             {"id": "paper", "title_fa": "Paper فقط‌خواندنی (قوانین کامل)", "status": "done", "code": "paper_trader.py"},
             {"id": "journal", "title_fa": "ژورنال Paper + آمادگی فاز ۲", "status": "done", "code": "paper_journal.py"},
             {"id": "demo_virtual", "title_fa": "حساب Demo مجازی (بدون صرافی)", "status": "done", "code": "demo_trader.py"},
+            {"id": "testnet", "title_fa": "Binance Futures Testnet", "status": "done", "code": "testnet_trader.py"},
             {"id": "report", "title_fa": "گزارش بازارها + شمسی در UI", "status": "done", "code": "performance.json"},
-            {"id": "live_orders", "title_fa": "سفارش واقعی / Testnet", "status": "phase2", "code": "عمداً خاموش تا phase2_ready"},
+            {"id": "live_orders", "title_fa": "Mainnet / پول واقعی", "status": "phase2", "code": "عمداً خاموش"},
         ],
     }
 

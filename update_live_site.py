@@ -21,6 +21,7 @@ from live_diagnostics import (
 )
 from demo_trader import load_demo_account, sync_demo_account
 from notify_telegram import maybe_notify_paper_signal
+from testnet_trader import write_status as write_testnet_status
 from paper_journal import OUTCOMES_PATH, READINESS_PATH
 from paper_trader import (
     already_logged,
@@ -174,11 +175,21 @@ def build_snapshot(
     except Exception:
         demo_account = load_demo_account()
 
+    try:
+        testnet = write_testnet_status({"symbol": symbol})
+    except Exception as exc:  # noqa: BLE001
+        testnet = {
+            "network": "binance_futures_testnet",
+            "orders_enabled": False,
+            "error": str(exc)[:200],
+            "note_fa": "وضعیت Testnet در دسترس نیست",
+        }
+
     return {
         "status": "online",
-        "mode": "read_only_paper_demo",
+        "mode": "paper_demo_testnet_ready",
         "connected_to_market": True,
-        "orders_enabled": False,
+        "orders_enabled": bool(testnet.get("orders_enabled")),
         "preset": preset,
         "symbol": symbol,
         "timeframe": timeframe,
@@ -204,8 +215,13 @@ def build_snapshot(
         "paper_journal": journal,
         "readiness": readiness,
         "demo_account": demo_account,
+        "testnet": testnet,
         "telegram_notify": notify_status,
-        "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. حساب Demo مجازی است و Testnet خاموش مانده.",
+        "note_fa": (
+            "سفارش فقط در صورت فعال‌بودن Futures Testnet؛ mainnet و پول واقعی خاموش است."
+            if testnet.get("orders_enabled")
+            else "Paper + Demo مجازی فعال‌اند؛ Testnet تا گذاشتن کلید و ENABLE_TESTNET_ORDERS خاموش است."
+        ),
     }
 
 

@@ -1,8 +1,8 @@
 {
   "generated_at": {
-    "gregorian": "2026-12-18 11:28",
-    "jalali": "1405/09/27 11:28",
-    "label": "2026-12-18 11:28 · 1405/09/27 11:28"
+    "gregorian": "2026-12-18 11:34",
+    "jalali": "1405/09/27 11:34",
+    "label": "2026-12-18 11:34 · 1405/09/27 11:34"
   },
   "generated_note_fa": "گزارش بک‌تست آفلاین با کارمزد/اسلیپیج/ریسک؛ سفارش واقعی نیست.",
   "phase1_status": "complete_read_only",
@@ -9138,7 +9138,7 @@
     ]
   },
   "paper_outcomes": {
-    "updated_at_utc": "2026-12-18T11:28:04.128012+00:00",
+    "updated_at_utc": "2026-12-18T11:34:04.102035+00:00",
     "n_signals": 41,
     "n_closed": 41,
     "n_open": 0,
@@ -14199,9 +14199,9 @@
   },
   "readiness": {
     "updated_at": {
-      "gregorian": "2026-12-18 11:28",
-      "jalali": "1405/09/27 11:28",
-      "label": "2026-12-18 11:28 · 1405/09/27 11:28"
+      "gregorian": "2026-12-18 11:34",
+      "jalali": "1405/09/27 11:34",
+      "label": "2026-12-18 11:34 · 1405/09/27 11:34"
     },
     "phase2_ready": true,
     "progress_overall": 1.0,
@@ -14247,7 +14247,7 @@
       }
     ],
     "paper": {
-      "updated_at_utc": "2026-12-18T11:28:04.128012+00:00",
+      "updated_at_utc": "2026-12-18T11:34:04.102035+00:00",
       "n_signals": 41,
       "n_closed": 41,
       "n_open": 0,
@@ -14361,6 +14361,12 @@
       "code": "demo_trader.py"
     },
     {
+      "id": "testnet",
+      "title_fa": "Binance Futures Testnet",
+      "status": "done",
+      "code": "testnet_trader.py"
+    },
+    {
       "id": "report",
       "title_fa": "گزارش بازارها + شمسی در UI",
       "status": "done",
@@ -14368,9 +14374,9 @@
     },
     {
       "id": "live_orders",
-      "title_fa": "سفارش واقعی / Testnet",
+      "title_fa": "Mainnet / پول واقعی",
       "status": "phase2",
-      "code": "عمداً خاموش تا phase2_ready"
+      "code": "عمداً خاموش"
     }
   ]
 }

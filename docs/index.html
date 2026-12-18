@@ -1055,6 +1055,13 @@
         </div>
       </div>
 
+      <div class="demo-panel" id="testnetPanel">
+        <h3>Binance Futures Testnet</h3>
+        <p class="demo-note" id="testnetLead">در حال بارگذاری وضعیت Testnet…</p>
+        <div class="warn-banner" id="testnetWarn">Mainnet خاموش است — فقط Testnet.</div>
+        <div class="demo-kpis" id="testnetKpis"></div>
+      </div>
+
       <h3 class="sec-title" style="font-size:1.2rem; margin-top:28px">ژورنال Paper</h3>
       <p class="sec-lead">سیگنال‌های ثبت‌شده با نتیجهٔ فرضی SL/TP — آمار live و seed جدا.</p>
       <div class="split-stats" id="journalSplitStats"></div>
@@ -2010,6 +2017,30 @@
         '<path d="' + ddPath + '" fill="none" stroke="#ff6b6b" stroke-width="1.4" opacity="0.85" />';
     }
 
+    function renderTestnet(tn) {
+      const lead = document.getElementById('testnetLead');
+      const warn = document.getElementById('testnetWarn');
+      const kpis = document.getElementById('testnetKpis');
+      if (!lead || !kpis) return;
+      if (!tn) {
+        lead.textContent = 'وضعیت Testnet هنوز نیست.';
+        kpis.innerHTML = '';
+        return;
+      }
+      lead.textContent = tn.note_fa || 'Futures Testnet';
+      if (warn) {
+        warn.textContent = tn.orders_enabled
+          ? 'سفارش Testnet مسلح است — هنوز mainnet نیست.'
+          : 'برای سفارش: کلید Testnet + ENABLE_TESTNET_ORDERS=1';
+      }
+      const bal = tn.usdt_balance != null ? fmtNum(tn.usdt_balance, 2) : '—';
+      kpis.innerHTML =
+        '<div class="kpi"><span>شبکه</span><b>Testnet</b></div>' +
+        '<div class="kpi"><span>کلید</span><b>' + (tn.credentials_present ? 'هست' : 'نیست') + '</b></div>' +
+        '<div class="kpi"><span>سفارش</span><b>' + (tn.orders_enabled ? 'مسلح' : 'خاموش') + '</b></div>' +
+        '<div class="kpi"><span>موجودی USDT</span><b class="mono">' + bal + '</b></div>';
+    }
+
     function renderDemoAccount(demo, readiness) {
       const lead = document.getElementById('demoLead');
       const warn = document.getElementById('demoWarn');
@@ -2087,6 +2118,7 @@
         if (data.readiness) renderReadiness(data.readiness);
         if (data.paper_journal) renderJournal(data.paper_journal);
         renderDemoAccount(data.demo_account || null, data.readiness || null);
+        renderTestnet(data.testnet || null);
         renderNoTrade(data.no_trade || null);
         if (data.active_signal) {
           const s = data.active_signal;

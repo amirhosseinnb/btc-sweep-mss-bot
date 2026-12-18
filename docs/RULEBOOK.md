@@ -94,6 +94,22 @@ Paper/Demo برای خروج از معامله همان مدیریت javid را 
 python demo_trader.py --days 400
 ```
 
-## خارج از فاز ۱ (عمدی)
+## فاز ۲ — Binance Futures Testnet
 
-Binance Futures Testnet / سفارش واقعی — فقط بعد از `phase2_ready`: Paper → Demo مجازی → Testnet → Live.
+فقط Testnet (نه mainnet):
+
+```bash
+# کلید از https://testnet.binancefuture.com/
+set BINANCE_TESTNET_API_KEY=...
+set BINANCE_TESTNET_API_SECRET=...
+set ENABLE_TESTNET_ORDERS=1
+python testnet_trader.py --status
+python testnet_trader.py --symbol BTCUSDT          # dry-run
+python testnet_trader.py --symbol BTCUSDT --live  # سفارش واقعی Testnet
+```
+
+کد: `binance_testnet.py` · `testnet_trader.py` — اهرم ۱×، ریسک ۱٪، قفل سخت روی host تست.
+
+## خارج از این مرحله
+
+Mainnet / پول واقعی — عمداً خاموش تا پایداری Testnet.

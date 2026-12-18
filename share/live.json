@@ -1,16 +1,16 @@
 {
   "status": "online",
-  "mode": "read_only_paper_demo",
+  "mode": "paper_demo_testnet_ready",
   "connected_to_market": true,
   "orders_enabled": false,
   "preset": "javid",
   "symbol": "BTCUSDT",
   "timeframe": "4h",
   "timezone": "America/New_York",
-  "updated_at_utc": "2026-12-18T11:28:20.522816+00:00",
-  "updated_at_gregorian": "2026-12-18 11:28",
-  "updated_at_jalali": "1405/09/27 11:28",
-  "mark_price": 44570.45,
+  "updated_at_utc": "2026-12-18T11:33:46.416291+00:00",
+  "updated_at_gregorian": "2026-12-18 11:33",
+  "updated_at_jalali": "1405/09/27 11:33",
+  "mark_price": 44517.22,
   "last_closed_bar": "2026-12-17T23:00:00-05:00",
   "last_closed_bar_gregorian": "2026-12-17 23:00",
   "last_closed_bar_jalali": "1405/09/26 23:00",
@@ -5736,9 +5736,9 @@
     "slippage_bps": 2.0,
     "spread_bps": 2.0,
     "updated_at": {
-      "gregorian": "2026-12-18 11:28",
-      "jalali": "1405/09/27 11:28",
-      "label": "2026-12-18 11:28 · 1405/09/27 11:28"
+      "gregorian": "2026-12-18 11:33",
+      "jalali": "1405/09/27 11:33",
+      "label": "2026-12-18 11:33 · 1405/09/27 11:33"
     },
     "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
     "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
@@ -6244,6 +6244,22 @@
       }
     ]
   },
+  "testnet": {
+    "network": "binance_futures_testnet",
+    "base_url": "https://testnet.binancefuture.com",
+    "credentials_present": false,
+    "orders_enabled": false,
+    "note_fa": "کلید Testnet یا فلگ ENABLE_TESTNET_ORDERS هنوز فعال نیست",
+    "updated_at": {
+      "gregorian": "2026-12-18 11:33",
+      "jalali": "1405/09/27 11:33",
+      "label": "2026-12-18 11:33 · 1405/09/27 11:33"
+    },
+    "preset": "javid",
+    "risk_per_trade": 0.01,
+    "leverage": 1,
+    "symbol": "BTCUSDT"
+  },
   "telegram_notify": null,
-  "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. حساب Demo مجازی است و Testnet خاموش مانده."
+  "note_fa": "Paper + Demo مجازی فعال‌اند؛ Testnet تا گذاشتن کلید و ENABLE_TESTNET_ORDERS خاموش است."
 }
