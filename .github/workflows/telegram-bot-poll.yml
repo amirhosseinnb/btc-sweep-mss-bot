@@ -2,8 +2,8 @@ name: Telegram command bot poll
 
 on:
   schedule:
-    # Every 5 minutes — answers /help /status /rules /sfp /site in the group
-    - cron: "*/5 * * * *"
+    # Every 2 minutes — commands + @mention / reply free-text Q&A
+    - cron: "*/2 * * * *"
   workflow_dispatch:
     inputs:
       announce:

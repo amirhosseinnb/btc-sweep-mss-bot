@@ -1,14 +1,12 @@
 """
-AJV Telegram command bot (group Q&A phase 1).
+AJV Telegram group assistant.
 
-Listens with getUpdates polling and answers fixed commands:
-  /help /status /demo /rules /sfp /site
+Phase 1: slash commands (/help /status /demo /rules /sfp /site)
+Phase 2: free-text Q&A when the bot is @mentioned or replied to.
 
 Requires:
   TELEGRAM_BOT_TOKEN
   TELEGRAM_CHAT_ID   (only this chat is answered)
-
-Designed for short CI/local polls — not a forever process unless --loop.
 """
 
 from __future__ import annotations
@@ -16,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +27,7 @@ from notify_telegram import (
     _clean_chat_id,
     format_demo_daily_report,
     format_help,
+    format_project_briefing,
     format_rules_brief,
     format_sfp_briefing,
     format_site,
@@ -69,14 +69,70 @@ def _save_offset(offset: int) -> None:
     )
 
 
+def get_bot_identity(token: str) -> dict:
+    me = (_api(token, "getMe").get("result") or {})
+    return {
+        "id": me.get("id"),
+        "username": (me.get("username") or "").lower(),
+    }
+
+
 def _parse_command(text: str) -> str | None:
     raw = (text or "").strip()
     if not raw.startswith("/"):
         return None
     first = raw.split()[0]
-    # /status@MyBot -> status
     cmd = first[1:].split("@", 1)[0].lower().strip()
     return cmd or None
+
+
+def _normalize(text: str) -> str:
+    t = (text or "").lower()
+    t = t.replace("ي", "ی").replace("ك", "ک")
+    t = re.sub(r"[@/\\|_+\-]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+def _is_addressed_to_bot(msg: dict, bot: dict) -> bool:
+    """True if message mentions the bot or replies to a bot message."""
+    bot_id = bot.get("id")
+    bot_user = (bot.get("username") or "").lower()
+    text = msg.get("text") or ""
+
+    # Reply to bot
+    reply = msg.get("reply_to_message") or {}
+    reply_from = reply.get("from") or {}
+    if bot_id is not None and reply_from.get("id") == bot_id:
+        return True
+    if bot_user and (reply_from.get("username") or "").lower() == bot_user:
+        return True
+
+    # @mention in entities
+    for ent in msg.get("entities") or []:
+        if ent.get("type") not in {"mention", "text_mention"}:
+            continue
+        if ent.get("type") == "text_mention":
+            user = ent.get("user") or {}
+            if bot_id is not None and user.get("id") == bot_id:
+                return True
+            continue
+        offset = int(ent.get("offset") or 0)
+        length = int(ent.get("length") or 0)
+        chunk = text[offset : offset + length].lstrip("@").lower()
+        if bot_user and chunk == bot_user:
+            return True
+
+    # Fallback plain @username
+    if bot_user and f"@{bot_user}" in text.lower():
+        return True
+    return False
+
+
+def _strip_mention(text: str, bot_username: str) -> str:
+    if not bot_username:
+        return text
+    return re.sub(rf"@{re.escape(bot_username)}", " ", text, flags=re.IGNORECASE).strip()
 
 
 def _answer_for_command(cmd: str) -> str | None:
@@ -85,10 +141,7 @@ def _answer_for_command(cmd: str) -> str | None:
 
     if cmd in {"help", "start", "commands", "دستورات"}:
         return format_help()
-    if cmd in {"status", "وضعیت"}:
-        # Compact status = demo daily report
-        return format_demo_daily_report(account=account, readiness=readiness)
-    if cmd in {"demo", "دمو"}:
+    if cmd in {"status", "وضعیت", "demo", "دمو"}:
         return format_demo_daily_report(account=account, readiness=readiness)
     if cmd in {"rules", "rule", "javid", "قوانین"}:
         return format_rules_brief()
@@ -96,10 +149,119 @@ def _answer_for_command(cmd: str) -> str | None:
         return format_sfp_briefing()
     if cmd in {"site", "web", "سایت", "گزارش"}:
         return format_site()
+    if cmd in {"about", "project", "پروژه"}:
+        return format_project_briefing(account=account, readiness=readiness)[0]
     return None
 
 
-def process_updates(*, allowed_chat_id: str, timeout: int = 0) -> dict:
+def _answer_free_text(question: str) -> str:
+    q = _normalize(question)
+    account = _load_json(DEMO_ACCOUNT_PATH)
+    readiness = _load_json(READINESS_PATH)
+
+    # Topic routers (keyword / phrase)
+    if any(k in q for k in ("کمک", "راهنما", "دستور", "help", "چیکار کنم", "چطور بپرسم")):
+        return format_help()
+
+    if any(k in q for k in ("سایت", "لینک", "آدرس", "گزارش زنده", "site", "web")):
+        return format_site()
+
+    if any(k in q for k in ("sfp", "اس اف پی", "اس‌اف‌پی", "swing failure", "شکست سوئینگ")):
+        return format_sfp_briefing()
+
+    if any(
+        k in q
+        for k in (
+            "قانون",
+            "قوانین",
+            "javid",
+            "جاوید",
+            "rule",
+            "استراتژی اصلی",
+            "مسیر اصلی",
+        )
+    ):
+        return format_rules_brief()
+
+    if any(
+        k in q
+        for k in (
+            "وضعیت",
+            "status",
+            "دمو",
+            "demo",
+            "سرمایه",
+            "سود",
+            "زیان",
+            "آمادگی",
+            "phase",
+            "فاز",
+            "win",
+            "برد",
+        )
+    ):
+        return format_demo_daily_report(account=account, readiness=readiness)
+
+    if any(
+        k in q
+        for k in (
+            "پروژه چیه",
+            "پروژه چیست",
+            "درباره پروژه",
+            "چی داریم",
+            "چیکار کردین",
+            "چیکار کردید",
+            "معرفی",
+            "about",
+            "ajv",
+        )
+    ):
+        parts = format_project_briefing(account=account, readiness=readiness)
+        return parts[0]
+
+    if any(k in q for k in ("صرافی", "testnet", "بایننس", "bybit", "binance", "سفارش واقعی")):
+        return (
+            "🏦  AJV  ·  وضعیت صرافی\n"
+            "────────────────────\n"
+            "\n"
+            "الان به صرافی وصل نیستیم.\n"
+            "\n"
+            "• Binance / Bybit به‌خاطر محدودیت منطقه‌ای باز نشدند\n"
+            "• مسیر فعال: Paper + Demo مجازی\n"
+            "• سفارش واقعی خاموش است\n"
+            "\n"
+            "اگر بعداً صرافی مجازی مجاز باز شد، Testnet وصل می‌شود.\n"
+            f"🔗  {SITE_URL}"
+        )
+
+    if any(k in q for k in ("پول واقعی", "live", "mainnet", "خطر", "ریسک واقعی")):
+        return (
+            "🚫  AJV  ·  پول واقعی\n"
+            "────────────────────\n"
+            "\n"
+            "هنوز هیچ سفارش واقعی ارسال نمی‌شود.\n"
+            "همه عددها آزمایشی‌اند (Paper / Demo مجازی).\n"
+            "\n"
+            f"🔗  {SITE_URL}"
+        )
+
+    return (
+        "🤔  سؤال را دقیق متوجه نشدم.\n"
+        "────────────────────\n"
+        "\n"
+        "می‌توانید یکی از این‌ها را بپرسید:\n"
+        "• وضعیت دمو چطوره؟\n"
+        "• قوانین javid چیه؟\n"
+        "• SFP چیه؟\n"
+        "• لینک سایت؟\n"
+        "• به صرافی وصلیم؟\n"
+        "\n"
+        "یا دستور بفرستید:\n"
+        "/help   /status   /rules   /sfp   /site"
+    )
+
+
+def process_updates(*, allowed_chat_id: str, bot: dict, timeout: int = 0) -> dict:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         return {"ok": False, "reason": "missing_token", "handled": 0}
@@ -113,6 +275,7 @@ def process_updates(*, allowed_chat_id: str, timeout: int = 0) -> dict:
     updates = payload.get("result") or []
     handled = 0
     ignored = 0
+    free_text = 0
     max_update_id = offset - 1 if offset else 0
 
     for upd in updates:
@@ -123,27 +286,44 @@ def process_updates(*, allowed_chat_id: str, timeout: int = 0) -> dict:
         chat_id = _clean_chat_id(str(chat.get("id") or ""))
         text = msg.get("text") or ""
         message_id = msg.get("message_id")
+        from_user = msg.get("from") or {}
 
         if not chat_id or chat_id != allowed_chat_id:
             ignored += 1
             continue
-
-        cmd = _parse_command(text)
-        if not cmd:
+        # Ignore the bot's own messages
+        if bot.get("id") is not None and from_user.get("id") == bot.get("id"):
+            ignored += 1
+            continue
+        if not text.strip():
             ignored += 1
             continue
 
-        answer = _answer_for_command(cmd)
-        if answer is None:
-            answer = (
-                "❓  دستور شناخته نشد.\n"
-                "\n"
-                "برای دیدن لیست دستورات بفرستید:\n"
-                "/help"
-            )
+        cmd = _parse_command(text)
+        answer: str | None = None
+
+        if cmd:
+            answer = _answer_for_command(cmd)
+            if answer is None:
+                answer = (
+                    "❓  دستور شناخته نشد.\n"
+                    "\n"
+                    "برای دیدن لیست دستورات:\n"
+                    "/help"
+                )
+        elif _is_addressed_to_bot(msg, bot):
+            cleaned = _strip_mention(text, bot.get("username") or "")
+            if not cleaned.strip():
+                answer = format_help()
+            else:
+                answer = _answer_free_text(cleaned)
+                free_text += 1
+        else:
+            ignored += 1
+            continue
 
         ok = send_telegram_message(
-            answer,
+            answer or format_help(),
             chat_id=chat_id,
             reply_to_message_id=int(message_id) if message_id is not None else None,
         )
@@ -157,54 +337,60 @@ def process_updates(*, allowed_chat_id: str, timeout: int = 0) -> dict:
         "ok": True,
         "updates": len(updates),
         "handled": handled,
+        "free_text": free_text,
         "ignored": ignored,
         "next_offset": _load_offset(),
         "at_utc": datetime.now(timezone.utc).isoformat(),
     }
 
 
-def announce_commands() -> bool:
+def announce_commands(bot_username: str = "") -> bool:
+    mention = f"@{bot_username}" if bot_username else "@بات"
     return send_telegram_message(
-        "🤖  AJV  ·  بات پاسخ‌گو فعال شد\n"
+        "🤖  AJV  ·  بات پاسخ‌گو (نسخه جدید)\n"
         "────────────────────\n"
         "\n"
-        "از این به بعد در همین گروه می‌توانید بپرسید:\n"
+        "۱) دستورهای سریع:\n"
+        "/help   /status   /demo   /rules   /sfp   /site\n"
         "\n"
-        "/help     راهنما\n"
-        "/status   وضعیت Demo و آمادگی\n"
-        "/demo     گزارش حساب مجازی\n"
-        "/rules    قوانین javid\n"
-        "/sfp      استراتژی پژوهشی SFP\n"
-        "/site     لینک سایت\n"
+        "۲) سؤال آزاد:\n"
+        f"بات را منشن کنید یا به پیامش ریپلای بزنید.\n"
+        f"مثال:\n"
+        f"{mention} وضعیت دمو چطوره؟\n"
+        f"{mention} SFP چیه؟\n"
+        f"{mention} قوانین javid چیه؟\n"
         "\n"
         "────────────────────\n"
-        "ℹ️  فعلاً فقط دستورهای ثابت پشتیبانی می‌شوند.\n"
+        "ℹ️  جواب‌ها از روی وضعیت و قوانین همین پروژه است.\n"
+        "🚫  سفارش واقعی ارسال نمی‌شود.\n"
         f"🔗  {SITE_URL}"
     )
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="AJV Telegram command bot")
+    p = argparse.ArgumentParser(description="AJV Telegram group assistant")
     p.add_argument("--once", action="store_true", help="Poll getUpdates once and exit")
     p.add_argument("--loop", action="store_true", help="Long-poll forever (local use)")
-    p.add_argument("--announce", action="store_true", help="Announce available commands")
+    p.add_argument("--announce", action="store_true", help="Announce bot usage")
     p.add_argument("--timeout", type=int, default=0, help="getUpdates timeout seconds")
     args = p.parse_args()
 
     allowed = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID", ""))
-    if not os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() or not allowed:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token or not allowed:
         print("Need TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
         raise SystemExit(1)
 
-    # Clear webhook so getUpdates works.
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     try:
         _api(token, "deleteWebhook", {"drop_pending_updates": "false"})
     except Exception as exc:  # noqa: BLE001
         print(f"webhook clear warning: {exc}")
 
+    bot = get_bot_identity(token)
+    print(f"bot=@{bot.get('username')} id={bot.get('id')}")
+
     if args.announce:
-        ok = announce_commands()
+        ok = announce_commands(bot.get("username") or "")
         print("announce sent" if ok else "announce failed")
         if not args.once and not args.loop:
             raise SystemExit(0 if ok else 1)
@@ -213,15 +399,18 @@ def main() -> None:
         print(f"Listening on chat {allowed} …")
         while True:
             try:
-                result = process_updates(allowed_chat_id=allowed, timeout=max(args.timeout, 25))
+                result = process_updates(
+                    allowed_chat_id=allowed,
+                    bot=bot,
+                    timeout=max(args.timeout, 25),
+                )
                 print(result)
             except Exception as exc:  # noqa: BLE001
                 print(f"poll error: {exc}")
                 time.sleep(3)
         return
 
-    # Default / --once
-    result = process_updates(allowed_chat_id=allowed, timeout=args.timeout)
+    result = process_updates(allowed_chat_id=allowed, bot=bot, timeout=args.timeout)
     print(result)
     raise SystemExit(0 if result.get("ok") else 1)
 
