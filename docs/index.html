@@ -1133,6 +1133,7 @@
       <div class="perf-tabs" role="tablist">
         <button type="button" class="perf-tab active" data-preset="best" id="tabBest">Preset best (پایه)</button>
         <button type="button" class="perf-tab" data-preset="javid" id="tabJavid">قوانین کامل (Rulebook)</button>
+        <button type="button" class="perf-tab" data-preset="sfp" id="tabSfp">SFP (Swing Failure)</button>
       </div>
 
       <div class="kpi-strip" id="perfKpis"></div>
@@ -1565,13 +1566,25 @@
       }).join('');
     }
 
+    function presetLabelFa(preset) {
+      if (preset === 'javid') return 'قوانین کامل';
+      if (preset === 'sfp') return 'SFP (Swing Failure)';
+      return 'پایه (best)';
+    }
+
+    function marketsForPreset(preset) {
+      if (preset === 'javid') return perfData.markets_javid || [];
+      if (preset === 'sfp') return perfData.markets_sfp || [];
+      return perfData.markets_best || [];
+    }
+
     function renderMarkets(preset) {
       if (!perfData) return;
       activePreset = preset;
       document.querySelectorAll('.perf-tab').forEach(function (btn) {
         btn.classList.toggle('active', btn.getAttribute('data-preset') === preset);
       });
-      const rows = preset === 'javid' ? (perfData.markets_javid || []) : (perfData.markets_best || []);
+      const rows = marketsForPreset(preset);
       const kpis = document.getElementById('perfKpis');
       const cards = document.getElementById('perfCards');
       const table = document.getElementById('perfTableBody');
@@ -1580,7 +1593,7 @@
       const gen = (perfData.generated_at && perfData.generated_at.label)
         ? perfData.generated_at.label
         : '';
-      const presetLabel = preset === 'javid' ? 'قوانین کامل' : 'پایه (best)';
+      const presetLabel = presetLabelFa(preset);
       meta.textContent = (perfData.generated_note_fa || '') +
         (gen ? (' · تولید: ' + gen) : '') +
         ' · نمایش: ' + presetLabel;
@@ -1657,12 +1670,14 @@
       }
       const wf = preset === 'javid'
         ? (perfData.walk_forward_btc_javid || perfData.walk_forward_btc_best)
-        : perfData.walk_forward_btc_best;
+        : (preset === 'sfp'
+          ? (perfData.walk_forward_btc_sfp || perfData.walk_forward_btc_best)
+          : perfData.walk_forward_btc_best);
       if (!wf) {
         body.innerHTML = '<tr><td colspan="6">داده‌ای نیست</td></tr>';
         return;
       }
-      const label = preset === 'javid' ? 'قوانین کامل' : 'پایه (best)';
+      const label = presetLabelFa(preset);
       lead.textContent = 'تکه‌های حدود ' + wf.fold_days +
         ' روزه · ' + wf.positive_folds + ' از ' + wf.total_folds +
         ' تکه مثبت · preset ' + label + '.';
@@ -1923,7 +1938,7 @@
       const series = pack.BTC || [];
       if (lead) {
         lead.textContent = series.length
-          ? ('منحنی سرمایه بیت‌کوین · preset ' + (preset === 'javid' ? 'قوانین کامل' : 'پایه'))
+          ? ('منحنی سرمایه بیت‌کوین · preset ' + presetLabelFa(preset))
           : 'برای این preset هنوز منحنی سرمایه نیست.';
       }
       if (!series.length) {

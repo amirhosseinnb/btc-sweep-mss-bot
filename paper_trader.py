@@ -2,7 +2,7 @@
 Read-only BTC 4H paper signal runner (no live orders).
 
 Fetches Binance public klines, evaluates the AJV Rulebook preset on *closed*
-candles only (override with --preset best|javid), and appends new signals to a CSV log.
+candles only (override with --preset best|javid|sfp), and appends new signals to a CSV log.
 """
 
 from __future__ import annotations
@@ -17,20 +17,21 @@ import pandas as pd
 
 from core_strategy import DEFAULT_TIMEZONE, StrategyConfig, generate_signals, to_project_timezone
 from download_data import TIMEFRAME_MS, fetch_klines, fetch_ticker_price, klines_to_df
-from rulebook import javid_strategy_config
+from rulebook import javid_strategy_config, sfp_strategy_config
 from validate import best_strategy_config
 
 
 PRESET_BUILDERS = {
     "best": best_strategy_config,
     "javid": javid_strategy_config,
+    "sfp": sfp_strategy_config,
 }
 
 
 def strategy_for_preset(name: str) -> StrategyConfig:
     key = (name or "javid").lower()
     if key not in PRESET_BUILDERS:
-        raise ValueError(f"Unknown paper preset: {name} (use best|javid)")
+        raise ValueError(f"Unknown paper preset: {name} (use best|javid|sfp)")
     return PRESET_BUILDERS[key]()
 
 

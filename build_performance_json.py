@@ -19,7 +19,7 @@ from live_diagnostics import (
     paper_journal_summary,
 )
 from paper_journal import READINESS_PATH, build_readiness, update_signal_outcomes
-from rulebook import javid_backtest_config, javid_strategy_config
+from rulebook import javid_backtest_config, javid_strategy_config, sfp_strategy_config
 from run import load_ohlcv
 from validate import best_backtest_config, best_strategy_config, walk_forward_folds
 
@@ -30,11 +30,31 @@ def _pf(v: float) -> float | None:
     return float(v)
 
 
+def _sfp_backtest():
+    from backtester import BacktestConfig
+    from trade_management import TradeManageConfig
+
+    return BacktestConfig(
+        initial_equity=10_000.0,
+        risk_per_trade=0.01,
+        fee_bps=4.0,
+        slippage_bps=2.0,
+        spread_bps=2.0,
+        enable_risk_guards=True,
+        max_trades_per_day=1,
+        cooldown_bars_after_loss=2,
+        trade_manage=TradeManageConfig(enable=True),
+    )
+
+
 def _run(csv_path: Path, preset: str) -> tuple[dict, object]:
     df = load_ohlcv(csv_path)
     if preset == "javid":
         cfg = javid_strategy_config()
         bt = javid_backtest_config()
+    elif preset == "sfp":
+        cfg = sfp_strategy_config()
+        bt = _sfp_backtest()
     else:
         cfg = best_strategy_config()
         bt = best_backtest_config()
@@ -76,6 +96,12 @@ def _wf_pack(csv_path: Path, *, preset: str) -> dict:
             strategy=javid_strategy_config(),
             backtest=javid_backtest_config(),
         )
+    elif preset == "sfp":
+        folds_df = walk_forward_folds(
+            df,
+            strategy=sfp_strategy_config(),
+            backtest=_sfp_backtest(),
+        )
     else:
         folds_df = walk_forward_folds(df)
 
@@ -108,7 +134,8 @@ def _wf_pack(csv_path: Path, *, preset: str) -> dict:
 def build() -> dict:
     assets_best = []
     assets_javid = []
-    equity_curves: dict[str, dict] = {"best": {}, "javid": {}}
+    assets_sfp = []
+    equity_curves: dict[str, dict] = {"best": {}, "javid": {}, "sfp": {}}
 
     for path in [
         Path("data/btcusdt_4h.csv"),
@@ -119,11 +146,14 @@ def build() -> dict:
             continue
         best_row, best_res = _run(path, "best")
         javid_row, javid_res = _run(path, "javid")
+        sfp_row, sfp_res = _run(path, "sfp")
         assets_best.append(best_row)
         assets_javid.append(javid_row)
+        assets_sfp.append(sfp_row)
         name = best_row["name"]
         equity_curves["best"][name] = downsample_equity(best_res.equity_curve)
         equity_curves["javid"][name] = downsample_equity(javid_res.equity_curve)
+        equity_curves["sfp"][name] = downsample_equity(sfp_res.equity_curve)
 
     btc = Path("data/btcusdt_4h.csv")
     wf_best = _wf_pack(btc, preset="best") if btc.exists() else {
@@ -131,6 +161,9 @@ def build() -> dict:
     }
     wf_javid = _wf_pack(btc, preset="javid") if btc.exists() else {
         "preset": "javid", "fold_days": 90, "positive_folds": 0, "total_folds": 0, "folds": []
+    }
+    wf_sfp = _wf_pack(btc, preset="sfp") if btc.exists() else {
+        "preset": "sfp", "fold_days": 90, "positive_folds": 0, "total_folds": 0, "folds": []
     }
 
     if Path("data/paper_signals.csv").exists():
@@ -178,9 +211,11 @@ def build() -> dict:
         ],
         "markets_best": assets_best,
         "markets_javid": assets_javid,
+        "markets_sfp": assets_sfp,
         "equity_curves": equity_curves,
         "walk_forward_btc_best": wf_best,
         "walk_forward_btc_javid": wf_javid,
+        "walk_forward_btc_sfp": wf_sfp,
         "paper_outcomes": paper,
         "paper_journal": journal,
         "readiness": readiness,
@@ -189,6 +224,7 @@ def build() -> dict:
             {"id": "price_action", "title_fa": "Price Action (BOS/CHOCH)", "status": "done", "code": "price_action.py"},
             {"id": "ict", "title_fa": "ICT: FVG / OB / OTE / PD", "status": "done", "code": "ict.py"},
             {"id": "sweep_mss", "title_fa": "Liquidity Sweep + MSS", "status": "done", "code": "core_strategy.py"},
+            {"id": "sfp", "title_fa": "SFP (Swing Failure Pattern)", "status": "done", "code": "sfp.py"},
             {"id": "crt", "title_fa": "CRT Range / Sweep / Reclaim", "status": "done", "code": "crt.py"},
             {"id": "divergence", "title_fa": "Divergence Regular + Hidden", "status": "done", "code": "divergence.py"},
             {"id": "scoring", "title_fa": "امتیاز ۲۴تایی ۱۲×۰–۲", "status": "done", "code": "scoring.py"},
@@ -223,6 +259,7 @@ def main() -> None:
     print(
         f"performance.json written | best_markets={len(payload['markets_best'])} "
         f"| javid={len(payload['markets_javid'])} "
+        f"| sfp={len(payload.get('markets_sfp') or [])} "
         f"| journal={payload['paper_journal']['summary']['n_rows']} "
         f"| phase2_ready={payload['readiness']['phase2_ready']} "
         f"| progress={payload['readiness'].get('progress_pct', 0)}%"

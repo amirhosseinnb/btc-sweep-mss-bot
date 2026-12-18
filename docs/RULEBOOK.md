@@ -50,6 +50,21 @@ Sweep به‌تنهایی ورود نیست.
 Preset `javid`: `min_score=16` + `reject_weak_scores` + فیلترهای CRT sweep/reclaim + Displacement + Divergence + `risk_reward=2.5` + `tp_mode=liquidity` + سقف ۱ معامله/روز و کول‌داون ۲ بار.  
 PD و FVG به‌صورت امتیاز Key Zone / FVG-OB ترجیح داده می‌شوند (نه همیشه hard-reject، تا نمونهٔ بک‌تست صفر نشود).
 
+## Preset SFP (Swing Failure Pattern)
+
+تعریف پیش‌فرض پژوهشی (قابل مقایسه با Sweep):
+
+- **Bullish SFP:** سایه زیر swing low نفوذ می‌کند، close بالای همان سطح برمی‌گردد  
+- **Bearish SFP:** سایه بالای swing high نفوذ می‌کند، close زیر همان سطح برمی‌گردد  
+
+ورود روی همان کندل failure (`entry_mode=sfp_close`) — بدون انتظار MSS.  
+کد: `sfp.py` · preset: `sfp` · HTF + session + CRT reclaim + Divergence + امتیاز ≥۱۶ (رد Weak) · R:R ≥ ۲٫۵ · TP نقدینگی.  
+Displacement و CRT-sweep به‌عنوان hard-gate عمداً خاموش‌اند (نمونه را نزدیک صفر می‌کنند).
+
+```bash
+python run.py --csv data/btcusdt_4h.csv --preset sfp
+```
+
 ## No-Trade
 
 علاوه بر فیلترهای استراتژی: سقف معامله روزانه، کول‌داون بعد از ضرر، حد ضرر روزانه، قفل ضرر متوالی — `no_trade.py` / `risk.py`.
@@ -58,6 +73,7 @@ PD و FVG به‌صورت امتیاز Key Zone / FVG-OB ترجیح داده م�
 
 ```bash
 python run.py --csv data/btcusdt_4h.csv --preset javid
+python run.py --csv data/btcusdt_4h.csv --preset sfp
 python run.py --csv data/btcusdt_4h.csv --preset full
 python validate.py
 ```

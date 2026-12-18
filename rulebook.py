@@ -71,6 +71,13 @@ class RulebookGateReport:
     notes: tuple[str, ...]
 
 
+def sfp_strategy_config() -> StrategyConfig:
+    """Standalone Swing Failure Pattern preset (research compare)."""
+    from sfp import sfp_strategy_config as _sfp
+
+    return _sfp()
+
+
 def javid_strategy_config() -> StrategyConfig:
     """Canonical config for the AJV Rulebook preset (golden path gates)."""
     return StrategyConfig(

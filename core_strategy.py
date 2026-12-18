@@ -77,7 +77,7 @@ class Signal:
 class StrategyConfig:
     swing_n: int = 3
     risk_reward: float = 2.0
-    entry_mode: str = "mss_close"  # mss_close | first_retracement | fvg_retrace
+    entry_mode: str = "mss_close"  # mss_close | first_retracement | fvg_retrace | sfp_close
     # Phase 1.5 quality filters (optional; default off keeps baseline MVP).
     require_displacement: bool = False
     atr_period: int = 14
@@ -118,9 +118,15 @@ class StrategyConfig:
             raise ValueError("swing_n must be >= 1")
         if self.risk_reward < 2.0:
             raise ValueError("Phase-1 rule requires risk_reward >= 2.0")
-        if self.entry_mode not in {"mss_close", "first_retracement", "fvg_retrace"}:
+        if self.entry_mode not in {
+            "mss_close",
+            "first_retracement",
+            "fvg_retrace",
+            "sfp_close",
+        }:
             raise ValueError(
-                "entry_mode must be 'mss_close', 'first_retracement', or 'fvg_retrace'"
+                "entry_mode must be 'mss_close', 'first_retracement', "
+                "'fvg_retrace', or 'sfp_close'"
             )
         if self.tp_mode not in {"fixed_rr", "liquidity", "crt_opposite"}:
             raise ValueError(
@@ -823,7 +829,87 @@ def generate_signals(
                 float(crt_low[i]),
             )
 
-        if pending is not None and i > pending.index:
+            # Standalone SFP preset: enter on the failure candle itself (no MSS wait).
+            if cfg.entry_mode == "sfp_close":
+                sw = pending
+                if cfg.require_crt_sweep and not pending_crt_swept:
+                    pending = None
+                    pending_reclaimed = False
+                    pending_crt_swept = False
+                    continue
+                if not _passes_quality(sw.side, i):
+                    pending = None
+                    pending_reclaimed = False
+                    pending_crt_swept = False
+                    continue
+                stop = float(sw.sweep_extreme)
+                entry = float(closes[i])
+                try:
+                    tp, liq_used, tp_reason = _build_tp(
+                        side=sw.side,
+                        entry=entry,
+                        stop=stop,
+                        asof_index=i,
+                    )
+                except ValueError:
+                    pending = None
+                    pending_reclaimed = False
+                    pending_crt_swept = False
+                    continue
+                flags = _ict_pa_flags(
+                    side=sw.side,
+                    sweep=sw,
+                    mss_index=i,
+                    entry_price=entry,
+                )
+                if not _passes_ict_pa_filters(flags):
+                    pending = None
+                    pending_reclaimed = False
+                    pending_crt_swept = False
+                    continue
+                score, detail, quality = _score_signal(
+                    side=sw.side,
+                    sweep=sw,
+                    mss_index=i,
+                    entry_index=i,
+                    entry_price=entry,
+                    stop=stop,
+                    take_profit=tp,
+                    crt_reclaimed=pending_reclaimed,
+                    crt_swept=pending_crt_swept,
+                    fvg_present=False,
+                    liquidity_target_used=liq_used,
+                    flags=flags,
+                )
+                if cfg.enable_scoring and detail is None:
+                    pending = None
+                    pending_reclaimed = False
+                    pending_crt_swept = False
+                    continue
+                reason = tp_reason or "sfp_close"
+                if "sfp" not in reason:
+                    reason = f"sfp_close|{reason}"
+                _emit(
+                    Signal(
+                        index=i,
+                        side=sw.side,
+                        entry=entry,
+                        stop_loss=stop,
+                        take_profit=tp,
+                        sweep_index=sw.index,
+                        risk_reward=cfg.risk_reward,
+                        score=score,
+                        score_detail=detail if detail != "scoring_off" else None,
+                        score_quality=quality,
+                        tp_reason=reason,
+                    )
+                )
+                pending = None
+                pending_reclaimed = False
+                pending_crt_swept = False
+                continue
+
+        if pending is not None and i > pending.index and cfg.entry_mode != "sfp_close":
             if not pending_reclaimed and is_reclaim_close(
                 pending.side,
                 float(closes[i]),

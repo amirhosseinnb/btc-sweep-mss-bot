@@ -320,9 +320,9 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument(
         "--preset",
-        choices=("none", "best", "best_fvg", "full", "javid"),
+        choices=("none", "best", "best_fvg", "full", "javid", "sfp"),
         default="none",
-        help="best|best_fvg|full|javid (full Rulebook gates + scoring bands)",
+        help="best|best_fvg|full|javid|sfp (SFP = Swing Failure Pattern)",
     )
     p.add_argument(
         "--export-trades",
@@ -370,6 +370,21 @@ def main() -> None:
         args.tp_mode = "liquidity"
         args.manage_trades = True
         args.entry_mode = "mss_close"
+    elif args.preset == "sfp":
+        # Swing Failure Pattern: enter on failed-swing reclaim candle.
+        args.require_htf_bias = True
+        args.require_session = True
+        args.session_mode = "london_ny"
+        args.entry_mode = "sfp_close"
+        args.min_sweep_atr = max(float(args.min_sweep_atr), 0.15)
+        args.require_crt_reclaim = True
+        args.require_divergence = True
+        args.enable_scoring = True
+        args.reject_weak_scores = True
+        args.min_score = max(int(args.min_score), 16)
+        args.rr = max(float(args.rr), 2.5)
+        args.tp_mode = "liquidity"
+        args.manage_trades = True
 
     csv_path = ensure_sample_csv(args.csv) if args.csv == Path("data/sample_ohlcv.csv") else args.csv
     if not csv_path.exists():

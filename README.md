@@ -62,6 +62,7 @@ python download_data.py --symbol BTCUSDT --timeframe 4h --days 730
 python run.py --csv data/btcusdt_4h.csv --preset best
 python run.py --csv data/btcusdt_4h.csv --preset full
 python run.py --csv data/btcusdt_4h.csv --preset javid
+python run.py --csv data/btcusdt_4h.csv --preset sfp
 python validate.py
 python paper_trader.py --once
 python paper_trader.py --multi
@@ -102,6 +103,7 @@ Paper و دموی زنده به‌طور پیش‌فرض روی preset **`javid`
 | `best_fvg` | همان + ورود از FVG |
 | `full` | CRT reclaim + divergence + scoring + trade manage |
 | `javid` | قوانین و منابع: CRT + displacement + div + امتیاز ≥۱۶ (رد Weak) + TP نقدینگی |
+| `sfp` | Swing Failure: ورود روی کندل failure + امتیاز ≥۱۶ + reclaim + div + R:R≥۲٫۵ |
 
 جزئیات قوانین: [`docs/RULEBOOK.md`](docs/RULEBOOK.md)
 
