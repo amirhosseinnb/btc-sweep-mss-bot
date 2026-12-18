@@ -23,6 +23,7 @@ on:
           - "daily"
           - "briefing"
           - "both"
+          - "sfp"
 
 permissions:
   contents: write
@@ -72,6 +73,10 @@ jobs:
 
           if [ "$MODE" = "briefing" ] || [ "$MODE" = "both" ]; then
             python notify_telegram.py --project-briefing
+          fi
+
+          if [ "$MODE" = "sfp" ]; then
+            python notify_telegram.py --sfp-briefing
           fi
 
           if [ "$MODE" = "daily" ] || [ "$MODE" = "both" ]; then

@@ -331,6 +331,59 @@ def format_project_briefing(
     return [part1, part2, part3]
 
 
+def format_sfp_briefing() -> str:
+    return (
+        "🆕 AJV | استراتژی جدید: SFP\n"
+        "\n"
+        "SFP یعنی Swing Failure Pattern.\n"
+        "یک preset پژوهشی جدا از مسیر اصلی javid است.\n"
+        "\n"
+        "تعریف:\n"
+        "• Bullish SFP: سایه زیر swing low نفوذ می‌کند، close بالای همان سطح برمی‌گردد\n"
+        "• Bearish SFP: سایه بالای swing high نفوذ می‌کند، close زیر همان سطح برمی‌گردد\n"
+        "• ورود روی همان کندل failure (بدون انتظار MSS)\n"
+        "\n"
+        "قوانین فعال SFP:\n"
+        "• HTF Bias + سشن London/NY\n"
+        "• CRT reclaim + Divergence\n"
+        "• امتیاز ≥ ۱۶ (Weak رد می‌شود)\n"
+        "• R:R ≥ ۲٫۵ · هدف نقدینگی\n"
+        "• Displacement و CRT-sweep عمداً hard-gate نیستند\n"
+        "\n"
+        "نتیجهٔ پژوهشی فعلی:\n"
+        "• نسبت به javid ضعیف‌تر مانده\n"
+        "• برای مقایسه و تحقیق نگه داشته شده\n"
+        "• مسیر اصلی تیم هنوز javid + Demo مجازی است\n"
+        "\n"
+        "در سایت تب SFP را هم می‌توانید ببینید.\n"
+        f"{SITE_URL}"
+    )
+
+
+def send_sfp_briefing() -> dict:
+    status = {
+        "attempted": False,
+        "sent": False,
+        "skipped_reason": None,
+        "at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": "sfp_briefing",
+    }
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID", ""))
+    if not token or not chat_id:
+        status["skipped_reason"] = "missing_telegram_secrets"
+        return status
+    status["attempted"] = True
+    try:
+        ok = send_telegram_message(format_sfp_briefing())
+        status["sent"] = bool(ok)
+        if not ok:
+            status["skipped_reason"] = "telegram_http_failed"
+    except Exception as exc:  # noqa: BLE001
+        status["skipped_reason"] = f"error:{exc}"
+    return status
+
+
 def send_project_briefing(
     *,
     account_path: Path = DEMO_ACCOUNT_PATH,
@@ -520,6 +573,11 @@ def main() -> None:
         help="Send full project status briefing to the group",
     )
     p.add_argument(
+        "--sfp-briefing",
+        action="store_true",
+        help="Send SFP strategy note to the group",
+    )
+    p.add_argument(
         "--force",
         action="store_true",
         help="With --demo-daily, send even if already sent today",
@@ -598,6 +656,11 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001
             print(f"demo sync skipped: {exc}")
         st = send_project_briefing()
+        print(st)
+        raise SystemExit(0 if st.get("sent") else 1)
+
+    if args.sfp_briefing:
+        st = send_sfp_briefing()
         print(st)
         raise SystemExit(0 if st.get("sent") else 1)
 
