@@ -5,6 +5,15 @@ on:
     # ~11:30 Iran time (UTC+3:30) ≈ 08:00 UTC
     - cron: "0 8 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if already sent today"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -45,7 +54,12 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python notify_telegram.py --demo-daily
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            python notify_telegram.py --demo-daily --force
+          else
+            python notify_telegram.py --demo-daily
+          fi
 
       - name: Commit digest state
         run: |
