@@ -212,7 +212,8 @@ python validate.py
 | مدیریت معامله | `trade_management.py` |
 | ریسک | `risk.py` |
 | بک‌تست | `backtester.py` · `run.py` · `validate.py` |
-| Paper | `paper_trader.py` |
+| Paper | `paper_trader.py` · `paper_journal.py` |
+| Demo مجازی | `demo_trader.py` (بدون صرافی / بدون Testnet) |
 | Rulebook | `docs/RULEBOOK.md` · `docs/PHILOSOPHY.md` |
 | دموی وب | `docs/index.html` · `share/index.html` |
 

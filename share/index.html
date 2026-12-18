@@ -768,6 +768,26 @@
     }
     .result-card.caution { border-color: rgba(240,180,41,0.35); }
 
+    .demo-panel {
+      margin-top: 28px; padding: 18px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+    .demo-panel h3 { margin: 0 0 6px; font-size: 1.2rem; }
+    .demo-panel .demo-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+    .demo-kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .demo-kpis .kpi {
+      padding: 12px; border: 1px solid var(--line); background: rgba(0,0,0,0.15);
+    }
+    .demo-kpis .kpi span { display: block; color: var(--muted); font-size: 0.78rem; }
+    .demo-kpis .kpi b { font-size: 1.15rem; }
+    @media (max-width: 900px) {
+      .demo-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
     .equity-panel { margin-top: 22px; }
     .equity-panel svg { width: 100%; height: 220px; display: block; }
     .equity-legend {
@@ -1013,6 +1033,26 @@
             <tr><td colspan="6">در حال بارگذاری سیگنال‌های اخیر…</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="demo-panel" id="demoPanel">
+        <h3>حساب Demo مجازی</h3>
+        <p class="demo-note" id="demoLead">در حال بارگذاری حساب مجازی…</p>
+        <div class="warn-banner" id="demoWarn">آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.</div>
+        <div class="demo-kpis" id="demoKpis"></div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>زمان</th><th>نماد</th><th>سمت</th><th>ورود</th>
+                <th>خروج</th><th>PnL</th><th>نتیجه</th>
+              </tr>
+            </thead>
+            <tbody id="demoTradesBody">
+              <tr><td colspan="7">در حال بارگذاری معاملات Demo…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h3 class="sec-title" style="font-size:1.2rem; margin-top:28px">ژورنال Paper</h3>
@@ -1970,6 +2010,59 @@
         '<path d="' + ddPath + '" fill="none" stroke="#ff6b6b" stroke-width="1.4" opacity="0.85" />';
     }
 
+    function renderDemoAccount(demo, readiness) {
+      const lead = document.getElementById('demoLead');
+      const warn = document.getElementById('demoWarn');
+      const kpis = document.getElementById('demoKpis');
+      const body = document.getElementById('demoTradesBody');
+      if (!lead || !kpis || !body) return;
+      if (!demo) {
+        lead.textContent = 'حساب Demo مجازی هنوز ساخته نشده.';
+        body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
+        return;
+      }
+      lead.textContent = demo.note_fa || 'حساب Demo مجازی روی سیگنال‌های javid.';
+      if (warn) {
+        const ready = readiness && readiness.phase2_ready;
+        warn.textContent = ready
+          ? (demo.phase2_ready_note_fa || 'گیت آمادگی سبز است؛ هنوز Testnet وصل نشده.')
+          : (demo.warning_fa || 'آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.');
+      }
+      const pnlCls = (demo.total_pnl || 0) >= 0 ? 'up' : 'down';
+      kpis.innerHTML =
+        '<div class="kpi"><span>سرمایه مجازی</span><b class="mono">' + fmtNum(demo.equity, 0) + '</b></div>' +
+        '<div class="kpi"><span>سود/زیان</span><b class="mono ' + pnlCls + '">' +
+          ((demo.total_pnl >= 0 ? '+' : '') + fmtNum(demo.total_pnl, 0)) + '</b></div>' +
+        '<div class="kpi"><span>برد بسته‌شده</span><b>' + fmtPct(demo.win_rate || 0) +
+          ' · ' + (demo.n_closed || 0) + '</b></div>' +
+        '<div class="kpi"><span>قدرت سود</span><b class="mono">' +
+          (demo.profit_factor == null ? '∞' : fmtNum(demo.profit_factor, 2)) + '</b></div>';
+
+      const rows = demo.recent_trades || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7">هنوز معاملهٔ Demo نیست</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function (t) {
+        const sideFa = t.side === 'long' ? 'خرید' : 'فروش';
+        const g = (t.signal_time && t.signal_time.gregorian) || '—';
+        const j = (t.signal_time && t.signal_time.jalali) || '';
+        const pnl = t.pnl_usdt;
+        const pnlTxt = pnl == null ? '—' : ((pnl >= 0 ? '+' : '') + fmtNum(pnl, 2));
+        const pnlC = pnl == null ? '' : (pnl >= 0 ? 'up' : 'down');
+        const res = t.status === 'open' ? 'باز' : (t.win ? 'برد' : (t.win === false ? 'باخت' : t.status));
+        return '<tr>' +
+          '<td>' + dualHtml(g, j) + '</td>' +
+          '<td>' + (t.symbol || '—') + '</td>' +
+          '<td>' + sideFa + '</td>' +
+          '<td class="mono">' + (t.entry_fill != null ? fmtNum(t.entry_fill, 2) : '—') + '</td>' +
+          '<td class="mono">' + (t.exit_fill != null ? fmtNum(t.exit_fill, 2) : '—') + '</td>' +
+          '<td class="mono ' + pnlC + '">' + pnlTxt + '</td>' +
+          '<td>' + res + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
     async function loadLive() {
       const chip = document.getElementById('statusChip');
       const state = document.getElementById('signalState');
@@ -1985,12 +2078,15 @@
         setProjectUpdateDate(data.updated_at_utc || serverAt);
         ensureCountdown(serverAt);
         document.getElementById('lastClose').textContent = fmtPrice(data.last_close);
-        document.getElementById('systemMode').textContent = data.orders_enabled ? 'معامله واقعی' : 'فقط نمایش';
+        document.getElementById('systemMode').textContent = data.orders_enabled
+          ? 'معامله واقعی'
+          : (data.demo_account ? 'Demo مجازی' : 'فقط نمایش');
         document.getElementById('ordersBadge').textContent = data.orders_enabled ? 'سفارش روشن' : 'سفارش خاموش';
         renderScoreBoard(data);
         renderScoreBreakdown(data.score_breakdown || null);
         if (data.readiness) renderReadiness(data.readiness);
         if (data.paper_journal) renderJournal(data.paper_journal);
+        renderDemoAccount(data.demo_account || null, data.readiness || null);
         renderNoTrade(data.no_trade || null);
         if (data.active_signal) {
           const s = data.active_signal;

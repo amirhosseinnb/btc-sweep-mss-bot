@@ -67,6 +67,7 @@ python validate.py
 python paper_trader.py --once
 python paper_trader.py --multi
 python paper_journal.py --seed --resolve --days 400
+python demo_trader.py --days 400
 python update_live_site.py
 python build_performance_json.py
 python make_share_report.py
@@ -74,6 +75,8 @@ python make_share_report.py
 
 Paper و دموی زنده به‌طور پیش‌فرض روی preset **`javid`** (قوانین کامل + امتیاز ۲۴تایی + R:R≥۲٫۵) اجرا می‌شوند.  
 `paper_journal.py` ژورنال سیگنال/نتیجه و گیت آمادگی فاز ۲ را می‌سازد — **Train مدل ML نداریم**.  
+`demo_trader.py` حساب **Demo مجازی** می‌سازد (۱۰٬۰۰۰ USDT، ریسک ۱٪، کارمزد/اسلیپیج) بدون API صرافی و بدون دور زدن گیت‌ها.  
+مسیر: Paper → Demo مجازی → (بعد از `phase2_ready`) Testnet → Live.  
 هشدار تلگرام اختیاری (گروه مشترک تیم):
 
 1. با [@BotFather](https://t.me/BotFather) یک بات بساز و `TELEGRAM_BOT_TOKEN` بگیر  

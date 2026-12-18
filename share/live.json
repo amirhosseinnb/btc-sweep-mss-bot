@@ -1,21 +1,21 @@
 {
   "status": "online",
-  "mode": "read_only_paper",
+  "mode": "read_only_paper_demo",
   "connected_to_market": true,
   "orders_enabled": false,
   "preset": "javid",
   "symbol": "BTCUSDT",
   "timeframe": "4h",
   "timezone": "America/New_York",
-  "updated_at_utc": "2026-11-27T20:11:50.758702+00:00",
-  "updated_at_gregorian": "2026-11-27 20:11",
-  "updated_at_jalali": "1405/09/06 20:11",
-  "mark_price": 59813.89,
-  "last_closed_bar": "2026-11-27T11:00:00-05:00",
-  "last_closed_bar_gregorian": "2026-11-27 11:00",
-  "last_closed_bar_jalali": "1405/09/06 11:00",
-  "last_closed_bar_label": "2026-11-27 11:00 · 1405/09/06 11:00",
-  "last_close": 59910.33,
+  "updated_at_utc": "2026-12-18T11:11:00.656180+00:00",
+  "updated_at_gregorian": "2026-12-18 11:11",
+  "updated_at_jalali": "1405/09/27 11:11",
+  "mark_price": 44620.36,
+  "last_closed_bar": "2026-12-17T23:00:00-05:00",
+  "last_closed_bar_gregorian": "2026-12-17 23:00",
+  "last_closed_bar_jalali": "1405/09/26 23:00",
+  "last_closed_bar_label": "2026-12-17 23:00 · 1405/09/26 23:00",
+  "last_close": 44831.15,
   "bars_used": 2399,
   "signals_total": 4,
   "active_signal": null,
@@ -433,19 +433,18 @@
     "status": "no_trade",
     "status_fa": "بدون معامله",
     "bar_time": {
-      "gregorian": "2026-11-27 11:00",
-      "jalali": "1405/09/06 11:00",
-      "label": "2026-11-27 11:00 · 1405/09/06 11:00"
+      "gregorian": "2026-12-17 23:00",
+      "jalali": "1405/09/26 23:00",
+      "label": "2026-12-17 23:00 · 1405/09/26 23:00"
     },
     "reasons_fa": [
-      "MSS/BOS در 16 کندل اخیر برقرار نیست",
-      "Divergence در پنجرهٔ اخیر برقرار نیست",
-      "ستاپ خام روی preset پایه دیده شد، ولی فیلترهای قوانین کامل (CRT/امتیاز/Divergence) آن را رد کردند"
+      "داخل سشن London/NY برقرار نیست",
+      "MSS/BOS در 16 کندل اخیر برقرار نیست"
     ],
     "checks": [
       {
         "id": "session",
-        "ok": true,
+        "ok": false,
         "label_fa": "داخل سشن London/NY"
       },
       {
@@ -465,13 +464,13 @@
       },
       {
         "id": "divergence",
-        "ok": false,
+        "ok": true,
         "label_fa": "Divergence در پنجرهٔ اخیر"
       }
     ],
     "lookback_bars": 16,
     "htf_bias": -1,
-    "in_session": true
+    "in_session": false
   },
   "score_board": {
     "max": 24,
@@ -599,7 +598,7 @@
   },
   "risk_reward_min": 2.5,
   "paper_outcomes": {
-    "updated_at_utc": "2026-11-27T20:11:38.948790+00:00",
+    "updated_at_utc": "2026-12-18T11:09:41.751646+00:00",
     "n_signals": 12,
     "n_closed": 12,
     "n_open": 0,
@@ -2295,9 +2294,9 @@
   },
   "readiness": {
     "updated_at": {
-      "gregorian": "2026-11-27 20:11",
-      "jalali": "1405/09/06 20:11",
-      "label": "2026-11-27 20:11 · 1405/09/06 20:11"
+      "gregorian": "2026-12-18 10:50",
+      "jalali": "1405/09/27 10:50",
+      "label": "2026-12-18 10:50 · 1405/09/27 10:50"
     },
     "phase2_ready": false,
     "progress_overall": 0.6578,
@@ -2338,7 +2337,7 @@
       }
     ],
     "paper": {
-      "updated_at_utc": "2026-11-27T20:11:38.948790+00:00",
+      "updated_at_utc": "2026-12-18T10:50:30.622037+00:00",
       "n_signals": 12,
       "n_closed": 12,
       "n_open": 0,
@@ -2348,6 +2347,331 @@
     },
     "note_fa": "Train مدل ML انجام نمی‌شود؛ آمادگی فقط با شواهد قانون‌محور و Paper سنجیده می‌شود."
   },
+  "demo_account": {
+    "mode": "virtual_demo",
+    "orders_enabled": false,
+    "exchange": null,
+    "preset": "javid",
+    "initial_equity": 10000.0,
+    "equity": 10153.81,
+    "total_pnl": 153.81,
+    "max_drawdown": 0.0402,
+    "n_trades": 12,
+    "n_closed": 12,
+    "n_open": 0,
+    "n_wins": 4,
+    "win_rate": 0.3333,
+    "profit_factor": 1.1903,
+    "risk_per_trade": 0.01,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0,
+    "spread_bps": 2.0,
+    "updated_at": {
+      "gregorian": "2026-12-18 11:11",
+      "jalali": "1405/09/27 11:11",
+      "label": "2026-12-18 11:11 · 1405/09/27 11:11"
+    },
+    "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
+    "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
+    "note_fa": "حساب Demo مجازی روی سیگنال‌های javid با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست.",
+    "recent_trades": [
+      {
+        "symbol": "BTCUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 77968.492433,
+        "exit_fill": 68020.4,
+        "pnl_usdt": 238.9166,
+        "pnl_r": 2.4709,
+        "win": true,
+        "signal_time": {
+          "gregorian": "2026-10-29 16:00",
+          "jalali": "1405/08/07 16:00",
+          "label": "2026-10-29 16:00 · 1405/08/07 16:00"
+        },
+        "exit_reason": "take_profit",
+        "score": 19
+      },
+      {
+        "symbol": "SOLUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 95.611308,
+        "exit_fill": 75.12253,
+        "pnl_usdt": 245.586,
+        "pnl_r": 2.4786,
+        "win": true,
+        "signal_time": {
+          "gregorian": "2026-10-29 16:00",
+          "jalali": "1405/08/07 16:00",
+          "label": "2026-10-29 16:00 · 1405/08/07 16:00"
+        },
+        "exit_reason": "take_profit",
+        "score": 21
+      },
+      {
+        "symbol": "BTCUSDT",
+        "side": "long",
+        "status": "closed",
+        "entry_fill": 80749.81768,
+        "exit_fill": 75582.3185,
+        "pnl_usdt": -99.3041,
+        "pnl_r": -1.0166,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-09-18 08:00",
+          "jalali": "1405/06/27 08:00",
+          "label": "2026-09-18 08:00 · 1405/06/27 08:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 22
+      },
+      {
+        "symbol": "ETHUSDT",
+        "side": "long",
+        "status": "closed",
+        "entry_fill": 2560.187826,
+        "exit_fill": 2432.180127,
+        "pnl_usdt": -100.8087,
+        "pnl_r": -1.0214,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-09-11 08:00",
+          "jalali": "1405/06/20 08:00",
+          "label": "2026-09-11 08:00 · 1405/06/20 08:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 20
+      },
+      {
+        "symbol": "SOLUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 71.248619,
+        "exit_fill": 75.312587,
+        "pnl_usdt": -101.7151,
+        "pnl_r": -1.0201,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-08-01 12:00",
+          "jalali": "1405/05/10 12:00",
+          "label": "2026-08-01 12:00 · 1405/05/10 12:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 22
+      },
+      {
+        "symbol": "BTCUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 62867.164191,
+        "exit_fill": 57963.488831,
+        "pnl_usdt": 239.3673,
+        "pnl_r": 2.434,
+        "win": true,
+        "signal_time": {
+          "gregorian": "2026-06-23 00:00",
+          "jalali": "1405/04/02 00:00",
+          "label": "2026-06-23 00:00 · 1405/04/02 00:00"
+        },
+        "exit_reason": "take_profit",
+        "score": 20
+      },
+      {
+        "symbol": "ETHUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 1682.505097,
+        "exit_fill": 1780.43397,
+        "pnl_usdt": -102.7236,
+        "pnl_r": -1.0197,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-06-23 00:00",
+          "jalali": "1405/04/02 00:00",
+          "label": "2026-06-23 00:00 · 1405/04/02 00:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 20
+      },
+      {
+        "symbol": "SOLUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 82.225325,
+        "exit_fill": 87.296181,
+        "pnl_usdt": -101.2082,
+        "pnl_r": -1.0186,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-05-23 00:00",
+          "jalali": "1405/03/02 00:00",
+          "label": "2026-05-23 00:00 · 1405/03/02 00:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 21
+      },
+      {
+        "symbol": "ETHUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 2064.920338,
+        "exit_fill": 1835.910608,
+        "pnl_usdt": 238.2467,
+        "pnl_r": 2.4568,
+        "win": true,
+        "signal_time": {
+          "gregorian": "2026-05-22 12:00",
+          "jalali": "1405/03/01 12:00",
+          "label": "2026-05-22 12:00 · 1405/03/01 12:00"
+        },
+        "exit_reason": "take_profit",
+        "score": 19
+      },
+      {
+        "symbol": "ETHUSDT",
+        "side": "long",
+        "status": "closed",
+        "entry_fill": 2442.692588,
+        "exit_fill": 2284.41447,
+        "pnl_usdt": -99.5719,
+        "pnl_r": -1.0163,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2026-04-17 08:00",
+          "jalali": "1405/01/28 08:00",
+          "label": "2026-04-17 08:00 · 1405/01/28 08:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 21
+      },
+      {
+        "symbol": "BTCUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 84458.444863,
+        "exit_fill": 90392.959755,
+        "pnl_usdt": -100.6023,
+        "pnl_r": -1.0164,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2025-12-18 11:00",
+          "jalali": "1404/09/27 11:00",
+          "label": "2025-12-18 11:00 · 1404/09/27 11:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 21
+      },
+      {
+        "symbol": "SOLUSDT",
+        "side": "short",
+        "status": "closed",
+        "entry_fill": 133.439956,
+        "exit_fill": 139.861946,
+        "pnl_usdt": -102.3709,
+        "pnl_r": -1.0237,
+        "win": false,
+        "signal_time": {
+          "gregorian": "2025-11-30 15:00",
+          "jalali": "1404/09/09 15:00",
+          "label": "2025-11-30 15:00 · 1404/09/09 15:00"
+        },
+        "exit_reason": "stop_loss",
+        "score": 19
+      }
+    ],
+    "equity_points": [
+      {
+        "time": "2025-11-30T15:00:00-05:00",
+        "equity": 10000.0,
+        "event": "start"
+      },
+      {
+        "time": "2025-12-02T07:00:00-05:00",
+        "equity": 9897.63,
+        "event": "close",
+        "symbol": "SOLUSDT",
+        "pnl": -102.37
+      },
+      {
+        "time": "2025-12-22T07:00:00-05:00",
+        "equity": 9797.03,
+        "event": "close",
+        "symbol": "BTCUSDT",
+        "pnl": -100.6
+      },
+      {
+        "time": "2026-04-19T16:00:00-04:00",
+        "equity": 9697.45,
+        "event": "close",
+        "symbol": "ETHUSDT",
+        "pnl": -99.57
+      },
+      {
+        "time": "2026-06-02T20:00:00-04:00",
+        "equity": 9935.7,
+        "event": "close",
+        "symbol": "ETHUSDT",
+        "pnl": 238.25
+      },
+      {
+        "time": "2026-05-23T16:00:00-04:00",
+        "equity": 9834.49,
+        "event": "close",
+        "symbol": "SOLUSDT",
+        "pnl": -101.21
+      },
+      {
+        "time": "2026-06-30T20:00:00-04:00",
+        "equity": 10073.86,
+        "event": "close",
+        "symbol": "BTCUSDT",
+        "pnl": 239.37
+      },
+      {
+        "time": "2026-07-04T08:00:00-04:00",
+        "equity": 9971.14,
+        "event": "close",
+        "symbol": "ETHUSDT",
+        "pnl": -102.72
+      },
+      {
+        "time": "2026-08-08T04:00:00-04:00",
+        "equity": 9869.42,
+        "event": "close",
+        "symbol": "SOLUSDT",
+        "pnl": -101.72
+      },
+      {
+        "time": "2026-09-15T08:00:00-04:00",
+        "equity": 9768.61,
+        "event": "close",
+        "symbol": "ETHUSDT",
+        "pnl": -100.81
+      },
+      {
+        "time": "2026-11-05T07:00:00-05:00",
+        "equity": 9669.31,
+        "event": "close",
+        "symbol": "BTCUSDT",
+        "pnl": -99.3
+      },
+      {
+        "time": "2026-11-12T23:00:00-05:00",
+        "equity": 9908.23,
+        "event": "close",
+        "symbol": "BTCUSDT",
+        "pnl": 238.92
+      },
+      {
+        "time": "2026-11-13T19:00:00-05:00",
+        "equity": 10153.81,
+        "event": "close",
+        "symbol": "SOLUSDT",
+        "pnl": 245.59
+      }
+    ]
+  },
   "telegram_notify": null,
-  "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. امتیازها طبق قوانین و منابع (۱۲×۰–۲)."
+  "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. حساب Demo مجازی است و Testnet خاموش مانده."
 }

@@ -12,6 +12,7 @@ on:
       - "download_data.py"
       - "paper_trader.py"
       - "paper_journal.py"
+      - "demo_trader.py"
       - "live_diagnostics.py"
       - "build_performance_json.py"
       - "scoring.py"
@@ -63,6 +64,9 @@ jobs:
             python paper_journal.py --seed --resolve --days 400 --preset javid
           fi
 
+      - name: Sync virtual Demo account
+        run: python demo_trader.py --days 400 --no-resolve
+
       - name: Refresh live snapshot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -81,8 +85,10 @@ jobs:
             docs/performance.json share/performance.json \
             docs/paper_readiness.json share/paper_readiness.json \
             docs/paper_journal.json share/paper_journal.json \
+            docs/demo_account.json share/demo_account.json \
             data/paper_signals.csv data/paper_checks.csv \
             data/paper_outcomes.json data/paper_readiness.json \
+            data/demo_account.json data/demo_equity.json data/demo_trades.csv \
             data/paper_state.json data/paper_state_*.json \
             data/telegram_notified.json || true
           if git diff --staged --quiet; then

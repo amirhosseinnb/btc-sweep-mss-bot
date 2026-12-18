@@ -1,0 +1,121 @@
+{
+  "points": [
+    {
+      "time": "2025-11-30T15:00:00-05:00",
+      "equity": 10000.0,
+      "event": "start"
+    },
+    {
+      "time": "2025-12-02T07:00:00-05:00",
+      "equity": 9897.63,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": -102.37
+    },
+    {
+      "time": "2025-12-22T07:00:00-05:00",
+      "equity": 9797.03,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": -100.6
+    },
+    {
+      "time": "2026-04-19T16:00:00-04:00",
+      "equity": 9697.45,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -99.57
+    },
+    {
+      "time": "2026-06-02T20:00:00-04:00",
+      "equity": 9935.7,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": 238.25
+    },
+    {
+      "time": "2026-05-23T16:00:00-04:00",
+      "equity": 9834.49,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": -101.21
+    },
+    {
+      "time": "2026-06-30T20:00:00-04:00",
+      "equity": 10073.86,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 239.37
+    },
+    {
+      "time": "2026-07-04T08:00:00-04:00",
+      "equity": 9971.14,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -102.72
+    },
+    {
+      "time": "2026-08-08T04:00:00-04:00",
+      "equity": 9869.42,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": -101.72
+    },
+    {
+      "time": "2026-09-15T08:00:00-04:00",
+      "equity": 9768.61,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -100.81
+    },
+    {
+      "time": "2026-11-05T07:00:00-05:00",
+      "equity": 9669.31,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": -99.3
+    },
+    {
+      "time": "2026-11-12T23:00:00-05:00",
+      "equity": 9908.23,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 238.92
+    },
+    {
+      "time": "2026-11-13T19:00:00-05:00",
+      "equity": 10153.81,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": 245.59
+    }
+  ],
+  "account": {
+    "mode": "virtual_demo",
+    "orders_enabled": false,
+    "exchange": null,
+    "preset": "javid",
+    "initial_equity": 10000.0,
+    "equity": 10153.81,
+    "total_pnl": 153.81,
+    "max_drawdown": 0.0402,
+    "n_trades": 12,
+    "n_closed": 12,
+    "n_open": 0,
+    "n_wins": 4,
+    "win_rate": 0.3333,
+    "profit_factor": 1.1903,
+    "risk_per_trade": 0.01,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0,
+    "spread_bps": 2.0,
+    "updated_at": {
+      "gregorian": "2026-12-18 11:11",
+      "jalali": "1405/09/27 11:11",
+      "label": "2026-12-18 11:11 · 1405/09/27 11:11"
+    },
+    "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
+    "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
+    "note_fa": "حساب Demo مجازی روی سیگنال‌های javid با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست."
+  }
+}

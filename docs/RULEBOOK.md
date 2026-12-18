@@ -82,6 +82,15 @@ python validate.py
 
 پوشش اجرایی قوانین، بک‌تست، Walk-Forward، Paper فقط‌خواندنی، و گزارش UI کامل است.
 
+## فاز ۱٫۵ — Demo مجازی
+
+حساب مجازی روی سیگنال‌های `javid` با کارمزد/اسلیپیج شبیه‌سازی‌شده — `demo_trader.py`.  
+بدون کلید صرافی، بدون Testnet، بدون سفارش واقعی. گیت‌های آمادگی را دور نمی‌زند.
+
+```bash
+python demo_trader.py --days 400
+```
+
 ## خارج از فاز ۱ (عمدی)
 
-FastAPI / Next.js / PostgreSQL / سفارش واقعی صرافی — مسیر بعدی فقط بعد از پایداری Paper: Demo/Testnet → Live.
+Binance Futures Testnet / سفارش واقعی — فقط بعد از `phase2_ready`: Paper → Demo مجازی → Testnet → Live.

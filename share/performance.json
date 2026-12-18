@@ -1,8 +1,8 @@
 {
   "generated_at": {
-    "gregorian": "2026-12-18 10:50",
-    "jalali": "1405/09/27 10:50",
-    "label": "2026-12-18 10:50 · 1405/09/27 10:50"
+    "gregorian": "2026-12-18 11:11",
+    "jalali": "1405/09/27 11:11",
+    "label": "2026-12-18 11:11 · 1405/09/27 11:11"
   },
   "generated_note_fa": "گزارش بک‌تست آفلاین با کارمزد/اسلیپیج/ریسک؛ سفارش واقعی نیست.",
   "phase1_status": "complete_read_only",
@@ -9138,7 +9138,7 @@
     ]
   },
   "paper_outcomes": {
-    "updated_at_utc": "2026-12-18T10:50:30.622037+00:00",
+    "updated_at_utc": "2026-12-18T11:11:20.469403+00:00",
     "n_signals": 12,
     "n_closed": 12,
     "n_open": 0,
@@ -10835,9 +10835,9 @@
   },
   "readiness": {
     "updated_at": {
-      "gregorian": "2026-12-18 10:50",
-      "jalali": "1405/09/27 10:50",
-      "label": "2026-12-18 10:50 · 1405/09/27 10:50"
+      "gregorian": "2026-12-18 11:11",
+      "jalali": "1405/09/27 11:11",
+      "label": "2026-12-18 11:11 · 1405/09/27 11:11"
     },
     "phase2_ready": false,
     "progress_overall": 0.6578,
@@ -10878,7 +10878,7 @@
       }
     ],
     "paper": {
-      "updated_at_utc": "2026-12-18T10:50:30.622037+00:00",
+      "updated_at_utc": "2026-12-18T11:11:20.469403+00:00",
       "n_signals": 12,
       "n_closed": 12,
       "n_open": 0,
@@ -10986,6 +10986,12 @@
       "code": "paper_journal.py"
     },
     {
+      "id": "demo_virtual",
+      "title_fa": "حساب Demo مجازی (بدون صرافی)",
+      "status": "done",
+      "code": "demo_trader.py"
+    },
+    {
       "id": "report",
       "title_fa": "گزارش بازارها + شمسی در UI",
       "status": "done",
@@ -10993,9 +10999,9 @@
     },
     {
       "id": "live_orders",
-      "title_fa": "سفارش واقعی صرافی",
+      "title_fa": "سفارش واقعی / Testnet",
       "status": "phase2",
-      "code": "عمداً خاموش تا پایداری"
+      "code": "عمداً خاموش تا phase2_ready"
     }
   ]
 }

@@ -19,6 +19,7 @@ from live_diagnostics import (
     paper_journal_rows,
     paper_journal_summary,
 )
+from demo_trader import load_demo_account, sync_demo_account
 from notify_telegram import maybe_notify_paper_signal
 from paper_journal import OUTCOMES_PATH, READINESS_PATH
 from paper_trader import (
@@ -168,9 +169,14 @@ def build_snapshot(
     if READINESS_PATH.exists():
         readiness = json.loads(READINESS_PATH.read_text(encoding="utf-8"))
 
+    try:
+        demo_account = sync_demo_account(days=days, resolve_paper=False)
+    except Exception:
+        demo_account = load_demo_account()
+
     return {
         "status": "online",
-        "mode": "read_only_paper",
+        "mode": "read_only_paper_demo",
         "connected_to_market": True,
         "orders_enabled": False,
         "preset": preset,
@@ -197,8 +203,9 @@ def build_snapshot(
         "paper_outcomes": paper_outcomes,
         "paper_journal": journal,
         "readiness": readiness,
+        "demo_account": demo_account,
         "telegram_notify": notify_status,
-        "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. امتیازها طبق قوانین و منابع (۱۲×۰–۲).",
+        "note_fa": "اتصال فقط برای خواندن قیمت و سیگنال آزمایشی است؛ سفارش واقعی ارسال نمی‌شود. حساب Demo مجازی است و Testnet خاموش مانده.",
     }
 
 
