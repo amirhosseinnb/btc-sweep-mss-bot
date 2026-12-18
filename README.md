@@ -119,7 +119,13 @@ set TELEGRAM_CHAT_ID=...
 python notify_telegram.py --demo-daily
 python notify_telegram.py --demo-daily --force   # ارسال دوبارهٔ همان روز
 python notify_telegram.py --project-briefing     # گزارش کامل وضعیت برای اعضا
+python telegram_bot.py --announce --once         # اعلام دستورات در گروه
+python telegram_bot.py --once                    # پاسخ به /status /rules /sfp /site
+python telegram_bot.py --loop                    # اجرای محلی پیوسته
 ```
+
+دستورهای گروه: `/help` `/status` `/demo` `/rules` `/sfp` `/site`  
+(بات هر ۵ دقیقه در CI آپدیت‌ها را می‌خواند؛ برای پاسخ فوری محلی `--loop` بزنید.)
 
 `make_share_report.py` فقط `performance.json` را تازه می‌کند و HTML سایت را بازنویسی نمی‌کند.
 

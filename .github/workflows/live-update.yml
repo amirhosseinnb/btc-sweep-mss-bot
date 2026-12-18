@@ -24,6 +24,7 @@ on:
       - "targets.py"
       - "jalali.py"
       - "notify_telegram.py"
+      - "telegram_bot.py"
 
 permissions:
   contents: write

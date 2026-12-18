@@ -78,21 +78,29 @@ def rtl_fa(text: str) -> str:
     return "\n".join(out)
 
 
-def send_telegram_message(text: str) -> bool:
+def send_telegram_message(
+    text: str,
+    *,
+    chat_id: str | None = None,
+    reply_to_message_id: int | None = None,
+) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID", ""))
-    if not token or not chat_id:
+    target = _clean_chat_id(chat_id or os.environ.get("TELEGRAM_CHAT_ID", ""))
+    if not token or not target:
         return False
     payload = rtl_fa(text)
+    params: dict = {
+        "chat_id": target,
+        "text": payload,
+        "disable_web_page_preview": "true",
+    }
+    if reply_to_message_id is not None:
+        params["reply_to_message_id"] = str(int(reply_to_message_id))
     try:
         data = _api(
             token,
             "sendMessage",
-            {
-                "chat_id": chat_id,
-                "text": payload,
-                "disable_web_page_preview": "true",
-            },
+            params,
         )
     except Exception as exc:  # noqa: BLE001
         # Surface Telegram body (e.g. "chat not found") for CI logs.
@@ -406,6 +414,62 @@ def format_project_briefing(
         f"🔗  جزئیات کامل:\n{SITE_URL}"
     )
     return [part1, part2, part3]
+
+
+def format_help() -> str:
+    return (
+        "🤖  AJV  ·  راهنمای دستورات بات\n"
+        "────────────────────\n"
+        "\n"
+        "اعضای گروه می‌توانند این دستورها را بفرستند:\n"
+        "\n"
+        "/help     راهنمای دستورات\n"
+        "/status   وضعیت Demo و آمادگی فاز بعد\n"
+        "/demo     گزارش حساب Demo مجازی\n"
+        "/rules    خلاصه قوانین مسیر اصلی (javid)\n"
+        "/sfp      توضیح استراتژی پژوهشی SFP\n"
+        "/site     لینک گزارش زنده\n"
+        "\n"
+        "────────────────────\n"
+        "ℹ️  فعلاً فقط همین دستورهای ثابت فعال‌اند.\n"
+        "سؤال آزاد متنی در مرحلهٔ بعدی اضافه می‌شود.\n"
+        "🚫  سفارش واقعی ارسال نمی‌شود."
+    )
+
+
+def format_rules_brief() -> str:
+    return (
+        "📘  AJV  ·  خلاصه قوانین مسیر اصلی (javid)\n"
+        "────────────────────\n"
+        "\n"
+        "• هم‌راستایی با روند بالاتر (HTF Bias)\n"
+        "• فقط سشن London / New York\n"
+        "• Liquidity Sweep + بازگشت به CRT\n"
+        "• Divergence و Displacement در مسیر کامل\n"
+        "• امتیاز ۲۴تایی (۱۲ فاکتور × ۰ تا ۲)\n"
+        "• حداقل امتیاز ۱۶ — سیگنال Weak رد می‌شود\n"
+        "• حداقل نسبت سود به ضرر: ۲٫۵\n"
+        "• هدف نقدینگی + مدیریت Breakeven / Partial\n"
+        "• ریسک حدود ۱٪ در حساب Demo مجازی\n"
+        "\n"
+        "این مسیر اصلی تیم است.\n"
+        f"🔗  {SITE_URL}"
+    )
+
+
+def format_site() -> str:
+    return (
+        "🔗  AJV  ·  گزارش زنده پروژه\n"
+        "────────────────────\n"
+        "\n"
+        f"{SITE_URL}\n"
+        "\n"
+        "در سایت می‌توانید ببینید:\n"
+        "• وضعیت زنده بازار\n"
+        "• ژورنال Paper\n"
+        "• حساب Demo مجازی\n"
+        "• تب‌های best / javid / SFP"
+    )
 
 
 def format_sfp_briefing() -> str:

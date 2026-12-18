@@ -97,6 +97,14 @@ python notify_telegram.py --demo-daily
 
 گزارش روزانهٔ Demo به تلگرام (یک‌بار در روز UTC) با همان secrets گروه ارسال می‌شود.
 
+دستورهای گروه (بات پاسخ‌گو — فاز ۱):
+
+```text
+/help   /status   /demo   /rules   /sfp   /site
+```
+
+کد: `telegram_bot.py` · polling هر ۵ دقیقه در CI.
+
 ## فاز ۲ — Binance Futures Testnet
 
 فقط Testnet (نه mainnet):
