@@ -177,22 +177,42 @@ def sync_demo_account(
             "equity_after": None,
         }
 
-        if status == "closed" and trade["exit_mid"] is not None:
-            fill_exit = _adverse_fill(
-                side,
-                float(trade["exit_mid"]),
-                is_entry=False,
-                slippage_bps=SLIPPAGE_BPS,
-                spread_bps=SPREAD_BPS,
-            )
-            exit_fee = _apply_fee(size * fill_exit, FEE_BPS)
-            if side is Side.LONG:
-                gross = (fill_exit - fill_entry) * size
+        if status == "closed" and (
+            trade["exit_mid"] is not None or pd.notna(sig.get("pnl_r"))
+        ):
+            # Prefer paper pnl_r (includes BE/partial management) so Demo matches journal.
+            if pd.notna(sig.get("pnl_r")):
+                pnl_r_paper = float(sig["pnl_r"])
+                exit_mid = (
+                    float(trade["exit_mid"])
+                    if trade["exit_mid"] is not None
+                    else float(fill_entry)
+                )
+                fill_exit = _adverse_fill(
+                    side,
+                    exit_mid,
+                    is_entry=False,
+                    slippage_bps=SLIPPAGE_BPS,
+                    spread_bps=SPREAD_BPS,
+                )
+                exit_fee = _apply_fee(size * fill_exit, FEE_BPS)
+                pnl = risk_amount * pnl_r_paper - entry_fee - exit_fee
+                pnl_r = (pnl / risk_amount) if risk_amount > 0 else 0.0
             else:
-                gross = (fill_entry - fill_exit) * size
-            pnl = gross - entry_fee - exit_fee
-            risk_per_unit = abs(fill_entry - stop)
-            pnl_r = (pnl / risk_amount) if risk_amount > 0 else 0.0
+                fill_exit = _adverse_fill(
+                    side,
+                    float(trade["exit_mid"]),
+                    is_entry=False,
+                    slippage_bps=SLIPPAGE_BPS,
+                    spread_bps=SPREAD_BPS,
+                )
+                exit_fee = _apply_fee(size * fill_exit, FEE_BPS)
+                if side is Side.LONG:
+                    gross = (fill_exit - fill_entry) * size
+                else:
+                    gross = (fill_entry - fill_exit) * size
+                pnl = gross - entry_fee - exit_fee
+                pnl_r = (pnl / risk_amount) if risk_amount > 0 else 0.0
             equity = equity + pnl
             peak = max(peak, equity)
             dd = (peak - equity) / peak if peak > 0 else 0.0

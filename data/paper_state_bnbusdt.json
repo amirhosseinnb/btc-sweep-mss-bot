@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-18T11:26:39.016008+00:00",
+  "symbol": "BNBUSDT",
+  "timeframe": "4h",
+  "preset": "javid",
+  "last_closed_bar": "2026-12-17 23:00:00-05:00",
+  "last_close": 432.3,
+  "mark_price": 433.5,
+  "n_bars": 2399,
+  "n_signals_total": 2,
+  "new_signal": false,
+  "min_score": 16,
+  "risk_reward": 2.5
+}

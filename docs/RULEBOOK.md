@@ -87,6 +87,9 @@ python validate.py
 حساب مجازی روی سیگنال‌های `javid` با کارمزد/اسلیپیج شبیه‌سازی‌شده — `demo_trader.py`.  
 بدون کلید صرافی، بدون Testnet، بدون سفارش واقعی. گیت‌های آمادگی را دور نمی‌زند.
 
+Paper/Demo برای خروج از معامله همان مدیریت javid را اعمال می‌کنند (breakeven + partial) تا با بک‌تست هم‌تراز باشند — `paper_journal.resolve_signal_outcome`.  
+نمادهای Paper: BTC / ETH / SOL / BNB / LINK.
+
 ```bash
 python demo_trader.py --days 400
 ```

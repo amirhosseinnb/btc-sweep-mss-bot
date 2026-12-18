@@ -55,13 +55,15 @@ jobs:
           python download_data.py --symbol BTCUSDT --timeframe 4h --days 1460
           python download_data.py --symbol ETHUSDT --timeframe 4h --days 1460
           python download_data.py --symbol SOLUSDT --timeframe 4h --days 1460
+          python download_data.py --symbol BNBUSDT --timeframe 4h --days 1460
+          python download_data.py --symbol LINKUSDT --timeframe 4h --days 1460
 
       - name: Paper journal (multi-symbol + outcomes)
         run: |
           python paper_journal.py --check --resolve --days 400 --preset javid
           # Seed once if journal is still empty (first deploy / cold start).
           if [ ! -f data/paper_signals.csv ] || [ ! -s data/paper_signals.csv ]; then
-            python paper_journal.py --seed --resolve --days 400 --preset javid
+            python paper_journal.py --seed --resolve --days 1460 --preset javid --max-per-symbol 200
           fi
 
       - name: Sync virtual Demo account

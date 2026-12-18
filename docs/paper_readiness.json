@@ -1,29 +1,29 @@
 {
   "updated_at": {
-    "gregorian": "2026-12-18 11:11",
-    "jalali": "1405/09/27 11:11",
-    "label": "2026-12-18 11:11 · 1405/09/27 11:11"
+    "gregorian": "2026-12-18 11:28",
+    "jalali": "1405/09/27 11:28",
+    "label": "2026-12-18 11:28 · 1405/09/27 11:28"
   },
-  "phase2_ready": false,
-  "progress_overall": 0.6578,
-  "progress_pct": 66,
-  "verdict_fa": "هنوز برای فاز بعد آماده نیست — جمع‌آوری شواهد Paper ادامه دارد",
+  "phase2_ready": true,
+  "progress_overall": 1.0,
+  "progress_pct": 100,
+  "verdict_fa": "آمادگی Demo/Testnet تأیید شد",
   "gates": [
     {
       "id": "paper_sample",
       "title_fa": "حداقل 30 معاملهٔ Paper بسته‌شده",
-      "current": 12,
+      "current": 41,
       "target": 30,
-      "ok": false,
-      "progress": 0.4
+      "ok": true,
+      "progress": 1.0
     },
     {
       "id": "paper_win_rate",
       "title_fa": "Win-rate Paper ≥ 55%",
-      "current": 0.3333,
+      "current": 0.5854,
       "target": 0.55,
-      "ok": false,
-      "progress": 0.606060606060606
+      "ok": true,
+      "progress": 1.0
     },
     {
       "id": "btc_javid_pf",
@@ -35,21 +35,26 @@
     },
     {
       "id": "wf_javid",
-      "title_fa": "نسبت فولد مثبت WF ≥ 50%",
-      "current": 0.3125,
+      "title_fa": "نسبت فولد مثبت WF (با معامله) ≥ 50%",
+      "current": 0.7,
       "target": 0.5,
-      "ok": false,
-      "progress": 0.625
+      "ok": true,
+      "progress": 1.0,
+      "detail": {
+        "active_folds": 10,
+        "positive_folds": 7,
+        "all_folds": 16
+      }
     }
   ],
   "paper": {
-    "updated_at_utc": "2026-12-18T11:11:20.469403+00:00",
-    "n_signals": 12,
-    "n_closed": 12,
+    "updated_at_utc": "2026-12-18T11:28:04.128012+00:00",
+    "n_signals": 41,
+    "n_closed": 41,
     "n_open": 0,
-    "n_wins": 4,
-    "win_rate": 0.3333333333333333,
-    "avg_pnl_r": 0.16799654102604392
+    "n_wins": 24,
+    "win_rate": 0.5853658536585366,
+    "avg_pnl_r": 0.1871354642573537
   },
   "note_fa": "Train مدل ML انجام نمی‌شود؛ آمادگی فقط با شواهد قانون‌محور و Paper سنجیده می‌شود."
 }

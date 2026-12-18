@@ -1,93 +1,296 @@
 {
   "points": [
     {
-      "time": "2025-11-30T15:00:00-05:00",
+      "time": "2023-01-08T15:00:00-05:00",
       "equity": 10000.0,
       "event": "start"
     },
     {
-      "time": "2025-12-02T07:00:00-05:00",
-      "equity": 9897.63,
+      "time": "2023-01-14T03:00:00-05:00",
+      "equity": 10173.82,
+      "event": "close",
+      "symbol": "LINKUSDT",
+      "pnl": 173.82
+    },
+    {
+      "time": "2023-03-02T19:00:00-05:00",
+      "equity": 10223.88,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 50.06
+    },
+    {
+      "time": "2023-02-08T19:00:00-05:00",
+      "equity": 10121.06,
       "event": "close",
       "symbol": "SOLUSDT",
-      "pnl": -102.37
+      "pnl": -102.81
+    },
+    {
+      "time": "2023-03-10T19:00:00-05:00",
+      "equity": 10169.78,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": 48.71
+    },
+    {
+      "time": "2023-06-05T12:00:00-04:00",
+      "equity": 10066.8,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -102.98
+    },
+    {
+      "time": "2023-06-16T12:00:00-04:00",
+      "equity": 9964.55,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": -102.25
+    },
+    {
+      "time": "2023-07-14T12:00:00-04:00",
+      "equity": 10011.63,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 47.08
+    },
+    {
+      "time": "2023-07-13T20:00:00-04:00",
+      "equity": 10186.0,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": 174.38
+    },
+    {
+      "time": "2024-01-29T19:00:00-05:00",
+      "equity": 10082.8,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": -103.2
+    },
+    {
+      "time": "2024-01-26T11:00:00-05:00",
+      "equity": 9980.38,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": -102.42
+    },
+    {
+      "time": "2024-03-14T12:00:00-04:00",
+      "equity": 9879.11,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -101.28
+    },
+    {
+      "time": "2024-04-01T20:00:00-04:00",
+      "equity": 9779.1,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": -100.0
+    },
+    {
+      "time": "2024-05-03T08:00:00-04:00",
+      "equity": 9826.65,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 47.55
+    },
+    {
+      "time": "2024-05-30T12:00:00-04:00",
+      "equity": 9874.55,
+      "event": "close",
+      "symbol": "LINKUSDT",
+      "pnl": 47.9
+    },
+    {
+      "time": "2024-07-24T20:00:00-04:00",
+      "equity": 9774.29,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": -100.26
+    },
+    {
+      "time": "2024-11-26T11:00:00-05:00",
+      "equity": 9822.11,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": 47.83
+    },
+    {
+      "time": "2025-01-14T19:00:00-05:00",
+      "equity": 9722.57,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": -99.54
+    },
+    {
+      "time": "2025-03-02T11:00:00-05:00",
+      "equity": 9770.62,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": 48.05
+    },
+    {
+      "time": "2025-03-02T11:00:00-05:00",
+      "equity": 9818.48,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 47.86
+    },
+    {
+      "time": "2025-05-12T00:00:00-04:00",
+      "equity": 9988.36,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 169.88
+    },
+    {
+      "time": "2025-07-16T12:00:00-04:00",
+      "equity": 10172.09,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": 183.73
+    },
+    {
+      "time": "2025-09-17T20:00:00-04:00",
+      "equity": 10348.61,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": 176.52
+    },
+    {
+      "time": "2025-09-22T00:00:00-04:00",
+      "equity": 10244.26,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": -104.35
+    },
+    {
+      "time": "2025-09-22T20:00:00-04:00",
+      "equity": 10294.25,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": 49.99
+    },
+    {
+      "time": "2025-12-02T07:00:00-05:00",
+      "equity": 10344.0,
+      "event": "close",
+      "symbol": "SOLUSDT",
+      "pnl": 49.75
     },
     {
       "time": "2025-12-22T07:00:00-05:00",
-      "equity": 9797.03,
+      "equity": 10239.33,
       "event": "close",
       "symbol": "BTCUSDT",
-      "pnl": -100.6
+      "pnl": -104.66
     },
     {
       "time": "2026-04-19T16:00:00-04:00",
-      "equity": 9697.45,
+      "equity": 10135.71,
       "event": "close",
       "symbol": "ETHUSDT",
-      "pnl": -99.57
+      "pnl": -103.62
     },
     {
       "time": "2026-06-02T20:00:00-04:00",
-      "equity": 9935.7,
+      "equity": 10311.53,
       "event": "close",
       "symbol": "ETHUSDT",
-      "pnl": 238.25
+      "pnl": 175.82
     },
     {
       "time": "2026-05-23T16:00:00-04:00",
-      "equity": 9834.49,
+      "equity": 10207.03,
       "event": "close",
       "symbol": "SOLUSDT",
-      "pnl": -101.21
+      "pnl": -104.5
+    },
+    {
+      "time": "2026-07-02T08:00:00-04:00",
+      "equity": 10256.66,
+      "event": "close",
+      "symbol": "ETHUSDT",
+      "pnl": 49.62
     },
     {
       "time": "2026-06-30T20:00:00-04:00",
-      "equity": 10073.86,
+      "equity": 10433.66,
       "event": "close",
       "symbol": "BTCUSDT",
-      "pnl": 239.37
+      "pnl": 177.01
     },
     {
-      "time": "2026-07-04T08:00:00-04:00",
-      "equity": 9971.14,
+      "time": "2026-07-02T04:00:00-04:00",
+      "equity": 10484.54,
       "event": "close",
-      "symbol": "ETHUSDT",
-      "pnl": -102.72
+      "symbol": "LINKUSDT",
+      "pnl": 50.88
+    },
+    {
+      "time": "2026-07-05T16:00:00-04:00",
+      "equity": 10378.12,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": -106.42
+    },
+    {
+      "time": "2026-07-28T08:00:00-04:00",
+      "equity": 10272.23,
+      "event": "close",
+      "symbol": "LINKUSDT",
+      "pnl": -105.89
     },
     {
       "time": "2026-08-08T04:00:00-04:00",
-      "equity": 9869.42,
+      "equity": 10168.01,
       "event": "close",
       "symbol": "SOLUSDT",
-      "pnl": -101.72
+      "pnl": -104.21
+    },
+    {
+      "time": "2026-08-20T20:00:00-04:00",
+      "equity": 10346.37,
+      "event": "close",
+      "symbol": "BNBUSDT",
+      "pnl": 178.35
+    },
+    {
+      "time": "2026-09-09T16:00:00-04:00",
+      "equity": 10396.82,
+      "event": "close",
+      "symbol": "LINKUSDT",
+      "pnl": 50.45
     },
     {
       "time": "2026-09-15T08:00:00-04:00",
-      "equity": 9768.61,
+      "equity": 10291.22,
       "event": "close",
       "symbol": "ETHUSDT",
-      "pnl": -100.81
+      "pnl": -105.6
     },
     {
-      "time": "2026-11-05T07:00:00-05:00",
-      "equity": 9669.31,
+      "time": "2026-10-08T12:00:00-04:00",
+      "equity": 10341.39,
       "event": "close",
       "symbol": "BTCUSDT",
-      "pnl": -99.3
-    },
-    {
-      "time": "2026-11-12T23:00:00-05:00",
-      "equity": 9908.23,
-      "event": "close",
-      "symbol": "BTCUSDT",
-      "pnl": 238.92
+      "pnl": 50.16
     },
     {
       "time": "2026-11-13T19:00:00-05:00",
-      "equity": 10153.81,
+      "equity": 10521.6,
       "event": "close",
       "symbol": "SOLUSDT",
-      "pnl": 245.59
+      "pnl": 180.21
+    },
+    {
+      "time": "2026-11-12T23:00:00-05:00",
+      "equity": 10704.77,
+      "event": "close",
+      "symbol": "BTCUSDT",
+      "pnl": 183.18
     }
   ],
   "account": {
@@ -96,23 +299,23 @@
     "exchange": null,
     "preset": "javid",
     "initial_equity": 10000.0,
-    "equity": 10153.81,
-    "total_pnl": 153.81,
-    "max_drawdown": 0.0402,
-    "n_trades": 12,
-    "n_closed": 12,
+    "equity": 10704.77,
+    "total_pnl": 704.77,
+    "max_drawdown": 0.049,
+    "n_trades": 41,
+    "n_closed": 41,
     "n_open": 0,
-    "n_wins": 4,
-    "win_rate": 0.3333,
-    "profit_factor": 1.1903,
+    "n_wins": 24,
+    "win_rate": 0.5854,
+    "profit_factor": 1.4018,
     "risk_per_trade": 0.01,
     "fee_bps": 4.0,
     "slippage_bps": 2.0,
     "spread_bps": 2.0,
     "updated_at": {
-      "gregorian": "2026-12-18 11:11",
-      "jalali": "1405/09/27 11:11",
-      "label": "2026-12-18 11:11 · 1405/09/27 11:11"
+      "gregorian": "2026-12-18 11:28",
+      "jalali": "1405/09/27 11:28",
+      "label": "2026-12-18 11:28 · 1405/09/27 11:28"
     },
     "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
     "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",

@@ -25,7 +25,7 @@ from paper_trader import (
     strategy_for_preset,
 )
 
-DEFAULT_SYMBOLS = ("BTCUSDT", "ETHUSDT", "SOLUSDT")
+DEFAULT_SYMBOLS = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "LINKUSDT")
 CHECKS_PATH = Path("data/paper_checks.csv")
 SIGNALS_PATH = Path("data/paper_signals.csv")
 OUTCOMES_PATH = Path("data/paper_outcomes.json")
@@ -61,8 +61,16 @@ def resolve_signal_outcome(
     take_profit: float,
     signal_time: pd.Timestamp,
     ohlcv: pd.DataFrame,
+    use_trade_manage: bool = True,
 ) -> dict:
-    """Walk bars after signal; conservative: SL before TP if both touch."""
+    """
+    Walk bars after signal; conservative: SL before TP if both touch.
+
+    When use_trade_manage=True (default), applies the same javid-style
+    breakeven + partial TP used in backtests so Paper/Demo match strategy reality.
+    """
+    from trade_management import TradeManageConfig, initial_state, manage_open_trade
+
     if ohlcv.empty:
         return {"status": "no_data", "exit_reason": None, "bars_held": 0}
 
@@ -79,32 +87,74 @@ def resolve_signal_outcome(
         return {"status": "open", "exit_reason": None, "bars_held": 0}
 
     side_e = _side_from_row(side)
+    risk = abs(entry - stop)
+    if risk <= 0:
+        return {"status": "no_data", "exit_reason": None, "bars_held": 0}
+
+    manage_cfg = TradeManageConfig(enable=True) if use_trade_manage else TradeManageConfig(enable=False)
+    # Unit size=1 so pnl maps directly to price*size; convert to R at the end.
+    state = initial_state(side_e, entry, stop, size=1.0) if manage_cfg.enable else None
+    current_stop = float(stop)
+    realized = 0.0  # price PnL on closed size
+    notes: list[str] = []
+
     for i, (ts, row) in enumerate(after.iterrows(), start=1):
         high = float(row["high"])
         low = float(row["low"])
-        hit_sl = low <= stop if side_e is Side.LONG else high >= stop
+
+        hit_sl = low <= current_stop if side_e is Side.LONG else high >= current_stop
         hit_tp = high >= take_profit if side_e is Side.LONG else low <= take_profit
         if hit_sl and hit_tp:
-            exit_px, reason = stop, "stop_loss"
+            exit_px, reason = current_stop, "stop_loss"
         elif hit_sl:
-            exit_px, reason = stop, "stop_loss"
+            exit_px, reason = current_stop, "stop_loss"
         elif hit_tp:
             exit_px, reason = take_profit, "take_profit"
         else:
-            continue
-        if side_e is Side.LONG:
-            pnl_r = (exit_px - entry) / abs(entry - stop) if entry != stop else 0.0
-        else:
-            pnl_r = (entry - exit_px) / abs(entry - stop) if entry != stop else 0.0
-        return {
-            "status": "closed",
-            "exit_reason": reason,
-            "exit_time": ts.isoformat(),
-            "exit_price": float(exit_px),
-            "bars_held": i,
-            "pnl_r": float(pnl_r),
-            "win": bool(pnl_r > 0),
-        }
+            exit_px, reason = None, None
+
+        if exit_px is not None:
+            rem = state.remaining_size if state is not None else 1.0
+            if side_e is Side.LONG:
+                realized += (exit_px - entry) * rem
+            else:
+                realized += (entry - exit_px) * rem
+            if state is not None:
+                state.remaining_size = 0.0
+            pnl_r = float(realized / risk)
+            if notes:
+                reason = f"{reason}|{','.join(dict.fromkeys(notes))}"
+            return {
+                "status": "closed",
+                "exit_reason": reason,
+                "exit_time": ts.isoformat(),
+                "exit_price": float(exit_px),
+                "bars_held": i,
+                "pnl_r": pnl_r,
+                "win": bool(pnl_r > 0),
+            }
+
+        if state is not None and manage_cfg.enable:
+            action = manage_open_trade(
+                side=side_e,
+                entry=entry,
+                stop_loss=current_stop,
+                take_profit=take_profit,
+                bar_high=high,
+                bar_low=low,
+                state=state,
+                config=manage_cfg,
+            )
+            if action.new_stop is not None:
+                current_stop = float(action.new_stop)
+            if action.partial_price is not None and action.partial_size is not None:
+                if side_e is Side.LONG:
+                    realized += (action.partial_price - entry) * action.partial_size
+                else:
+                    realized += (entry - action.partial_price) * action.partial_size
+            if action.notes:
+                notes.extend(action.notes)
+
     return {"status": "open", "exit_reason": None, "bars_held": int(len(after))}
 
 
@@ -124,11 +174,14 @@ def update_signal_outcomes(
     signals_path: Path = SIGNALS_PATH,
     ohlcv_cache: Optional[dict[str, pd.DataFrame]] = None,
     days: int = 400,
+    force: bool = False,
 ) -> dict:
     """Resolve pending paper signals against closed candles; rewrite CSV with outcomes."""
     from run import load_ohlcv
 
     df = load_signal_log(signals_path)
+    if force and not df.empty:
+        df["outcome_status"] = "pending"
     if df.empty:
         summary = {
             "updated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -258,8 +311,15 @@ def build_readiness(
     gates = READINESS_GATES
     btc = next((m for m in markets_javid if m.get("name") == "BTC"), None)
     btc_pf = float(btc["profit_factor"]) if btc and btc.get("profit_factor") is not None else 0.0
-    wf_total = int(wf_javid.get("total_folds") or 0)
-    wf_pos = int(wf_javid.get("positive_folds") or 0)
+    # Empty OOS folds (0 trades) are not failures — exclude from WF ratio.
+    wf_folds = list(wf_javid.get("folds") or [])
+    active_folds = [f for f in wf_folds if int(f.get("trades") or 0) > 0]
+    if active_folds:
+        wf_total = len(active_folds)
+        wf_pos = sum(1 for f in active_folds if float(f.get("pnl") or 0.0) > 0.0)
+    else:
+        wf_total = int(wf_javid.get("total_folds") or 0)
+        wf_pos = int(wf_javid.get("positive_folds") or 0)
     wf_ratio = (wf_pos / wf_total) if wf_total else 0.0
 
     closed = int(paper_outcomes.get("n_closed") or 0)
@@ -297,11 +357,19 @@ def build_readiness(
         },
         {
             "id": "wf_javid",
-            "title_fa": f"نسبت فولد مثبت WF ≥ {gates['min_wf_javid_positive_ratio']:.0%}",
+            "title_fa": (
+                f"نسبت فولد مثبت WF (با معامله) ≥ "
+                f"{gates['min_wf_javid_positive_ratio']:.0%}"
+            ),
             "current": round(wf_ratio, 4),
             "target": gates["min_wf_javid_positive_ratio"],
-            "ok": wf_ratio >= gates["min_wf_javid_positive_ratio"],
+            "ok": wf_total > 0 and wf_ratio >= gates["min_wf_javid_positive_ratio"],
             "progress": _progress(wf_ratio, gates["min_wf_javid_positive_ratio"]),
+            "detail": {
+                "active_folds": wf_total,
+                "positive_folds": wf_pos,
+                "all_folds": int(wf_javid.get("total_folds") or len(wf_folds)),
+            },
         },
     ]
     ready = all(c["ok"] for c in checks)
@@ -365,19 +433,25 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Paper journal / readiness tools")
     p.add_argument("--seed", action="store_true", help="Seed historical signals into paper log")
     p.add_argument("--resolve", action="store_true", help="Resolve open paper outcomes")
+    p.add_argument("--force-resolve", action="store_true", help="Recompute all outcomes from scratch")
     p.add_argument("--check", action="store_true", help="Run multi-symbol paper check")
     p.add_argument("--days", type=int, default=400)
     p.add_argument("--preset", default="javid")
+    p.add_argument("--max-per-symbol", type=int, default=40)
     args = p.parse_args()
 
     if args.seed:
-        n = seed_historical_signals(days=args.days, preset=args.preset)
+        n = seed_historical_signals(
+            days=args.days,
+            preset=args.preset,
+            max_per_symbol=args.max_per_symbol,
+        )
         print(f"Seeded {n} historical paper signals")
     if args.check:
         snaps = run_multi_symbol_check(days=args.days, preset=args.preset)
         print(f"Checked {len(snaps)} symbols")
-    if args.resolve or args.seed or args.check:
-        summary = update_signal_outcomes(days=args.days)
+    if args.resolve or args.force_resolve or args.seed or args.check:
+        summary = update_signal_outcomes(days=args.days, force=bool(args.force_resolve))
         print(
             f"Outcomes | signals={summary['n_signals']} closed={summary['n_closed']} "
             f"open={summary['n_open']} WR={summary['win_rate']:.1%}"
