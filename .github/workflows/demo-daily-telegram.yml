@@ -14,6 +14,15 @@ on:
         options:
           - "false"
           - "true"
+      mode:
+        description: "What to send"
+        required: false
+        default: "daily"
+        type: choice
+        options:
+          - "daily"
+          - "briefing"
+          - "both"
 
 permissions:
   contents: write
@@ -50,17 +59,27 @@ jobs:
           python paper_journal.py --check --resolve --days 400 --preset javid
           python demo_trader.py --days 400 --no-resolve
 
-      - name: Send Demo daily Telegram
+      - name: Send Telegram updates
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # First a short connectivity ping (clearer errors), then daily digest.
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
-            python notify_telegram.py --test
-            python notify_telegram.py --demo-daily --force
-          else
-            python notify_telegram.py --demo-daily
+          MODE="${{ inputs.mode }}"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            MODE="daily"
+          fi
+          if [ -z "$MODE" ]; then MODE="daily"; fi
+
+          if [ "$MODE" = "briefing" ] || [ "$MODE" = "both" ]; then
+            python notify_telegram.py --project-briefing
+          fi
+
+          if [ "$MODE" = "daily" ] || [ "$MODE" = "both" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+              python notify_telegram.py --demo-daily --force
+            else
+              python notify_telegram.py --demo-daily
+            fi
           fi
 
       - name: Commit digest state

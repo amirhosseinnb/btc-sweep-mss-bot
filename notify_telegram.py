@@ -62,18 +62,35 @@ def _clean_chat_id(raw: str) -> str:
     return cleaned.strip()
 
 
+def rtl_fa(text: str) -> str:
+    """Force Persian/Telegram lines to render right-to-left."""
+    rlm = "\u200f"
+    out: list[str] = []
+    for line in (text or "").splitlines():
+        if not line.strip():
+            out.append(line)
+            continue
+        # Don't double-prefix.
+        if line.startswith(rlm):
+            out.append(line)
+        else:
+            out.append(rlm + line)
+    return "\n".join(out)
+
+
 def send_telegram_message(text: str) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID", ""))
     if not token or not chat_id:
         return False
+    payload = rtl_fa(text)
     try:
         data = _api(
             token,
             "sendMessage",
             {
                 "chat_id": chat_id,
-                "text": text,
+                "text": payload,
                 "disable_web_page_preview": "true",
             },
         )
@@ -144,21 +161,29 @@ def format_group_signal(
     preset: str,
 ) -> str:
     side_fa = "خرید (Long)" if str(side).lower() == "long" else "فروش (Short)"
-    q = score_quality or "—"
+    q_map = {
+        "a_plus": "عالی A+",
+        "good": "خوب",
+        "review": "متوسط / بررسی",
+        "weak": "ضعیف",
+        "no_trade": "بدون معامله",
+    }
+    q = q_map.get((score_quality or "").lower(), score_quality or "—")
     return (
-        "📡 AJV · سیگنال Paper (فقط‌خواندنی)\n"
-        "────────────────\n"
+        "📡 AJV | سیگنال جدید Paper\n"
+        "\n"
         f"نماد: {symbol}\n"
         f"سمت: {side_fa}\n"
-        f"امتیاز: {int(score)}/24 · {q}\n"
+        f"امتیاز: {int(score)} از ۲۴ ({q})\n"
         f"ورود: {entry}\n"
-        f"حد ضرر: {stop_loss}\n"
-        f"حد سود: {take_profit}\n"
-        f"Preset: {preset}\n"
-        f"زمان: {signal_time}\n"
-        "────────────────\n"
-        "⚠️ سفارش واقعی ارسال نمی‌شود.\n"
-        f"گزارش: {SITE_URL}"
+        f"حد ضرر (SL): {stop_loss}\n"
+        f"حد سود (TP): {take_profit}\n"
+        f"قوانین: {preset}\n"
+        f"زمان کندل: {signal_time}\n"
+        "\n"
+        "این فقط سیگنال آزمایشی است.\n"
+        "هیچ سفارش واقعی / پول واقعی ارسال نمی‌شود.\n"
+        f"گزارش زنده: {SITE_URL}"
     )
 
 
@@ -173,32 +198,185 @@ def format_demo_daily_report(
     pf = account.get("profit_factor")
     n_closed = account.get("n_closed")
     n_open = account.get("n_open")
+    n_wins = account.get("n_wins")
     dd = account.get("max_drawdown")
     preset = account.get("preset") or "javid"
-    pnl_s = f"{float(pnl):+.2f}" if pnl is not None else "—"
+    start = account.get("initial_equity") or 10_000
+    pnl_s = f"{float(pnl):+,.2f}" if pnl is not None else "—"
     wr_s = f"{float(wr) * 100:.1f}%" if wr is not None else "—"
     pf_s = "∞" if pf is None else f"{float(pf):.2f}"
     dd_s = f"{float(dd) * 100:.1f}%" if dd is not None else "—"
     ready = readiness or {}
-    ready_s = (
-        f"آمادگی فاز ۲: {'سبز' if ready.get('phase2_ready') else 'هنوز نه'}"
-        f" · {ready.get('progress_pct', '—')}٪"
-    )
+    ready_flag = "✅ سبز" if ready.get("phase2_ready") else "⏳ هنوز نه"
+    ready_s = f"{ready_flag} ({ready.get('progress_pct', '—')}٪)"
     updated = (account.get("updated_at") or {}).get("label") or "—"
     return (
-        "📊 AJV · گزارش روزانه Demo مجازی\n"
-        "────────────────\n"
-        f"Preset: {preset}\n"
-        f"سرمایه: {equity}\n"
-        f"PnL: {pnl_s} USDT\n"
-        f"برد: {wr_s} · بسته: {n_closed} · باز: {n_open}\n"
-        f"PF: {pf_s} · افت: {dd_s}\n"
-        f"{ready_s}\n"
-        f"به‌روز: {updated}\n"
-        "────────────────\n"
-        "⚠️ پول واقعی نیست · سفارش صرافی خاموش است\n"
-        f"{SITE_URL}"
+        "📊 AJV | گزارش روزانه حساب Demo مجازی\n"
+        "\n"
+        "وضعیت حساب آزمایشی (بدون پول واقعی):\n"
+        f"• قوانین فعال: {preset}\n"
+        f"• سرمایه شروع: {float(start):,.0f} USDT\n"
+        f"• سرمایه الان: {float(equity):,.2f} USDT\n"
+        f"• سود/زیان: {pnl_s} USDT\n"
+        f"• معاملات بسته‌شده: {n_closed} (برد {n_wins} · WR {wr_s})\n"
+        f"• معاملات باز: {n_open}\n"
+        f"• قدرت سود (PF): {pf_s}\n"
+        f"• بیشترین افت: {dd_s}\n"
+        f"• آمادگی فاز بعد: {ready_s}\n"
+        f"• آخرین به‌روزرسانی: {updated}\n"
+        "\n"
+        "یادآوری:\n"
+        "• این حساب مجازی است و به صرافی وصل نیست\n"
+        "• سفارش واقعی خاموش است\n"
+        f"• جزئیات: {SITE_URL}"
     )
+
+
+def format_project_briefing(
+    *,
+    account: Optional[dict] = None,
+    readiness: Optional[dict] = None,
+) -> list[str]:
+    """Full team briefing split into Telegram-safe chunks."""
+    account = account or {}
+    readiness = readiness or {}
+    equity = account.get("equity")
+    pnl = account.get("total_pnl")
+    wr = account.get("win_rate")
+    n_closed = account.get("n_closed")
+    pf = account.get("profit_factor")
+    pnl_s = f"{float(pnl):+,.2f}" if pnl is not None else "—"
+    wr_s = f"{float(wr) * 100:.1f}%" if wr is not None else "—"
+    pf_s = "∞" if pf is None else f"{float(pf):.2f}"
+    ready_flag = "تأیید شده ✅" if readiness.get("phase2_ready") else "هنوز تأیید نشده ⏳"
+    gates = readiness.get("gates") or []
+    gate_lines = []
+    for g in gates:
+        mark = "✅" if g.get("ok") else "❌"
+        gate_lines.append(f"{mark} {g.get('title_fa')}: {g.get('current')} / {g.get('target')}")
+    gates_txt = "\n".join(gate_lines) if gate_lines else "—."
+
+    part1 = (
+        "📣 AJV | گزارش کامل وضعیت پروژه برای اعضا\n"
+        "\n"
+        "۱) پروژه چیست؟\n"
+        "AJV (Amir · Javid · Vahid) یک سیستم معاملاتی قانون‌محور روی کریپتو است.\n"
+        "تمرکز اصلی: BTCUSDT تایم‌فریم ۴ ساعته · ساعت America/New_York\n"
+        "فلسفه: اول بقا، بعد سود · بدون Train مدل ML · فقط قوانین شفاف\n"
+        "\n"
+        "۲) الان در چه فازی هستیم؟\n"
+        "فاز ۱ تحقیق + Paper تمام شده.\n"
+        "فاز ۱٫۵ Demo مجازی فعال است.\n"
+        "فاز ۲ صرافی (Testnet) از نظر گیت‌های داخلی آماده است،\n"
+        "ولی به‌خاطر محدودیت منطقه‌ای Binance/Bybit هنوز به صرافی وصل نیستیم.\n"
+        f"وضعیت آمادگی داخلی: {ready_flag} ({readiness.get('progress_pct', '—')}٪)\n"
+        "\n"
+        "۳) چه چیزهایی الان داریم؟\n"
+        "• موتور قوانین Sweep / MSS / CRT / Divergence / Scoring\n"
+        "• Preset اصلی javid (قوانین کامل)\n"
+        "• Preset پژوهشی SFP\n"
+        "• بک‌تست + Walk-Forward + گزارش سایت\n"
+        "• Paper ژورنال چندنماد (BTC/ETH/SOL/BNB/LINK)\n"
+        "• حساب Demo مجازی با کارمزد و اسلیپیج\n"
+        "• هشدار تلگرام سیگنال قوی + گزارش روزانه Demo\n"
+        f"• سایت زنده: {SITE_URL}"
+    )
+
+    part2 = (
+        "📣 AJV | قوانین و اعداد فعلی\n"
+        "\n"
+        "۴) قوانین اصلی (preset javid):\n"
+        "• HTF Bias + سشن London/NY\n"
+        "• Liquidity Sweep + CRT reclaim\n"
+        "• Divergence + Displacement در مسیر کامل\n"
+        "• امتیاز ۲۴تایی (۱۲ فاکتور × ۰ تا ۲)\n"
+        "• حداقل امتیاز ۱۶ · Weak رد می‌شود\n"
+        "• حداقل R:R = ۲٫۵ · هدف نقدینگی\n"
+        "• مدیریت معامله: Breakeven + Partial\n"
+        "• ریسک حدود ۱٪ در Demo مجازی\n"
+        "\n"
+        "۵) وضعیت Demo مجازی الان:\n"
+        f"• سرمایه: {float(equity):,.2f} USDT\n"
+        f"• سود/زیان: {pnl_s} USDT\n"
+        f"• معاملات بسته‌شده: {n_closed}\n"
+        f"• Win-rate: {wr_s}\n"
+        f"• Profit Factor: {pf_s}\n"
+        "\n"
+        "۶) گیت‌های آمادگی:\n"
+        f"{gates_txt}"
+    )
+
+    part3 = (
+        "📣 AJV | چه کار کرده‌ایم و بعد چه می‌کنیم؟\n"
+        "\n"
+        "۷) کارهایی که انجام شده:\n"
+        "• پیاده‌سازی Rulebook قابل‌اجرا\n"
+        "• بک‌تست چندساله و Walk-Forward\n"
+        "• Paper فقط‌خواندنی + ژورنال شمسی\n"
+        "• Demo مجازی بدون نیاز به API صرافی\n"
+        "• اتصال تلگرام گروه برای شفافیت تیم\n"
+        "• تلاش برای Binance/Bybit Testnet → به‌خاطر محدودیت منطقه متوقف شد\n"
+        "\n"
+        "۸) برنامه بعدی (معقول):\n"
+        "• ادامه Paper + Demo مجازی و مانیتور روزانه در گروه\n"
+        "• بدون پول واقعی تا دسترسی قانونی به صرافی تست\n"
+        "• اگر صرافی مجاز باز شد: اتصال Testnet\n"
+        "• Mainnet فقط بعد از پایداری طولانی Testnet\n"
+        "\n"
+        "۹) نکته مهم برای اعضا:\n"
+        "این پروژه تضمین سود نیست.\n"
+        "همه عددها آزمایشی‌اند و سفارش واقعی خاموش است.\n"
+        f"جزئیات کامل: {SITE_URL}"
+    )
+    return [part1, part2, part3]
+
+
+def send_project_briefing(
+    *,
+    account_path: Path = DEMO_ACCOUNT_PATH,
+    readiness_path: Path = READINESS_PATH,
+) -> dict:
+    status = {
+        "attempted": False,
+        "sent": False,
+        "parts_sent": 0,
+        "skipped_reason": None,
+        "at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": "project_briefing",
+    }
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = _clean_chat_id(os.environ.get("TELEGRAM_CHAT_ID", ""))
+    if not token or not chat_id:
+        status["skipped_reason"] = "missing_telegram_secrets"
+        return status
+
+    account = {}
+    readiness = {}
+    if account_path.exists():
+        account = json.loads(account_path.read_text(encoding="utf-8"))
+    if readiness_path.exists():
+        readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
+
+    parts = format_project_briefing(account=account, readiness=readiness)
+    status["attempted"] = True
+    sent = 0
+    try:
+        for part in parts:
+            if send_telegram_message(part):
+                sent += 1
+            else:
+                status["skipped_reason"] = "telegram_http_failed"
+                break
+        status["parts_sent"] = sent
+        status["sent"] = sent == len(parts)
+        if status["sent"]:
+            state = _load_state()
+            state["last_project_briefing_utc"] = status["at_utc"]
+            _save_state(state)
+    except Exception as exc:  # noqa: BLE001
+        status["skipped_reason"] = f"error:{exc}"
+        status["parts_sent"] = sent
+    return status
 
 
 def maybe_notify_demo_daily(
@@ -337,6 +515,11 @@ def main() -> None:
         help="Send virtual Demo daily digest (once per UTC day)",
     )
     p.add_argument(
+        "--project-briefing",
+        action="store_true",
+        help="Send full project status briefing to the group",
+    )
+    p.add_argument(
         "--force",
         action="store_true",
         help="With --demo-daily, send even if already sent today",
@@ -406,6 +589,17 @@ def main() -> None:
         st = maybe_notify_demo_daily(force=bool(args.force))
         print(st)
         raise SystemExit(0 if st.get("sent") or st.get("skipped_reason") == "already_sent_today" else 1)
+
+    if args.project_briefing:
+        try:
+            from demo_trader import sync_demo_account
+
+            sync_demo_account(days=400, resolve_paper=False)
+        except Exception as exc:  # noqa: BLE001
+            print(f"demo sync skipped: {exc}")
+        st = send_project_briefing()
+        print(st)
+        raise SystemExit(0 if st.get("sent") else 1)
 
     if args.test:
         if not token or not chat:
