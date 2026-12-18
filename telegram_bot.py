@@ -3,6 +3,8 @@ AJV Telegram group assistant.
 
 Phase 1: slash commands (/help /status /demo /rules /sfp /site)
 Phase 2: free-text Q&A when the bot is @mentioned or replied to.
+         Answers cover the project domain via curated knowledge retrieval
+         (rules, Demo, SFP, phases, risk, …) — not open-world chat.
 
 Requires:
   TELEGRAM_BOT_TOKEN
@@ -33,6 +35,7 @@ from notify_telegram import (
     format_site,
     send_telegram_message,
 )
+from telegram_kb import answer_from_kb, domain_fallback, normalize_question
 
 OFFSET_PATH = Path("data/telegram_updates_offset.json")
 
@@ -84,14 +87,6 @@ def _parse_command(text: str) -> str | None:
     first = raw.split()[0]
     cmd = first[1:].split("@", 1)[0].lower().strip()
     return cmd or None
-
-
-def _normalize(text: str) -> str:
-    t = (text or "").lower()
-    t = t.replace("ي", "ی").replace("ك", "ک")
-    t = re.sub(r"[@/\\|_+\-]+", " ", t)
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
 
 
 def _is_addressed_to_bot(msg: dict, bot: dict) -> bool:
@@ -155,50 +150,30 @@ def _answer_for_command(cmd: str) -> str | None:
 
 
 def _answer_free_text(question: str) -> str:
-    q = _normalize(question)
+    """Answer domain questions: live status first, then knowledge retrieval."""
+    q = normalize_question(question)
     account = _load_json(DEMO_ACCOUNT_PATH)
     readiness = _load_json(READINESS_PATH)
 
-    # Topic routers (keyword / phrase)
-    if any(k in q for k in ("کمک", "راهنما", "دستور", "help", "چیکار کنم", "چطور بپرسم")):
-        return format_help()
-
-    if any(k in q for k in ("سایت", "لینک", "آدرس", "گزارش زنده", "site", "web")):
-        return format_site()
-
-    if any(k in q for k in ("sfp", "اس اف پی", "اس‌اف‌پی", "swing failure", "شکست سوئینگ")):
-        return format_sfp_briefing()
-
-    if any(
-        k in q
-        for k in (
-            "قانون",
-            "قوانین",
-            "javid",
-            "جاوید",
-            "rule",
-            "استراتژی اصلی",
-            "مسیر اصلی",
-        )
-    ):
-        return format_rules_brief()
-
+    # Live / dynamic topics stay on fresh JSON — not static KB copy
     if any(
         k in q
         for k in (
             "وضعیت",
             "status",
-            "دمو",
-            "demo",
             "سرمایه",
             "سود",
             "زیان",
-            "آمادگی",
-            "phase",
-            "فاز",
-            "win",
+            "equity",
+            "win rate",
+            "winrate",
             "برد",
+            "آمادگی الان",
+            "phase2_ready",
         )
+    ) or (
+        any(k in q for k in ("دمو", "demo"))
+        and any(k in q for k in ("وضعیت", "چطور", "چقدر", "گزارش", "حساب", "الان"))
     ):
         return format_demo_daily_report(account=account, readiness=readiness)
 
@@ -211,54 +186,26 @@ def _answer_free_text(question: str) -> str:
             "چی داریم",
             "چیکار کردین",
             "چیکار کردید",
-            "معرفی",
-            "about",
-            "ajv",
+            "معرفی پروژه",
+            "about ajv",
         )
     ):
-        parts = format_project_briefing(account=account, readiness=readiness)
-        return parts[0]
+        return format_project_briefing(account=account, readiness=readiness)[0]
 
-    if any(k in q for k in ("صرافی", "testnet", "بایننس", "bybit", "binance", "سفارش واقعی")):
-        return (
-            "🏦  AJV  ·  وضعیت صرافی\n"
-            "────────────────────\n"
-            "\n"
-            "الان به صرافی وصل نیستیم.\n"
-            "\n"
-            "• Binance / Bybit به‌خاطر محدودیت منطقه‌ای باز نشدند\n"
-            "• مسیر فعال: Paper + Demo مجازی\n"
-            "• سفارش واقعی خاموش است\n"
-            "\n"
-            "اگر بعداً صرافی مجازی مجاز باز شد، Testnet وصل می‌شود.\n"
-            f"🔗  {SITE_URL}"
-        )
+    # Prefer polished long briefs for these known topics
+    if any(k in q for k in ("sfp", "اس اف پی", "اس‌اف‌پی", "swing failure", "شکست سوئینگ")):
+        return format_sfp_briefing()
+    if any(k in q for k in ("قوانین javid", "مسیر javid", "مسیر اصلی", "استراتژی اصلی")):
+        return format_rules_brief()
+    if any(k in q for k in ("سایت", "لینک سایت", "آدرس سایت", "گزارش زنده")):
+        return format_site()
+    if any(k in q for k in ("کمک", "راهنما", "دستورات", "چطور بپرسم", "help")):
+        return format_help()
 
-    if any(k in q for k in ("پول واقعی", "live", "mainnet", "خطر", "ریسک واقعی")):
-        return (
-            "🚫  AJV  ·  پول واقعی\n"
-            "────────────────────\n"
-            "\n"
-            "هنوز هیچ سفارش واقعی ارسال نمی‌شود.\n"
-            "همه عددها آزمایشی‌اند (Paper / Demo مجازی).\n"
-            "\n"
-            f"🔗  {SITE_URL}"
-        )
-
-    return (
-        "🤔  سؤال را دقیق متوجه نشدم.\n"
-        "────────────────────\n"
-        "\n"
-        "می‌توانید یکی از این‌ها را بپرسید:\n"
-        "• وضعیت دمو چطوره؟\n"
-        "• قوانین javid چیه؟\n"
-        "• SFP چیه؟\n"
-        "• لینک سایت؟\n"
-        "• به صرافی وصلیم؟\n"
-        "\n"
-        "یا دستور بفرستید:\n"
-        "/help   /status   /rules   /sfp   /site"
-    )
+    kb = answer_from_kb(question)
+    if kb:
+        return kb
+    return domain_fallback()
 
 
 def process_updates(*, allowed_chat_id: str, bot: dict, timeout: int = 0) -> dict:
@@ -347,21 +294,26 @@ def process_updates(*, allowed_chat_id: str, bot: dict, timeout: int = 0) -> dic
 def announce_commands(bot_username: str = "") -> bool:
     mention = f"@{bot_username}" if bot_username else "@بات"
     return send_telegram_message(
-        "🤖  AJV  ·  بات پاسخ‌گو (نسخه جدید)\n"
+        "🤖  AJV  ·  بات پاسخ‌گو (حیطهٔ پروژه)\n"
         "────────────────────\n"
         "\n"
         "۱) دستورهای سریع:\n"
         "/help   /status   /demo   /rules   /sfp   /site\n"
         "\n"
-        "۲) سؤال آزاد:\n"
+        "۲) سؤال آزاد داخل حیطهٔ AJV:\n"
         f"بات را منشن کنید یا به پیامش ریپلای بزنید.\n"
+        "\n"
+        "موضوع‌ها مثلاً:\n"
+        "Sweep / MSS · امتیاز ۲۴تایی · javid · SFP\n"
+        "ریسک · No-Trade · Paper · Demo · فاز ۲ · صرافی\n"
+        "\n"
         f"مثال:\n"
+        f"{mention} امتیاز ۲۴تایی چیه؟\n"
+        f"{mention} قانون طلایی ورود چیه؟\n"
         f"{mention} وضعیت دمو چطوره؟\n"
-        f"{mention} SFP چیه؟\n"
-        f"{mention} قوانین javid چیه؟\n"
         "\n"
         "────────────────────\n"
-        "ℹ️  جواب‌ها از روی وضعیت و قوانین همین پروژه است.\n"
+        "ℹ️  جواب‌ها از روی اسناد و وضعیت همین پروژه است.\n"
         "🚫  سفارش واقعی ارسال نمی‌شود.\n"
         f"🔗  {SITE_URL}"
     )
