@@ -92,7 +92,10 @@ Paper/Demo برای خروج از معامله همان مدیریت javid را 
 
 ```bash
 python demo_trader.py --days 400
+python notify_telegram.py --demo-daily
 ```
+
+گزارش روزانهٔ Demo به تلگرام (یک‌بار در روز UTC) با همان secrets گروه ارسال می‌شود.
 
 ## فاز ۲ — Binance Futures Testnet
 

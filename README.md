@@ -109,7 +109,15 @@ python testnet_trader.py --symbol BTCUSDT --live
    ```
 6. همان دو مقدار را در GitHub → Settings → Secrets → Actions بگذار:
    `TELEGRAM_BOT_TOKEN` و `TELEGRAM_CHAT_ID`  
-فقط سیگنال تازه با امتیاز ≥۱۹ به گروه می‌رود.
+فقط سیگنال تازه با امتیاز ≥۱۹ به گروه می‌رود.  
+گزارش روزانهٔ Demo مجازی هم یک‌بار در روز (UTC) می‌آید:
+
+```bash
+set TELEGRAM_BOT_TOKEN=...
+set TELEGRAM_CHAT_ID=...
+python notify_telegram.py --demo-daily
+python notify_telegram.py --demo-daily --force   # ارسال دوبارهٔ همان روز
+```
 
 `make_share_report.py` فقط `performance.json` را تازه می‌کند و HTML سایت را بازنویسی نمی‌کند.
 

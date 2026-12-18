@@ -18,6 +18,8 @@ from typing import Optional
 from urllib import parse, request
 
 STATE_PATH = Path("data/telegram_notified.json")
+DEMO_ACCOUNT_PATH = Path("data/demo_account.json")
+READINESS_PATH = Path("data/paper_readiness.json")
 MIN_SCORE_DEFAULT = 19
 SITE_URL = "https://amirhosseinnb.github.io/btc-sweep-mss-bot/"
 
@@ -139,6 +141,106 @@ def format_group_signal(
     )
 
 
+def format_demo_daily_report(
+    *,
+    account: dict,
+    readiness: Optional[dict] = None,
+) -> str:
+    equity = account.get("equity")
+    pnl = account.get("total_pnl")
+    wr = account.get("win_rate")
+    pf = account.get("profit_factor")
+    n_closed = account.get("n_closed")
+    n_open = account.get("n_open")
+    dd = account.get("max_drawdown")
+    preset = account.get("preset") or "javid"
+    pnl_s = f"{float(pnl):+.2f}" if pnl is not None else "—"
+    wr_s = f"{float(wr) * 100:.1f}%" if wr is not None else "—"
+    pf_s = "∞" if pf is None else f"{float(pf):.2f}"
+    dd_s = f"{float(dd) * 100:.1f}%" if dd is not None else "—"
+    ready = readiness or {}
+    ready_s = (
+        f"آمادگی فاز ۲: {'سبز' if ready.get('phase2_ready') else 'هنوز نه'}"
+        f" · {ready.get('progress_pct', '—')}٪"
+    )
+    updated = (account.get("updated_at") or {}).get("label") or "—"
+    return (
+        "📊 AJV · گزارش روزانه Demo مجازی\n"
+        "────────────────\n"
+        f"Preset: {preset}\n"
+        f"سرمایه: {equity}\n"
+        f"PnL: {pnl_s} USDT\n"
+        f"برد: {wr_s} · بسته: {n_closed} · باز: {n_open}\n"
+        f"PF: {pf_s} · افت: {dd_s}\n"
+        f"{ready_s}\n"
+        f"به‌روز: {updated}\n"
+        "────────────────\n"
+        "⚠️ پول واقعی نیست · سفارش صرافی خاموش است\n"
+        f"{SITE_URL}"
+    )
+
+
+def maybe_notify_demo_daily(
+    *,
+    account_path: Path = DEMO_ACCOUNT_PATH,
+    readiness_path: Path = READINESS_PATH,
+    force: bool = False,
+) -> dict:
+    """Send at most one Demo daily digest per UTC day (unless force=True)."""
+    status = {
+        "attempted": False,
+        "sent": False,
+        "skipped_reason": None,
+        "at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": "demo_daily",
+    }
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        status["skipped_reason"] = "missing_telegram_secrets"
+        return status
+
+    if not account_path.exists():
+        status["skipped_reason"] = "missing_demo_account"
+        return status
+
+    try:
+        account = json.loads(account_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        status["skipped_reason"] = "bad_demo_account_json"
+        return status
+
+    readiness = None
+    if readiness_path.exists():
+        try:
+            readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            readiness = None
+
+    day_key = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    state = _load_state()
+    sent_days = set(state.get("demo_daily_dates") or [])
+    if (not force) and day_key in sent_days:
+        status["skipped_reason"] = "already_sent_today"
+        return status
+
+    text = format_demo_daily_report(account=account, readiness=readiness)
+    status["attempted"] = True
+    try:
+        ok = send_telegram_message(text)
+        status["sent"] = bool(ok)
+        if ok:
+            sent_days.add(day_key)
+            state["demo_daily_dates"] = sorted(sent_days)[-60:]
+            state["last_demo_daily_utc"] = status["at_utc"]
+            _save_state(state)
+        else:
+            status["skipped_reason"] = "telegram_http_failed"
+    except Exception as exc:  # noqa: BLE001
+        status["skipped_reason"] = f"error:{exc}"
+    return status
+
+
 def maybe_notify_paper_signal(
     *,
     symbol: str,
@@ -209,6 +311,16 @@ def main() -> None:
     p = argparse.ArgumentParser(description="AJV Telegram notify / discover helpers")
     p.add_argument("--test", action="store_true", help="Send a test ping to TELEGRAM_CHAT_ID")
     p.add_argument(
+        "--demo-daily",
+        action="store_true",
+        help="Send virtual Demo daily digest (once per UTC day)",
+    )
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="With --demo-daily, send even if already sent today",
+    )
+    p.add_argument(
         "--discover",
         action="store_true",
         help="List recent chat ids seen by the bot (needs TELEGRAM_BOT_TOKEN)",
@@ -262,6 +374,18 @@ def main() -> None:
             print(f"  id={c['id']}  type={c['type']}  title={c['title']}{mark}")
         return
 
+    if args.demo_daily:
+        # Sync demo numbers first when possible.
+        try:
+            from demo_trader import sync_demo_account
+
+            sync_demo_account(days=400, resolve_paper=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"demo sync skipped: {exc}")
+        st = maybe_notify_demo_daily(force=bool(args.force))
+        print(st)
+        raise SystemExit(0 if st.get("sent") or st.get("skipped_reason") == "already_sent_today" else 1)
+
     if args.test:
         if not token or not chat:
             print("Need TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
@@ -269,6 +393,7 @@ def main() -> None:
         ok = send_telegram_message(
             "✅ AJV وصل شد به گروه\n"
             "از این به بعد سیگنال Paper با امتیاز ≥۱۹ اینجا می‌آید.\n"
+            "گزارش روزانه Demo مجازی هم می‌آید.\n"
             "سفارش واقعی ارسال نمی‌شود.\n"
             f"{SITE_URL}"
         )

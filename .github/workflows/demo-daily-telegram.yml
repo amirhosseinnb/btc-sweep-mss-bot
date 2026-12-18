@@ -1,0 +1,64 @@
+name: Daily Demo Telegram digest
+
+on:
+  schedule:
+    # ~11:30 Iran time (UTC+3:30) ≈ 08:00 UTC
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ajv-demo-daily-telegram
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh market + paper + demo (light)
+        run: |
+          mkdir -p data
+          python download_data.py --symbol BTCUSDT --timeframe 4h --days 400
+          python download_data.py --symbol ETHUSDT --timeframe 4h --days 400
+          python download_data.py --symbol SOLUSDT --timeframe 4h --days 400
+          python paper_journal.py --check --resolve --days 400 --preset javid
+          python demo_trader.py --days 400 --no-resolve
+
+      - name: Send Demo daily Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python notify_telegram.py --demo-daily
+
+      - name: Commit digest state
+        run: |
+          git config user.name "ajv-live"
+          git config user.email "ajv-live@users.noreply.github.com"
+          git add \
+            data/telegram_notified.json \
+            data/demo_account.json data/demo_equity.json data/demo_trades.csv \
+            data/paper_signals.csv data/paper_outcomes.json data/paper_readiness.json \
+            docs/demo_account.json share/demo_account.json || true
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore: daily demo telegram digest state"
+          git push origin HEAD:main
