@@ -148,6 +148,19 @@ def diagnose_bot(token: str) -> dict:
     }
 
 
+def _fmt_gate_value(gate_id: str, value) -> str:
+    if value is None:
+        return "—"
+    if gate_id in {"paper_win_rate", "wf_javid"}:
+        try:
+            return f"{float(value) * 100:.1f}%"
+        except (TypeError, ValueError):
+            return str(value)
+    if isinstance(value, float):
+        return f"{value:.2f}" if value < 100 else f"{value:,.2f}"
+    return str(value)
+
+
 def format_group_signal(
     *,
     symbol: str,
@@ -160,30 +173,35 @@ def format_group_signal(
     signal_time: str,
     preset: str,
 ) -> str:
-    side_fa = "خرید (Long)" if str(side).lower() == "long" else "فروش (Short)"
+    side_fa = "خرید 🟢" if str(side).lower() == "long" else "فروش 🔴"
     q_map = {
-        "a_plus": "عالی A+",
+        "a_plus": "عالی (A+)",
         "good": "خوب",
-        "review": "متوسط / بررسی",
+        "review": "متوسط — نیاز به بررسی",
         "weak": "ضعیف",
         "no_trade": "بدون معامله",
     }
-    q = q_map.get((score_quality or "").lower(), score_quality or "—")
+    q = q_map.get((score_quality or "").lower(), score_quality or "نامشخص")
+    preset_fa = "قوانین کامل (javid)" if str(preset).lower() == "javid" else str(preset)
     return (
-        "📡 AJV | سیگنال جدید Paper\n"
+        "📡  AJV  ·  سیگنال Paper\n"
+        "────────────────────\n"
         "\n"
-        f"نماد: {symbol}\n"
-        f"سمت: {side_fa}\n"
-        f"امتیاز: {int(score)} از ۲۴ ({q})\n"
-        f"ورود: {entry}\n"
-        f"حد ضرر (SL): {stop_loss}\n"
-        f"حد سود (TP): {take_profit}\n"
-        f"قوانین: {preset}\n"
-        f"زمان کندل: {signal_time}\n"
+        f"🪙  نماد:  {symbol}\n"
+        f"📐  سمت:  {side_fa}\n"
+        f"⭐  امتیاز:  {int(score)} از ۲۴  —  {q}\n"
         "\n"
-        "این فقط سیگنال آزمایشی است.\n"
-        "هیچ سفارش واقعی / پول واقعی ارسال نمی‌شود.\n"
-        f"گزارش زنده: {SITE_URL}"
+        f"▶️  ورود:  {entry:,.2f}\n"
+        f"🛡  حد ضرر:  {stop_loss:,.2f}\n"
+        f"🎯  حد سود:  {take_profit:,.2f}\n"
+        "\n"
+        f"📘  قوانین:  {preset_fa}\n"
+        f"🕒  زمان کندل:  {signal_time}\n"
+        "\n"
+        "────────────────────\n"
+        "ℹ️  فقط سیگنال آزمایشی است.\n"
+        "🚫  سفارش واقعی و پول واقعی ارسال نمی‌شود.\n"
+        f"🔗  {SITE_URL}"
     )
 
 
@@ -207,28 +225,37 @@ def format_demo_daily_report(
     pf_s = "∞" if pf is None else f"{float(pf):.2f}"
     dd_s = f"{float(dd) * 100:.1f}%" if dd is not None else "—"
     ready = readiness or {}
-    ready_flag = "✅ سبز" if ready.get("phase2_ready") else "⏳ هنوز نه"
-    ready_s = f"{ready_flag} ({ready.get('progress_pct', '—')}٪)"
+    if ready.get("phase2_ready"):
+        ready_s = f"✅  تأیید شده  ({ready.get('progress_pct', '—')}٪)"
+    else:
+        ready_s = f"⏳  در حال تکمیل  ({ready.get('progress_pct', '—')}٪)"
     updated = (account.get("updated_at") or {}).get("label") or "—"
+    preset_fa = "قوانین کامل (javid)" if str(preset).lower() == "javid" else str(preset)
     return (
-        "📊 AJV | گزارش روزانه حساب Demo مجازی\n"
+        "📊  AJV  ·  گزارش روزانه Demo مجازی\n"
+        "────────────────────\n"
         "\n"
-        "وضعیت حساب آزمایشی (بدون پول واقعی):\n"
-        f"• قوانین فعال: {preset}\n"
-        f"• سرمایه شروع: {float(start):,.0f} USDT\n"
-        f"• سرمایه الان: {float(equity):,.2f} USDT\n"
-        f"• سود/زیان: {pnl_s} USDT\n"
-        f"• معاملات بسته‌شده: {n_closed} (برد {n_wins} · WR {wr_s})\n"
-        f"• معاملات باز: {n_open}\n"
-        f"• قدرت سود (PF): {pf_s}\n"
-        f"• بیشترین افت: {dd_s}\n"
-        f"• آمادگی فاز بعد: {ready_s}\n"
-        f"• آخرین به‌روزرسانی: {updated}\n"
+        "حساب آزمایشی — بدون پول واقعی\n"
         "\n"
-        "یادآوری:\n"
-        "• این حساب مجازی است و به صرافی وصل نیست\n"
-        "• سفارش واقعی خاموش است\n"
-        f"• جزئیات: {SITE_URL}"
+        f"📘  قوانین فعال:  {preset_fa}\n"
+        f"💰  سرمایه شروع:  {float(start):,.0f} USDT\n"
+        f"💼  سرمایه فعلی:  {float(equity):,.2f} USDT\n"
+        f"📈  سود / زیان:  {pnl_s} USDT\n"
+        "\n"
+        f"✅  معاملات بسته‌شده:  {n_closed}\n"
+        f"🏆  تعداد برد:  {n_wins}\n"
+        f"📉  درصد برد:  {wr_s}\n"
+        f"📂  معاملات باز:  {n_open}\n"
+        f"💪  قدرت سود (PF):  {pf_s}\n"
+        f"⚠️  بیشترین افت:  {dd_s}\n"
+        "\n"
+        f"🧭  آمادگی فاز بعد:  {ready_s}\n"
+        f"🕒  به‌روزرسانی:  {updated}\n"
+        "\n"
+        "────────────────────\n"
+        "ℹ️  این حساب مجازی است و به صرافی وصل نیست.\n"
+        "🚫  سفارش واقعی خاموش است.\n"
+        f"🔗  {SITE_URL}"
     )
 
 
@@ -244,119 +271,189 @@ def format_project_briefing(
     pnl = account.get("total_pnl")
     wr = account.get("win_rate")
     n_closed = account.get("n_closed")
+    n_wins = account.get("n_wins")
     pf = account.get("profit_factor")
+    dd = account.get("max_drawdown")
     pnl_s = f"{float(pnl):+,.2f}" if pnl is not None else "—"
     wr_s = f"{float(wr) * 100:.1f}%" if wr is not None else "—"
     pf_s = "∞" if pf is None else f"{float(pf):.2f}"
-    ready_flag = "تأیید شده ✅" if readiness.get("phase2_ready") else "هنوز تأیید نشده ⏳"
+    dd_s = f"{float(dd) * 100:.1f}%" if dd is not None else "—"
+    if readiness.get("phase2_ready"):
+        ready_flag = f"✅  تأیید شده  ({readiness.get('progress_pct', '—')}٪)"
+    else:
+        ready_flag = f"⏳  هنوز کامل نشده  ({readiness.get('progress_pct', '—')}٪)"
+
     gates = readiness.get("gates") or []
     gate_lines = []
     for g in gates:
         mark = "✅" if g.get("ok") else "❌"
-        gate_lines.append(f"{mark} {g.get('title_fa')}: {g.get('current')} / {g.get('target')}")
-    gates_txt = "\n".join(gate_lines) if gate_lines else "—."
+        cur = _fmt_gate_value(str(g.get("id") or ""), g.get("current"))
+        tgt = _fmt_gate_value(str(g.get("id") or ""), g.get("target"))
+        gate_lines.append(f"{mark}  {g.get('title_fa')}\n     الان: {cur}   |   هدف: {tgt}")
+    gates_txt = "\n\n".join(gate_lines) if gate_lines else "—"
 
     part1 = (
-        "📣 AJV | گزارش کامل وضعیت پروژه برای اعضا\n"
+        "🗂  AJV  ·  معرفی پروژه برای اعضا\n"
+        "────────────────────\n"
         "\n"
         "۱) پروژه چیست؟\n"
-        "AJV (Amir · Javid · Vahid) یک سیستم معاملاتی قانون‌محور روی کریپتو است.\n"
-        "تمرکز اصلی: BTCUSDT تایم‌فریم ۴ ساعته · ساعت America/New_York\n"
-        "فلسفه: اول بقا، بعد سود · بدون Train مدل ML · فقط قوانین شفاف\n"
+        "\n"
+        "AJV مخفف Amir · Javid · Vahid است.\n"
+        "یک سیستم معاملاتی قانون‌محور روی بازار کریپتو.\n"
+        "\n"
+        "🎯  تمرکز اصلی:  BTCUSDT\n"
+        "⏱  تایم‌فریم:  ۴ ساعته\n"
+        "🌍  ساعت مرجع:  America/New_York\n"
+        "\n"
+        "فلسفه کار:\n"
+        "• اول بقا، بعد سود\n"
+        "• بدون آموزش مدل ML\n"
+        "• فقط قوانین شفاف و قابل‌اجرا\n"
+        "\n"
+        "────────────────────\n"
         "\n"
         "۲) الان در چه فازی هستیم؟\n"
-        "فاز ۱ تحقیق + Paper تمام شده.\n"
-        "فاز ۱٫۵ Demo مجازی فعال است.\n"
-        "فاز ۲ صرافی (Testnet) از نظر گیت‌های داخلی آماده است،\n"
-        "ولی به‌خاطر محدودیت منطقه‌ای Binance/Bybit هنوز به صرافی وصل نیستیم.\n"
-        f"وضعیت آمادگی داخلی: {ready_flag} ({readiness.get('progress_pct', '—')}٪)\n"
         "\n"
-        "۳) چه چیزهایی الان داریم؟\n"
+        "✅  فاز ۱ — تحقیق و Paper:  تکمیل شده\n"
+        "✅  فاز ۱٫۵ — Demo مجازی:  فعال\n"
+        "⏸  فاز ۲ — Testnet صرافی:  گیت داخلی سبز است،\n"
+        "    ولی به‌خاطر محدودیت منطقه‌ای Binance/Bybit\n"
+        "    هنوز به صرافی وصل نشده‌ایم\n"
+        "\n"
+        f"🧭  آمادگی داخلی:  {ready_flag}\n"
+        "\n"
+        "────────────────────\n"
+        "\n"
+        "۳) چه چیزهایی آماده است؟\n"
+        "\n"
         "• موتور قوانین Sweep / MSS / CRT / Divergence / Scoring\n"
-        "• Preset اصلی javid (قوانین کامل)\n"
-        "• Preset پژوهشی SFP\n"
-        "• بک‌تست + Walk-Forward + گزارش سایت\n"
-        "• Paper ژورنال چندنماد (BTC/ETH/SOL/BNB/LINK)\n"
+        "• مسیر اصلی:  javid (قوانین کامل)\n"
+        "• مسیر پژوهشی جدید:  SFP (Swing Failure Pattern)\n"
+        "• بک‌تست چندساله + Walk-Forward\n"
+        "• ژورنال Paper چندنماد (BTC / ETH / SOL / BNB / LINK)\n"
         "• حساب Demo مجازی با کارمزد و اسلیپیج\n"
-        "• هشدار تلگرام سیگنال قوی + گزارش روزانه Demo\n"
-        f"• سایت زنده: {SITE_URL}"
+        "• گزارش سایت + هشدار تلگرام\n"
+        f"\n🔗  {SITE_URL}"
     )
 
     part2 = (
-        "📣 AJV | قوانین و اعداد فعلی\n"
+        "📘  AJV  ·  قوانین و وضعیت عددی\n"
+        "────────────────────\n"
         "\n"
-        "۴) قوانین اصلی (preset javid):\n"
-        "• HTF Bias + سشن London/NY\n"
-        "• Liquidity Sweep + CRT reclaim\n"
-        "• Divergence + Displacement در مسیر کامل\n"
+        "۴) قوانین اصلی مسیر javid\n"
+        "\n"
+        "• هم‌راستایی با روند بالاتر (HTF Bias)\n"
+        "• فقط سشن London / New York\n"
+        "• Liquidity Sweep + بازگشت به CRT\n"
+        "• Divergence و Displacement در مسیر کامل\n"
         "• امتیاز ۲۴تایی (۱۲ فاکتور × ۰ تا ۲)\n"
-        "• حداقل امتیاز ۱۶ · Weak رد می‌شود\n"
-        "• حداقل R:R = ۲٫۵ · هدف نقدینگی\n"
-        "• مدیریت معامله: Breakeven + Partial\n"
-        "• ریسک حدود ۱٪ در Demo مجازی\n"
+        "• حداقل امتیاز ۱۶ — سیگنال Weak رد می‌شود\n"
+        "• حداقل نسبت سود به ضرر:  ۲٫۵\n"
+        "• هدف‌گیری نقدینگی + مدیریت Breakeven / Partial\n"
+        "• ریسک حدود ۱٪ در حساب Demo مجازی\n"
         "\n"
-        "۵) وضعیت Demo مجازی الان:\n"
-        f"• سرمایه: {float(equity):,.2f} USDT\n"
-        f"• سود/زیان: {pnl_s} USDT\n"
-        f"• معاملات بسته‌شده: {n_closed}\n"
-        f"• Win-rate: {wr_s}\n"
-        f"• Profit Factor: {pf_s}\n"
+        "────────────────────\n"
         "\n"
-        "۶) گیت‌های آمادگی:\n"
+        "۵) وضعیت فعلی Demo مجازی\n"
+        "\n"
+        f"💼  سرمایه:  {float(equity):,.2f} USDT\n"
+        f"📈  سود / زیان:  {pnl_s} USDT\n"
+        f"✅  معاملات بسته‌شده:  {n_closed}\n"
+        f"🏆  تعداد برد:  {n_wins}\n"
+        f"📉  درصد برد:  {wr_s}\n"
+        f"💪  قدرت سود (PF):  {pf_s}\n"
+        f"⚠️  بیشترین افت:  {dd_s}\n"
+        "\n"
+        "────────────────────\n"
+        "\n"
+        "۶) گیت‌های آمادگی\n"
+        "\n"
         f"{gates_txt}"
     )
 
     part3 = (
-        "📣 AJV | چه کار کرده‌ایم و بعد چه می‌کنیم؟\n"
+        "🛤  AJV  ·  مسیر طی‌شده و برنامه بعدی\n"
+        "────────────────────\n"
         "\n"
-        "۷) کارهایی که انجام شده:\n"
-        "• پیاده‌سازی Rulebook قابل‌اجرا\n"
-        "• بک‌تست چندساله و Walk-Forward\n"
-        "• Paper فقط‌خواندنی + ژورنال شمسی\n"
+        "۷) چه کارهایی انجام شده؟\n"
+        "\n"
+        "• پیاده‌سازی Rulebook قابل‌اجرا در کد\n"
+        "• بک‌تست و Walk-Forward روی دادهٔ چندساله\n"
+        "• Paper فقط‌خواندنی + ژورنال با تاریخ شمسی\n"
         "• Demo مجازی بدون نیاز به API صرافی\n"
         "• اتصال تلگرام گروه برای شفافیت تیم\n"
-        "• تلاش برای Binance/Bybit Testnet → به‌خاطر محدودیت منطقه متوقف شد\n"
+        "• افزودن استراتژی پژوهشی SFP برای مقایسه\n"
+        "• تلاش برای Testnet بین‌المللی — فعلاً به‌خاطر\n"
+        "  محدودیت منطقه متوقف شده است\n"
         "\n"
-        "۸) برنامه بعدی (معقول):\n"
-        "• ادامه Paper + Demo مجازی و مانیتور روزانه در گروه\n"
+        "────────────────────\n"
+        "\n"
+        "۸) برنامه بعدی (معقول و امن)\n"
+        "\n"
+        "• ادامه Paper + Demo مجازی\n"
+        "• مانیتور روزانه وضعیت در همین گروه\n"
         "• بدون پول واقعی تا دسترسی قانونی به صرافی تست\n"
-        "• اگر صرافی مجاز باز شد: اتصال Testnet\n"
+        "• در صورت باز شدن صرافی مجاز: اتصال Testnet\n"
         "• Mainnet فقط بعد از پایداری طولانی Testnet\n"
         "\n"
-        "۹) نکته مهم برای اعضا:\n"
-        "این پروژه تضمین سود نیست.\n"
+        "────────────────────\n"
+        "\n"
+        "۹) نکته مهم برای اعضا\n"
+        "\n"
+        "⚠️  این پروژه تضمین سود نیست.\n"
         "همه عددها آزمایشی‌اند و سفارش واقعی خاموش است.\n"
-        f"جزئیات کامل: {SITE_URL}"
+        "\n"
+        f"🔗  جزئیات کامل:\n{SITE_URL}"
     )
     return [part1, part2, part3]
 
 
 def format_sfp_briefing() -> str:
     return (
-        "🆕 AJV | استراتژی جدید: SFP\n"
+        "🆕  AJV  ·  استراتژی پژوهشی جدید: SFP\n"
+        "────────────────────\n"
         "\n"
-        "SFP یعنی Swing Failure Pattern.\n"
-        "یک preset پژوهشی جدا از مسیر اصلی javid است.\n"
+        "SFP مخفف Swing Failure Pattern است.\n"
+        "یک preset جدا برای تحقیق و مقایسه —\n"
+        "نه جایگزین مسیر اصلی تیم.\n"
         "\n"
-        "تعریف:\n"
-        "• Bullish SFP: سایه زیر swing low نفوذ می‌کند، close بالای همان سطح برمی‌گردد\n"
-        "• Bearish SFP: سایه بالای swing high نفوذ می‌کند، close زیر همان سطح برمی‌گردد\n"
-        "• ورود روی همان کندل failure (بدون انتظار MSS)\n"
+        "────────────────────\n"
         "\n"
-        "قوانین فعال SFP:\n"
-        "• HTF Bias + سشن London/NY\n"
+        "📌  تعریف ساده\n"
+        "\n"
+        "🟢  Bullish SFP\n"
+        "سایه زیر کف سوئینگ نفوذ می‌کند،\n"
+        "اما قیمت بالای همان سطح بسته می‌شود.\n"
+        "\n"
+        "🔴  Bearish SFP\n"
+        "سایه بالای سقف سوئینگ نفوذ می‌کند،\n"
+        "اما قیمت زیر همان سطح بسته می‌شود.\n"
+        "\n"
+        "▶️  ورود روی همان کندل failure است\n"
+        "(بدون انتظار برای تأیید MSS).\n"
+        "\n"
+        "────────────────────\n"
+        "\n"
+        "⚙️  قوانین فعال SFP\n"
+        "\n"
+        "• هم‌راستایی HTF + سشن London / NY\n"
         "• CRT reclaim + Divergence\n"
-        "• امتیاز ≥ ۱۶ (Weak رد می‌شود)\n"
-        "• R:R ≥ ۲٫۵ · هدف نقدینگی\n"
-        "• Displacement و CRT-sweep عمداً hard-gate نیستند\n"
+        "• امتیاز حداقل ۱۶ (Weak رد می‌شود)\n"
+        "• نسبت سود به ضرر حداقل ۲٫۵\n"
+        "• هدف نقدینگی\n"
+        "• Displacement و CRT-sweep فعلاً hard-gate نیستند\n"
         "\n"
-        "نتیجهٔ پژوهشی فعلی:\n"
-        "• نسبت به javid ضعیف‌تر مانده\n"
-        "• برای مقایسه و تحقیق نگه داشته شده\n"
-        "• مسیر اصلی تیم هنوز javid + Demo مجازی است\n"
+        "────────────────────\n"
         "\n"
-        "در سایت تب SFP را هم می‌توانید ببینید.\n"
-        f"{SITE_URL}"
+        "📊  جمع‌بندی پژوهشی\n"
+        "\n"
+        "• در بک‌تست فعلی از javid ضعیف‌تر مانده است\n"
+        "• برای مقایسه و یادگیری نگه داشته شده\n"
+        "• مسیر اصلی تیم همچنان:\n"
+        "  javid + Paper + Demo مجازی\n"
+        "\n"
+        "در سایت، تب SFP را هم می‌توانید ببینید.\n"
+        f"\n🔗  {SITE_URL}"
     )
 
 
@@ -672,11 +769,18 @@ def main() -> None:
         print(f"Using chat_id={chat_clean!r}")
         try:
             ok = send_telegram_message(
-                "✅ AJV تست تلگرام\n"
-                "اگر این را می‌بینی، اتصال گروه درست است.\n"
-                "گزارش روزانه Demo مجازی هم از همین مسیر می‌آید.\n"
-                "سفارش واقعی ارسال نمی‌شود.\n"
-                f"{SITE_URL}"
+                "✅  AJV  ·  تست اتصال تلگرام\n"
+                "────────────────────\n"
+                "\n"
+                "اتصال گروه برقرار است.\n"
+                "\n"
+                "از این به بعد گزارش‌ها با قالب مرتب و RTL ارسال می‌شوند:\n"
+                "• سیگنال Paper با امتیاز بالا\n"
+                "• گزارش روزانه Demo مجازی\n"
+                "• اطلاع‌رسانی وضعیت پروژه\n"
+                "\n"
+                "🚫  سفارش واقعی ارسال نمی‌شود.\n"
+                f"🔗  {SITE_URL}"
             )
         except Exception as exc:  # noqa: BLE001
             print(f"failed: {exc}")

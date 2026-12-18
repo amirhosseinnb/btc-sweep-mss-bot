@@ -24,6 +24,7 @@ on:
           - "briefing"
           - "both"
           - "sfp"
+          - "all"
 
 permissions:
   contents: write
@@ -71,15 +72,15 @@ jobs:
           fi
           if [ -z "$MODE" ]; then MODE="daily"; fi
 
-          if [ "$MODE" = "briefing" ] || [ "$MODE" = "both" ]; then
+          if [ "$MODE" = "briefing" ] || [ "$MODE" = "both" ] || [ "$MODE" = "all" ]; then
             python notify_telegram.py --project-briefing
           fi
 
-          if [ "$MODE" = "sfp" ]; then
+          if [ "$MODE" = "sfp" ] || [ "$MODE" = "all" ]; then
             python notify_telegram.py --sfp-briefing
           fi
 
-          if [ "$MODE" = "daily" ] || [ "$MODE" = "both" ]; then
+          if [ "$MODE" = "daily" ] || [ "$MODE" = "both" ] || [ "$MODE" = "all" ]; then
             if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
               python notify_telegram.py --demo-daily --force
             else
