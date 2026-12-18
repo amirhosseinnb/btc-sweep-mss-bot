@@ -55,7 +55,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          # First a short connectivity ping (clearer errors), then daily digest.
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            python notify_telegram.py --test
             python notify_telegram.py --demo-daily --force
           else
             python notify_telegram.py --demo-daily

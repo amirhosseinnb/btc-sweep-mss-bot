@@ -56,18 +56,31 @@ def _api(token: str, method: str, params: Optional[dict] = None) -> dict:
 
 def send_telegram_message(text: str) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip().strip('"').strip("'")
     if not token or not chat_id:
         return False
-    data = _api(
-        token,
-        "sendMessage",
-        {
-            "chat_id": chat_id,
-            "text": text,
-            "disable_web_page_preview": "true",
-        },
-    )
+    try:
+        data = _api(
+            token,
+            "sendMessage",
+            {
+                "chat_id": chat_id,
+                "text": text,
+                "disable_web_page_preview": "true",
+            },
+        )
+    except Exception as exc:  # noqa: BLE001
+        # Surface Telegram body (e.g. "chat not found") for CI logs.
+        detail = str(exc)
+        try:
+            from urllib.error import HTTPError
+
+            if isinstance(exc, HTTPError) and exc.fp is not None:
+                body = exc.read().decode("utf-8", errors="replace")
+                detail = f"{exc} | {body[:400]}"
+        except Exception:  # noqa: BLE001
+            pass
+        raise RuntimeError(detail) from exc
     return bool(data.get("ok"))
 
 
@@ -390,13 +403,19 @@ def main() -> None:
         if not token or not chat:
             print("Need TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
             raise SystemExit(1)
-        ok = send_telegram_message(
-            "✅ AJV وصل شد به گروه\n"
-            "از این به بعد سیگنال Paper با امتیاز ≥۱۹ اینجا می‌آید.\n"
-            "گزارش روزانه Demo مجازی هم می‌آید.\n"
-            "سفارش واقعی ارسال نمی‌شود.\n"
-            f"{SITE_URL}"
-        )
+        chat_clean = chat.strip().strip('"').strip("'")
+        print(f"Using chat_id={chat_clean!r}")
+        try:
+            ok = send_telegram_message(
+                "✅ AJV تست تلگرام\n"
+                "اگر این را می‌بینی، اتصال گروه درست است.\n"
+                "گزارش روزانه Demo مجازی هم از همین مسیر می‌آید.\n"
+                "سفارش واقعی ارسال نمی‌شود.\n"
+                f"{SITE_URL}"
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"failed: {exc}")
+            raise SystemExit(1)
         print("sent" if ok else "failed")
         raise SystemExit(0 if ok else 1)
 
