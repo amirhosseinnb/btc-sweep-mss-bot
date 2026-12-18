@@ -14,6 +14,11 @@ on:
         options:
           - "false"
           - "true"
+      post_file:
+        description: "Optional UTF-8 text file under repo to post (e.g. data/telegram_posts/ai_future_trading.txt)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -46,6 +51,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.post_file }}" ]; then
+            python notify_telegram.py --post-file "${{ inputs.post_file }}"
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.announce }}" = "true" ]; then
             python telegram_bot.py --announce --once
           else

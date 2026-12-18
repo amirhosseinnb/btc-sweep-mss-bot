@@ -754,6 +754,12 @@ def main() -> None:
         action="store_true",
         help="Delete webhook so getUpdates/discover works",
     )
+    p.add_argument(
+        "--post-file",
+        type=str,
+        default="",
+        help="Send raw UTF-8 text file contents to the group (RTL applied)",
+    )
     args = p.parse_args()
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -825,6 +831,43 @@ def main() -> None:
         st = send_sfp_briefing()
         print(st)
         raise SystemExit(0 if st.get("sent") else 1)
+
+    if args.post_file:
+        if not token or not chat:
+            print("Need TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
+            raise SystemExit(1)
+        path = Path(args.post_file)
+        if not path.exists():
+            print(f"post file not found: {path}")
+            raise SystemExit(1)
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            print("post file is empty")
+            raise SystemExit(1)
+        # Telegram hard limit ~4096; split on blank lines if needed.
+        chunks: list[str] = []
+        if len(text) <= 3900:
+            chunks = [text]
+        else:
+            buf: list[str] = []
+            size = 0
+            for para in text.split("\n\n"):
+                add = len(para) + (2 if buf else 0)
+                if buf and size + add > 3900:
+                    chunks.append("\n\n".join(buf))
+                    buf = [para]
+                    size = len(para)
+                else:
+                    buf.append(para)
+                    size += add
+            if buf:
+                chunks.append("\n\n".join(buf))
+        sent = 0
+        for chunk in chunks:
+            if send_telegram_message(chunk):
+                sent += 1
+        print({"ok": sent == len(chunks), "parts": len(chunks), "sent": sent})
+        raise SystemExit(0 if sent == len(chunks) else 1)
 
     if args.test:
         if not token or not chat:
