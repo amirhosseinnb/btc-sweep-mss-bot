@@ -339,6 +339,7 @@ def format_project_briefing(
         "• مسیر پژوهشی جدید:  SFP (Swing Failure Pattern)\n"
         "• بک‌تست چندساله + Walk-Forward\n"
         "• ژورنال Paper چندنماد (BTC / ETH / SOL / BNB / LINK)\n"
+        "• شاخص‌های مقایسه‌ای: US100 / US500 / US30\n"
         "• حساب Demo مجازی با کارمزد و اسلیپیج\n"
         "• گزارش سایت + هشدار تلگرام\n"
         f"\n🔗  {SITE_URL}"

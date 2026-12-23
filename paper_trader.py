@@ -17,6 +17,7 @@ import pandas as pd
 
 from core_strategy import DEFAULT_TIMEZONE, StrategyConfig, generate_signals, to_project_timezone
 from download_data import TIMEFRAME_MS, fetch_klines, fetch_ticker_price, klines_to_df
+from market_symbols import canonical_symbol
 from rulebook import javid_strategy_config, sfp_strategy_config
 from validate import best_strategy_config
 
@@ -41,6 +42,7 @@ def fetch_closed_ohlcv(
     days: int,
     timezone_name: str = DEFAULT_TIMEZONE,
 ) -> pd.DataFrame:
+    symbol = canonical_symbol(symbol)
     end = datetime.now(timezone.utc)
     start = end - timedelta(days=days)
     rows = fetch_klines(
@@ -67,7 +69,7 @@ def fetch_closed_ohlcv(
 
 
 def latest_mark_price(symbol: str) -> float:
-    return fetch_ticker_price(symbol)
+    return fetch_ticker_price(canonical_symbol(symbol))
 
 
 def append_signal_log(path: Path, row: dict) -> None:

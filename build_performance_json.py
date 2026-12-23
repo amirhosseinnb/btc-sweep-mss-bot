@@ -18,7 +18,13 @@ from live_diagnostics import (
     paper_journal_rows,
     paper_journal_summary,
 )
-from paper_journal import READINESS_PATH, build_readiness, update_signal_outcomes
+from market_symbols import BACKTEST_CSVS, market_meta_from_csv
+from paper_journal import (
+    READINESS_PATH,
+    build_readiness,
+    summarize_core_paper_outcomes,
+    update_signal_outcomes,
+)
 from rulebook import javid_backtest_config, javid_strategy_config, sfp_strategy_config
 from run import load_ohlcv
 from validate import best_backtest_config, best_strategy_config, walk_forward_folds
@@ -62,12 +68,11 @@ def _run(csv_path: Path, preset: str) -> tuple[dict, object]:
     m = result.metrics
     start = dual_date(df.index[0])
     end = dual_date(df.index[-1])
+    meta = market_meta_from_csv(csv_path)
     row = {
-        "symbol": csv_path.stem.replace("usdt_4h", "").upper() + "USDT",
-        "name": csv_path.stem.replace("usdt_4h", "").upper(),
-        "name_fa": {"BTC": "بیت‌کوین", "ETH": "اتریوم", "SOL": "سولانا"}.get(
-            csv_path.stem.replace("usdt_4h", "").upper(), csv_path.stem
-        ),
+        "symbol": meta["symbol"],
+        "name": meta["name"],
+        "name_fa": meta["name_fa"],
         "preset": preset,
         "bars": len(df),
         "start": start,
@@ -137,11 +142,7 @@ def build() -> dict:
     assets_sfp = []
     equity_curves: dict[str, dict] = {"best": {}, "javid": {}, "sfp": {}}
 
-    for path in [
-        Path("data/btcusdt_4h.csv"),
-        Path("data/ethusdt_4h.csv"),
-        Path("data/solusdt_4h.csv"),
-    ]:
+    for path in BACKTEST_CSVS:
         if not path.exists():
             continue
         best_row, best_res = _run(path, "best")
@@ -189,8 +190,9 @@ def build() -> dict:
         "note_fa": "ژورنال Paper؛ آمار live و seed جداست. سفارش واقعی نیست.",
     }
 
+    paper_core = summarize_core_paper_outcomes() if Path("data/paper_signals.csv").exists() else paper
     readiness = build_readiness(
-        paper_outcomes=paper,
+        paper_outcomes=paper_core,
         markets_javid=assets_javid,
         wf_javid=wf_javid,
     )
@@ -206,6 +208,7 @@ def build() -> dict:
             "ریسک هر معامله: ۱٪",
             f"حداقل R:R قوانین کامل = {javid_cfg.risk_reward:g}",
             "تایم‌فریم: ۴ ساعته",
+            "بازارهای مقایسه‌ای شاخص: US100 نزدک · US500 اس‌اند‌پی · US30 داوجونز",
             "ساعت پروژه: America/New_York",
             "سقف ۱ معامله/روز + کول‌داون ۲ بار بعد از ضرر (قوانین کامل)",
         ],

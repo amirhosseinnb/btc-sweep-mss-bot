@@ -17,6 +17,7 @@ import pandas as pd
 from backtester import _adverse_fill, _apply_fee, _position_size
 from core_strategy import Side
 from jalali import dual_date
+from market_symbols import is_crypto_symbol
 from paper_journal import SIGNALS_PATH, load_signal_log, resolve_signal_outcome, update_signal_outcomes
 from paper_trader import fetch_closed_ohlcv
 from run import load_ohlcv
@@ -82,6 +83,9 @@ def sync_demo_account(
 
     if "preset" in signals.columns:
         signals = signals[signals["preset"].astype(str).str.lower() == DEMO_PRESET].copy()
+    if "symbol" in signals.columns:
+        # Demo equity stays on the original crypto book; indices are monitored separately.
+        signals = signals[signals["symbol"].map(lambda s: is_crypto_symbol(str(s)))].copy()
     signals = signals.sort_values("signal_time").reset_index(drop=True)
 
     cache: dict[str, pd.DataFrame] = {}

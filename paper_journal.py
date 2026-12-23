@@ -17,6 +17,7 @@ import pandas as pd
 from core_strategy import Side, generate_signals
 from download_data import TIMEFRAME_MS
 from jalali import dual_date
+from market_symbols import PAPER_SYMBOLS, is_crypto_symbol
 from paper_trader import (
     already_logged,
     append_signal_log,
@@ -25,7 +26,7 @@ from paper_trader import (
     strategy_for_preset,
 )
 
-DEFAULT_SYMBOLS = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "LINKUSDT")
+DEFAULT_SYMBOLS = PAPER_SYMBOLS
 CHECKS_PATH = Path("data/paper_checks.csv")
 SIGNALS_PATH = Path("data/paper_signals.csv")
 OUTCOMES_PATH = Path("data/paper_outcomes.json")
@@ -252,6 +253,40 @@ def update_signal_outcomes(
     }
     OUTCOMES_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
+
+
+def summarize_core_paper_outcomes(signals_path: Path = SIGNALS_PATH) -> dict:
+    """Paper stats for Phase-2 gates: crypto universe only (indices are research)."""
+    df = load_signal_log(signals_path)
+    if df.empty:
+        return {
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "n_signals": 0,
+            "n_closed": 0,
+            "n_open": 0,
+            "n_wins": 0,
+            "win_rate": 0.0,
+            "avg_pnl_r": 0.0,
+            "universe": "crypto",
+        }
+    if "symbol" in df.columns:
+        df = df[df["symbol"].map(lambda s: is_crypto_symbol(str(s)))].copy()
+    closed = df[df.get("outcome_status", pd.Series(dtype=str)).astype(str) == "closed"] if "outcome_status" in df.columns else df.iloc[0:0]
+    pnls = []
+    if "pnl_r" in closed.columns:
+        pnls = [float(x) for x in closed["pnl_r"].tolist() if pd.notna(x)]
+    n_open = int((df["outcome_status"].astype(str) == "open").sum()) if "outcome_status" in df.columns else 0
+    wins = sum(1 for x in pnls if x > 0)
+    return {
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "n_signals": int(len(df)),
+        "n_closed": int(len(pnls)),
+        "n_open": n_open,
+        "n_wins": int(wins),
+        "win_rate": (wins / len(pnls)) if pnls else 0.0,
+        "avg_pnl_r": float(sum(pnls) / len(pnls)) if pnls else 0.0,
+        "universe": "crypto",
+    }
 
 
 def seed_historical_signals(

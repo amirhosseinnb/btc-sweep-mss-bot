@@ -919,7 +919,7 @@
       <a class="hub-card" href="#markets">
         <div class="n">02</div>
         <strong>گزارش بازارها</strong>
-        <p>BTC / ETH / SOL، ژورنال Paper، نمودار و Walk-Forward</p>
+        <p>BTC / ETH / SOL، نزدک / اس‌اند‌پی / داو، ژورنال Paper</p>
       </a>
       <a class="hub-card" href="#rules">
         <div class="n">03</div>
@@ -943,9 +943,9 @@
       </div>
       <div class="prose">
         <p>
-          AJV الان در فاز ۱ تحقیقاتی است: سیستم قانون‌محور کریپتو روی BTCUSDT تایم‌فریم ۴ساعته،
-          با بک‌تست، Walk-Forward و مانیتور فقط‌خواندنی. ساختار قانون‌محور ICT/SMC در کد پیاده شده است.
-          سفارش واقعی هنوز خاموش است.
+          AJV الان در فاز ۱ تحقیقاتی است: سیستم قانون‌محور روی BTCUSDT تایم‌فریم ۴ساعته،
+          با بک‌تست، Walk-Forward و مانیتور فقط‌خواندنی. شاخص‌های نزدک (US100)، اس‌اند‌پی (US500)
+          و داوجونز (US30) هم برای مقایسه اضافه شده‌اند. سفارش واقعی هنوز خاموش است.
         </p>
         <h4>وضعیت فعلی</h4>
         <ul>
@@ -1003,6 +1003,11 @@
           <div class="metric"><span>منبع قیمت</span><b id="priceSource">—</b></div>
           <div class="metric"><span>حالت سیستم</span><b id="systemMode">فقط نمایش</b></div>
         </div>
+      </div>
+      <div class="term-metrics" id="indexWatch" style="margin-top:14px">
+        <div class="metric"><span>نزدک · US100</span><b id="idxUS100">—</b></div>
+        <div class="metric"><span>اس‌اند‌پی · US500</span><b id="idxUS500">—</b></div>
+        <div class="metric"><span>داوجونز · US30</span><b id="idxUS30">—</b></div>
       </div>
       <div class="no-trade-box" id="noTradeBox">
         <h4>چرا الان No-Trade؟</h4>
@@ -1474,6 +1479,10 @@
 
     function fmtPrice(v) {
       return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' USDT';
+    }
+
+    function fmtIndexPrice(v) {
+      return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
     }
 
     function fmtNum(v, digits) {
@@ -2109,6 +2118,13 @@
         setProjectUpdateDate(data.updated_at_utc || serverAt);
         ensureCountdown(serverAt);
         document.getElementById('lastClose').textContent = fmtPrice(data.last_close);
+        (data.index_watch || []).forEach(function (row) {
+          const el = document.getElementById('idx' + row.symbol);
+          if (!el) return;
+          if (row.error) { el.textContent = '—'; return; }
+          const sig = row.active_signal ? (row.active_signal.side === 'long' ? ' · سیگنال خرید' : ' · سیگنال فروش') : '';
+          el.textContent = fmtIndexPrice(row.mark_price) + sig;
+        });
         document.getElementById('systemMode').textContent = data.orders_enabled
           ? 'معامله واقعی'
           : (data.demo_account ? 'Demo مجازی' : 'فقط نمایش');

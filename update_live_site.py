@@ -20,6 +20,7 @@ from live_diagnostics import (
     paper_journal_summary,
 )
 from demo_trader import load_demo_account, sync_demo_account
+from market_symbols import INDEX_SYMBOLS, NAME_FA
 from notify_telegram import maybe_notify_paper_signal
 from testnet_trader import write_status as write_testnet_status
 from paper_journal import OUTCOMES_PATH, READINESS_PATH
@@ -216,6 +217,7 @@ def build_snapshot(
         "readiness": readiness,
         "demo_account": demo_account,
         "testnet": testnet,
+        "index_watch": _index_watch(timeframe=timeframe, days=days, preset=preset),
         "telegram_notify": notify_status,
         "note_fa": (
             "سفارش فقط در صورت فعال‌بودن Futures Testnet؛ mainnet و پول واقعی خاموش است."
@@ -223,6 +225,44 @@ def build_snapshot(
             else "Paper + Demo مجازی فعال‌اند؛ Testnet تا گذاشتن کلید و ENABLE_TESTNET_ORDERS خاموش است."
         ),
     }
+
+
+def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
+    """Read-only status for Nasdaq / S&P / Dow. Does not open Demo trades."""
+    cfg = strategy_for_preset(preset)
+    rows: list[dict] = []
+    for symbol in INDEX_SYMBOLS:
+        try:
+            ohlcv = fetch_closed_ohlcv(symbol, timeframe, days)
+            mark = latest_mark_price(symbol)
+            _, signals = generate_signals(ohlcv, cfg)
+            last_bar = ohlcv.index[-1]
+            active = [s for s in signals if s.index == len(ohlcv) - 1]
+            no_trade = diagnose_no_trade(ohlcv, cfg)
+            sig = None
+            if active:
+                sig = _signal_public(active[0], last_bar.isoformat())
+            rows.append(
+                {
+                    "symbol": symbol,
+                    "name_fa": NAME_FA.get(symbol, symbol),
+                    "mark_price": round(float(mark), 2),
+                    "last_close": round(float(ohlcv["close"].iloc[-1]), 2),
+                    "last_closed_bar": last_bar.isoformat(),
+                    "active_signal": sig,
+                    "no_trade_status": no_trade.get("status"),
+                    "no_trade_status_fa": no_trade.get("status_fa"),
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            rows.append(
+                {
+                    "symbol": symbol,
+                    "name_fa": NAME_FA.get(symbol, symbol),
+                    "error": str(exc)[:180],
+                }
+            )
+    return rows
 
 
 def write_snapshot(snapshot: dict) -> None:
