@@ -21,6 +21,7 @@ from live_diagnostics import (
 )
 from demo_trader import load_demo_account, sync_demo_account
 from market_symbols import INDEX_SYMBOLS, NAME_FA
+from nobitex_client import compare_public_prices, public_last_price
 from notify_telegram import maybe_notify_paper_signal, notify_pending_live_signals
 from testnet_trader import write_status as write_testnet_status
 from paper_journal import OUTCOMES_PATH, READINESS_PATH
@@ -218,6 +219,8 @@ def build_snapshot(
         "demo_account": demo_account,
         "testnet": testnet,
         "index_watch": _index_watch(timeframe=timeframe, days=days, preset=preset),
+        "nobitex": _nobitex_compare(mark),
+        "nobitex_markets": _nobitex_markets(),
         "telegram_notify": notify_status,
         "note_fa": (
             "سفارش فقط در صورت فعال‌بودن Futures Testnet؛ mainnet و پول واقعی خاموش است."
@@ -263,6 +266,39 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
                 }
             )
     return rows
+
+
+def _nobitex_compare(mark: float) -> dict:
+    """Public Nobitex last trade vs engine mark. Read-only; no API key."""
+    try:
+        last = public_last_price("BTCUSDT")
+        diff = last - float(mark)
+        pct = (diff / float(mark) * 100.0) if mark else None
+        return {
+            "ok": True,
+            "symbol": "BTCUSDT",
+            "last_price": round(last, 2),
+            "engine_mark": round(float(mark), 2),
+            "diff": round(diff, 2),
+            "diff_pct": None if pct is None else round(pct, 4),
+            "source": "nobitex_public_orderbook",
+            "note_fa": "قیمت عمومی نوبیتکس کنار قیمت موتور؛ سفارش واقعی خاموش است.",
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "ok": False,
+            "symbol": "BTCUSDT",
+            "error": str(exc)[:180],
+            "note_fa": "قیمت نوبیتکس الان در دسترس نیست؛ موتور همچنان از منبع فعلی قیمت می‌خواند.",
+        }
+
+
+def _nobitex_markets() -> list[dict]:
+    """Public Nobitex last prices for AJV crypto symbols. No API key."""
+    try:
+        return compare_public_prices()
+    except Exception as exc:  # noqa: BLE001
+        return [{"ok": False, "error": str(exc)[:180]}]
 
 
 def write_snapshot(snapshot: dict) -> None:

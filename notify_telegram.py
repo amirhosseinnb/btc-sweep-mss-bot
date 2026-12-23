@@ -171,6 +171,38 @@ def _fmt_gate_value(gate_id: str, value) -> str:
     return str(value)
 
 
+def _nobitex_report_block() -> str:
+    try:
+        from nobitex_client import format_compare_lines
+
+        body = format_compare_lines()
+    except Exception as exc:  # noqa: BLE001
+        body = f"نوبیتکس الان خوانده نشد: {str(exc)[:120]}"
+    return (
+        "🏦  نوبیتکس · فقط خواندن قیمت\n"
+        f"{body}\n"
+        "سفارش واقعی روی نوبیتکس خاموش است."
+    )
+
+
+def _nobitex_signal_line(symbol: str, entry: float) -> str:
+    try:
+        from market_symbols import is_crypto_symbol
+        from nobitex_client import public_last_price
+
+        if not is_crypto_symbol(symbol):
+            return ""
+        last = public_last_price(str(symbol).upper())
+        diff = last - float(entry)
+        digits = 2 if last >= 100 else 4
+        return (
+            f"🏦  نوبیتکس الان:  {last:,.{digits}f}\n"
+            f"↔️  اختلاف با ورود سیگنال:  {diff:+,.{digits}f}\n"
+        )
+    except Exception:  # noqa: BLE001
+        return "🏦  نوبیتکس:  قیمت این نماد الان خوانده نشد\n"
+
+
 def format_group_signal(
     *,
     symbol: str,
@@ -207,6 +239,7 @@ def format_group_signal(
         "\n"
         f"📘  قوانین:  {preset_fa}\n"
         f"🕒  زمان کندل:  {signal_time}\n"
+        f"{_nobitex_signal_line(symbol, float(entry))}"
         "\n"
         "────────────────────\n"
         "ℹ️  فقط سیگنال آزمایشی است.\n"
@@ -268,7 +301,11 @@ def format_demo_daily_report(
         f"{engine}\n"
         "\n"
         "────────────────────\n"
-        "ℹ️  این حساب مجازی است و به صرافی وصل نیست.\n"
+        f"{_nobitex_report_block()}\n"
+        "\n"
+        "────────────────────\n"
+        "ℹ️  حساب Demo مجازی است.\n"
+        "🏦  نوبیتکس فقط برای خواندن قیمت استفاده می‌شود.\n"
         "🚫  سفارش واقعی خاموش است.\n"
         "📡  سیگنال جدید جداگانه همان لحظه به گروه می‌آید.\n"
         f"🔗  {SITE_URL}"
@@ -379,9 +416,9 @@ def format_project_briefing(
         "\n"
         "✅  فاز ۱ — تحقیق و Paper:  تکمیل شده\n"
         "✅  فاز ۱٫۵ — Demo مجازی:  فعال\n"
-        "⏸  فاز ۲ — Testnet صرافی:  گیت داخلی سبز است،\n"
-        "    ولی به‌خاطر محدودیت منطقه‌ای Binance/Bybit\n"
-        "    هنوز به صرافی وصل نشده‌ایم\n"
+        "⏸  فاز ۲ — سفارش صرافی:  گیت داخلی سبز است،\n"
+        "    نوبیتکس فقط‌خواندنی وصل است و سفارش خاموش می‌ماند\n"
+        f"\n{_nobitex_report_block()}\n"
         "\n"
         f"🧭  آمادگی داخلی:  {ready_flag}\n"
         "\n"
@@ -480,7 +517,7 @@ def format_help() -> str:
         "اعضای گروه می‌توانند این دستورها را بفرستند:\n"
         "\n"
         "/help     راهنمای دستورات\n"
-        "/status   وضعیت Demo و آمادگی فاز بعد\n"
+        "/status   وضعیت Demo، نوبیتکس و آمادگی فاز بعد\n"
         "/demo     گزارش حساب Demo مجازی\n"
         "/rules    خلاصه قوانین مسیر اصلی (javid)\n"
         "/sfp      توضیح استراتژی پژوهشی SFP\n"
@@ -489,7 +526,7 @@ def format_help() -> str:
         "────────────────────\n"
         "ℹ️  سؤال آزاد داخل حیطهٔ پروژه:\n"
         "بات را منشن کنید یا به پیامش ریپلای بزنید.\n"
-        "مثلاً Sweep، امتیاز، ریسک، Demo، فاز ۲، SFP\n"
+        "مثلاً Sweep، امتیاز، ریسک، Demo، فاز ۲، SFP، نوبیتکس\n"
         "🚫  سفارش واقعی ارسال نمی‌شود."
     )
 

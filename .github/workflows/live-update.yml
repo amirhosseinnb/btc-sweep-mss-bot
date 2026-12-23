@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/live-update.yml"
       - "update_live_site.py"
+      - "nobitex_client.py"
       - "download_data.py"
       - "market_symbols.py"
       - "paper_trader.py"
@@ -26,6 +27,8 @@ on:
       - "jalali.py"
       - "notify_telegram.py"
       - "telegram_bot.py"
+      - "telegram_kb.py"
+      - "docs/index.html"
 
 permissions:
   contents: write

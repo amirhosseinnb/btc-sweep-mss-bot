@@ -177,6 +177,21 @@ def _answer_free_text(question: str) -> str:
     ):
         return format_demo_daily_report(account=account, readiness=readiness)
 
+    if any(k in q for k in ("نوبیتکس", "nobitex", "قیمت نوبیتکس")):
+        try:
+            from nobitex_client import format_compare_lines
+
+            return (
+                "🏦  AJV  ·  قیمت نوبیتکس\n"
+                "────────────────────\n"
+                "\n"
+                f"{format_compare_lines()}\n"
+                "\n"
+                "فقط خواندن قیمت است. سفارش واقعی خاموش است."
+            )
+        except Exception as exc:  # noqa: BLE001
+            return f"قیمت نوبیتکس الان خوانده نشد: {str(exc)[:120]}"
+
     if any(
         k in q
         for k in (

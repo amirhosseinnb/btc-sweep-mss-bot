@@ -1004,6 +1004,14 @@
           <div class="metric"><span>حالت سیستم</span><b id="systemMode">فقط نمایش</b></div>
         </div>
       </div>
+      <div class="term-metrics" id="nobitexWatch" style="margin-top:14px">
+        <div class="metric"><span>قیمت نوبیتکس · BTCUSDT</span><b id="nobitexPrice">—</b></div>
+        <div class="metric"><span>اختلاف با قیمت موتور</span><b id="nobitexDiff">—</b></div>
+        <div class="metric"><span>نوبیتکس · ETHUSDT</span><b id="nxETHUSDT">—</b></div>
+        <div class="metric"><span>نوبیتکس · SOLUSDT</span><b id="nxSOLUSDT">—</b></div>
+        <div class="metric"><span>نوبیتکس · BNBUSDT</span><b id="nxBNBUSDT">—</b></div>
+        <div class="metric"><span>نوبیتکس · LINKUSDT</span><b id="nxLINKUSDT">—</b></div>
+      </div>
       <div class="term-metrics" id="indexWatch" style="margin-top:14px">
         <div class="metric"><span>نزدک · NAS100</span><b id="idxNAS100">—</b></div>
         <div class="metric"><span>اس‌اند‌پی · US500</span><b id="idxUS500">—</b></div>
@@ -1117,6 +1125,7 @@
         <p class="refresh-note">
           دکمه «به‌روزرسانی قیمت الان» قیمت لحظه‌ای را از منابع عمومی می‌گیرد
           (اگر بایننس در دسترس نباشد، از CoinGecko / Coinbase / Kraken استفاده می‌شود).
+          قیمت نوبیتکس جدا خوانده می‌شود و کنار قیمت موتور می‌نشیند. سفارش واقعی خاموش است.
           با هر آپدیت دستی موفق، شمارندهٔ ۴ ساعته از نو شروع می‌شود.
         </p>
       </div>
@@ -1533,6 +1542,120 @@
       document.getElementById('priceSource').textContent = source;
       const dual = dualFromIso(new Date(atMs).toISOString());
       document.getElementById('updatedAt').innerHTML = dualHtml(dual.g, dual.j);
+      renderNobitexDiff();
+    }
+
+    let nobitexState = { value: null, at: 0 };
+
+    function renderNobitexDiff() {
+      const priceEl = document.getElementById('nobitexPrice');
+      const diffEl = document.getElementById('nobitexDiff');
+      if (!priceEl || !diffEl) return;
+      if (!Number.isFinite(nobitexState.value) || nobitexState.value <= 0) {
+        priceEl.textContent = '—';
+        diffEl.textContent = '—';
+        return;
+      }
+      priceEl.textContent = fmtPrice(nobitexState.value);
+      const engine = Number(priceState.value);
+      if (!Number.isFinite(engine) || engine <= 0) {
+        diffEl.textContent = '—';
+        return;
+      }
+      const diff = nobitexState.value - engine;
+      const pct = (diff / engine) * 100;
+      const sign = diff > 0 ? '+' : '';
+      diffEl.textContent = sign + fmtNum(diff, 2) + ' · ' + sign + pct.toFixed(3) + '%';
+    }
+
+    function setNobitexPrice(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return;
+      nobitexState = { value: n, at: Date.now() };
+      renderNobitexDiff();
+    }
+
+    async function fetchNobitexPrice() {
+      try {
+        const res = await fetch('https://apiv2.nobitex.ir/v3/orderbook/BTCUSDT', { cache: 'no-store' });
+        if (!res.ok) throw new Error('nobitex HTTP ' + res.status);
+        const data = await res.json();
+        const value = Number(data && data.lastTradePrice);
+        if (!Number.isFinite(value) || value <= 0) throw new Error('nobitex bad price');
+        setNobitexPrice(value);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchEngineLivePrice() {
+      try {
+        const res = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT', { cache: 'no-store' });
+        if (!res.ok) throw new Error('binance HTTP ' + res.status);
+        const data = await res.json();
+        const value = Number(data && data.price);
+        if (!Number.isFinite(value) || value <= 0) throw new Error('binance bad price');
+        setPrice(value, Date.now(), 'Binance · زنده');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const NOBITEX_ALTS = ['ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'LINKUSDT'];
+
+    function fmtAltPrice(v) {
+      const n = Number(v);
+      const digits = n >= 100 ? 2 : 4;
+      return n.toLocaleString('en-US', { maximumFractionDigits: digits }) + ' USDT';
+    }
+
+    function setNobitexAlt(symbol, nobitex, engine) {
+      const el = document.getElementById('nx' + symbol);
+      if (!el) return;
+      const nx = Number(nobitex);
+      if (!Number.isFinite(nx) || nx <= 0) {
+        el.textContent = '—';
+        return;
+      }
+      let txt = fmtAltPrice(nx);
+      const eng = Number(engine);
+      if (Number.isFinite(eng) && eng > 0) {
+        const pct = ((nx - eng) / eng) * 100;
+        const sign = pct > 0 ? '+' : '';
+        txt += ' · ' + sign + pct.toFixed(3) + '%';
+      }
+      el.textContent = txt;
+    }
+
+    async function fetchNobitexAlts() {
+      await Promise.all(NOBITEX_ALTS.map(async function (symbol) {
+        try {
+          const nxRes = await fetch('https://apiv2.nobitex.ir/v3/orderbook/' + symbol, { cache: 'no-store' });
+          if (!nxRes.ok) throw new Error('nobitex HTTP ' + nxRes.status);
+          const nxData = await nxRes.json();
+          const nx = Number(nxData && nxData.lastTradePrice);
+          let engine = null;
+          try {
+            const bnRes = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + symbol, { cache: 'no-store' });
+            if (bnRes.ok) {
+              const bnData = await bnRes.json();
+              engine = Number(bnData && bnData.price);
+            }
+          } catch (e) {}
+          setNobitexAlt(symbol, nx, engine);
+        } catch (e) {
+          setNobitexAlt(symbol, null, null);
+        }
+      }));
+    }
+
+    async function fetchComparePrices() {
+      await fetchEngineLivePrice();
+      await fetchNobitexPrice();
+      await fetchNobitexAlts();
+      renderNobitexDiff();
     }
 
     function fmtCountdown(ms) {
@@ -2115,6 +2238,14 @@
         chip.innerHTML = '<i></i> آنلاین · وصل به بازار';
         const serverAt = new Date(data.updated_at_utc).getTime();
         setPrice(Number(data.mark_price), serverAt, 'سرور · خودکار');
+        if (data.nobitex && data.nobitex.ok && data.nobitex.last_price != null) {
+          setNobitexPrice(data.nobitex.last_price);
+        }
+        (data.nobitex_markets || []).forEach(function (row) {
+          if (!row || !row.ok || row.symbol === 'BTCUSDT') return;
+          setNobitexAlt(row.symbol, row.nobitex, row.engine);
+        });
+        fetchComparePrices();
         setProjectUpdateDate(data.updated_at_utc || serverAt);
         ensureCountdown(serverAt);
         document.getElementById('lastClose').textContent = fmtPrice(data.last_close);
@@ -2189,6 +2320,7 @@
         if (price == null) throw lastErr || new Error('price fetch failed');
         const nowMs = Date.now();
         setPrice(price, nowMs, sourceName + ' · دستی');
+        fetchComparePrices();
         setProjectUpdateDate(nowMs);
         resetCountdown(nowMs);
         document.getElementById('statusChip').innerHTML = '<i></i> آنلاین · قیمت دستی تازه‌شد';
@@ -2210,6 +2342,7 @@
     wireJournalFilters();
     countdownEndsAt = readStoredCountdown();
     loadLive();
+    fetchComparePrices();
     loadPerformance();
     tickCountdown();
     setInterval(loadLive, 60 * 1000);
