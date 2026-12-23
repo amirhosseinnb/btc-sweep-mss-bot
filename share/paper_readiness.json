@@ -1,8 +1,8 @@
 {
   "updated_at": {
-    "gregorian": "2026-12-18 11:34",
-    "jalali": "1405/09/27 11:34",
-    "label": "2026-12-18 11:34 · 1405/09/27 11:34"
+    "gregorian": "2026-12-23 11:12",
+    "jalali": "1405/10/02 11:12",
+    "label": "2026-12-23 11:12 · 1405/10/02 11:12"
   },
   "phase2_ready": true,
   "progress_overall": 1.0,
@@ -36,25 +36,26 @@
     {
       "id": "wf_javid",
       "title_fa": "نسبت فولد مثبت WF (با معامله) ≥ 50%",
-      "current": 0.7,
+      "current": 0.625,
       "target": 0.5,
       "ok": true,
       "progress": 1.0,
       "detail": {
-        "active_folds": 10,
-        "positive_folds": 7,
+        "active_folds": 8,
+        "positive_folds": 5,
         "all_folds": 16
       }
     }
   ],
   "paper": {
-    "updated_at_utc": "2026-12-18T11:34:04.102035+00:00",
+    "updated_at_utc": "2026-12-23T11:12:08.258491+00:00",
     "n_signals": 41,
     "n_closed": 41,
     "n_open": 0,
     "n_wins": 24,
     "win_rate": 0.5853658536585366,
-    "avg_pnl_r": 0.1871354642573537
+    "avg_pnl_r": 0.1871354642573537,
+    "universe": "crypto"
   },
   "note_fa": "Train مدل ML انجام نمی‌شود؛ آمادگی فقط با شواهد قانون‌محور و Paper سنجیده می‌شود."
 }

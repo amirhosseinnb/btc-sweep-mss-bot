@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-23T11:11:38.757773+00:00",
+  "symbol": "US30",
+  "timeframe": "4h",
+  "preset": "javid",
+  "last_closed_bar": "2026-12-23 03:00:00-05:00",
+  "last_close": 50353.0,
+  "mark_price": 50353.0,
+  "n_bars": 1673,
+  "n_signals_total": 3,
+  "new_signal": false,
+  "min_score": 16,
+  "risk_reward": 2.5
+}

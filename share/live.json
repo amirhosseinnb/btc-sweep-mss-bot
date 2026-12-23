@@ -7,16 +7,16 @@
   "symbol": "BTCUSDT",
   "timeframe": "4h",
   "timezone": "America/New_York",
-  "updated_at_utc": "2026-12-18T11:33:46.416291+00:00",
-  "updated_at_gregorian": "2026-12-18 11:33",
-  "updated_at_jalali": "1405/09/27 11:33",
-  "mark_price": 44517.22,
-  "last_closed_bar": "2026-12-17T23:00:00-05:00",
-  "last_closed_bar_gregorian": "2026-12-17 23:00",
-  "last_closed_bar_jalali": "1405/09/26 23:00",
-  "last_closed_bar_label": "2026-12-17 23:00 · 1405/09/26 23:00",
-  "last_close": 44831.15,
-  "bars_used": 2399,
+  "updated_at_utc": "2026-12-23T11:11:44.293046+00:00",
+  "updated_at_gregorian": "2026-12-23 11:11",
+  "updated_at_jalali": "1405/10/02 11:11",
+  "mark_price": 47251.02,
+  "last_closed_bar": "2026-12-23T03:00:00-05:00",
+  "last_closed_bar_gregorian": "2026-12-23 03:00",
+  "last_closed_bar_jalali": "1405/10/02 03:00",
+  "last_closed_bar_label": "2026-12-23 03:00 · 1405/10/02 03:00",
+  "last_close": 47251.03,
+  "bars_used": 2400,
   "signals_total": 4,
   "active_signal": null,
   "recent_signals": [
@@ -433,18 +433,18 @@
     "status": "no_trade",
     "status_fa": "بدون معامله",
     "bar_time": {
-      "gregorian": "2026-12-17 23:00",
-      "jalali": "1405/09/26 23:00",
-      "label": "2026-12-17 23:00 · 1405/09/26 23:00"
+      "gregorian": "2026-12-23 03:00",
+      "jalali": "1405/10/02 03:00",
+      "label": "2026-12-23 03:00 · 1405/10/02 03:00"
     },
     "reasons_fa": [
-      "داخل سشن London/NY برقرار نیست",
+      "Sweep در 16 کندل اخیر برقرار نیست",
       "MSS/BOS در 16 کندل اخیر برقرار نیست"
     ],
     "checks": [
       {
         "id": "session",
-        "ok": false,
+        "ok": true,
         "label_fa": "داخل سشن London/NY"
       },
       {
@@ -454,7 +454,7 @@
       },
       {
         "id": "sweep",
-        "ok": true,
+        "ok": false,
         "label_fa": "Sweep در 16 کندل اخیر"
       },
       {
@@ -470,7 +470,7 @@
     ],
     "lookback_bars": 16,
     "htf_bias": -1,
-    "in_session": false
+    "in_session": true
   },
   "score_board": {
     "max": 24,
@@ -598,7 +598,7 @@
   },
   "risk_reward_min": 2.5,
   "paper_outcomes": {
-    "updated_at_utc": "2026-12-18T11:28:04.128012+00:00",
+    "updated_at_utc": "2026-12-23T11:11:39.676046+00:00",
     "n_signals": 41,
     "n_closed": 41,
     "n_open": 0,
@@ -5658,9 +5658,9 @@
   },
   "readiness": {
     "updated_at": {
-      "gregorian": "2026-12-18 11:28",
-      "jalali": "1405/09/27 11:28",
-      "label": "2026-12-18 11:28 · 1405/09/27 11:28"
+      "gregorian": "2026-12-18 11:34",
+      "jalali": "1405/09/27 11:34",
+      "label": "2026-12-18 11:34 · 1405/09/27 11:34"
     },
     "phase2_ready": true,
     "progress_overall": 1.0,
@@ -5706,7 +5706,7 @@
       }
     ],
     "paper": {
-      "updated_at_utc": "2026-12-18T11:28:04.128012+00:00",
+      "updated_at_utc": "2026-12-18T11:34:04.102035+00:00",
       "n_signals": 41,
       "n_closed": 41,
       "n_open": 0,
@@ -5736,9 +5736,9 @@
     "slippage_bps": 2.0,
     "spread_bps": 2.0,
     "updated_at": {
-      "gregorian": "2026-12-18 11:33",
-      "jalali": "1405/09/27 11:33",
-      "label": "2026-12-18 11:33 · 1405/09/27 11:33"
+      "gregorian": "2026-12-23 11:11",
+      "jalali": "1405/10/02 11:11",
+      "label": "2026-12-23 11:11 · 1405/10/02 11:11"
     },
     "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
     "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
@@ -6251,15 +6251,47 @@
     "orders_enabled": false,
     "note_fa": "کلید Testnet یا فلگ ENABLE_TESTNET_ORDERS هنوز فعال نیست",
     "updated_at": {
-      "gregorian": "2026-12-18 11:33",
-      "jalali": "1405/09/27 11:33",
-      "label": "2026-12-18 11:33 · 1405/09/27 11:33"
+      "gregorian": "2026-12-23 11:11",
+      "jalali": "1405/10/02 11:11",
+      "label": "2026-12-23 11:11 · 1405/10/02 11:11"
     },
     "preset": "javid",
     "risk_per_trade": 0.01,
     "leverage": 1,
     "symbol": "BTCUSDT"
   },
+  "index_watch": [
+    {
+      "symbol": "US100",
+      "name_fa": "نزدک ۱۰۰",
+      "mark_price": 27848.75,
+      "last_close": 27848.75,
+      "last_closed_bar": "2026-12-23T03:00:00-05:00",
+      "active_signal": null,
+      "no_trade_status": "no_trade",
+      "no_trade_status_fa": "بدون معامله"
+    },
+    {
+      "symbol": "US500",
+      "name_fa": "اس‌اند‌پی ۵۰۰",
+      "mark_price": 7396.0,
+      "last_close": 7396.0,
+      "last_closed_bar": "2026-12-23T03:00:00-05:00",
+      "active_signal": null,
+      "no_trade_status": "no_trade",
+      "no_trade_status_fa": "بدون معامله"
+    },
+    {
+      "symbol": "US30",
+      "name_fa": "داوجونز",
+      "mark_price": 50353.0,
+      "last_close": 50353.0,
+      "last_closed_bar": "2026-12-23T03:00:00-05:00",
+      "active_signal": null,
+      "no_trade_status": "no_trade",
+      "no_trade_status_fa": "بدون معامله"
+    }
+  ],
   "telegram_notify": null,
   "note_fa": "Paper + Demo مجازی فعال‌اند؛ Testnet تا گذاشتن کلید و ENABLE_TESTNET_ORDERS خاموش است."
 }

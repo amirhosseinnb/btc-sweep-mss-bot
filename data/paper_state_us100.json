@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-23T11:11:29.781764+00:00",
+  "symbol": "US100",
+  "timeframe": "4h",
+  "preset": "javid",
+  "last_closed_bar": "2026-12-23 03:00:00-05:00",
+  "last_close": 27848.75,
+  "mark_price": 27848.75,
+  "n_bars": 1673,
+  "n_signals_total": 2,
+  "new_signal": false,
+  "min_score": 16,
+  "risk_reward": 2.5
+}
