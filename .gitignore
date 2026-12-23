@@ -16,6 +16,7 @@ data/btc_*.csv
 data/eth_*.csv
 data/sol_*.csv
 data/us100_*.csv
+data/nas100_*.csv
 data/us500_*.csv
 data/us30_*.csv
 data/validation/

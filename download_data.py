@@ -2,12 +2,12 @@
 Download historical OHLCV for AJV markets.
 
 Crypto: Binance public API (no API key).
-US indices (US100 / US500 / US30): Yahoo Finance public chart API.
+US indices (NAS100 / US500 / US30): Yahoo Finance public chart API.
 
 Example:
     python download_data.py
     python download_data.py --symbol BTCUSDT --timeframe 1h --days 365
-    python download_data.py --symbol US100 --timeframe 4h --days 730
+    python download_data.py --symbol NAS100 --timeframe 4h --days 730
 """
 
 from __future__ import annotations
@@ -341,7 +341,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--symbol",
         default="BTCUSDT",
-        help="Crypto (BTCUSDT) or index (US100 / US500 / US30)",
+        help="Crypto (BTCUSDT) or index (NAS100 / US500 / US30)",
     )
     p.add_argument("--timeframe", default="1h", choices=sorted(TIMEFRAME_MS), help="Candle interval")
     p.add_argument("--days", type=int, default=365, help="Lookback window in days")

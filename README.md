@@ -59,7 +59,7 @@
 ```bash
 pip install -r requirements.txt
 python download_data.py --symbol BTCUSDT --timeframe 4h --days 730
-python download_data.py --symbol US100 --timeframe 4h --days 730
+python download_data.py --symbol NAS100 --timeframe 4h --days 730
 python download_data.py --symbol US500 --timeframe 4h --days 730
 python download_data.py --symbol US30 --timeframe 4h --days 730
 python run.py --csv data/btcusdt_4h.csv --preset best

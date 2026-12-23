@@ -1,10 +1,10 @@
 """
 AJV market universe: crypto paper symbols + US index CFDs.
 
-Pepperstone names from the team watchlist:
-  US100  = US 100 Cash CFD   (Nasdaq-100)
+Canonical index tickers follow Pepperstone (the team's watchlist broker):
+  NAS100 = US 100 Cash CFD   (Nasdaq-100)
   US500  = US 500 Index      (S&P 500)
-  US30   = US 30 / Dow Jones
+  US30   = Dow Jones Industrial Average
 """
 
 from __future__ import annotations
@@ -19,15 +19,15 @@ CRYPTO_SYMBOLS: tuple[str, ...] = (
     "LINKUSDT",
 )
 
-INDEX_SYMBOLS: tuple[str, ...] = ("US100", "US500", "US30")
+INDEX_SYMBOLS: tuple[str, ...] = ("NAS100", "US500", "US30")
 
 PAPER_SYMBOLS: tuple[str, ...] = CRYPTO_SYMBOLS + INDEX_SYMBOLS
 
 # Public Yahoo Finance proxies (no broker API). Futures track the same
-# cash indices Pepperstone lists as US100 / US500 / US30.
+# cash indices Pepperstone lists as NAS100 / US500 / US30.
 YAHOO_TICKERS: dict[str, str] = {
-    "US100": "NQ=F",
     "NAS100": "NQ=F",
+    "US100": "NQ=F",
     "US500": "ES=F",
     "SPX500": "ES=F",
     "US30": "YM=F",
@@ -35,10 +35,11 @@ YAHOO_TICKERS: dict[str, str] = {
 }
 
 INDEX_ALIASES: dict[str, str] = {
-    "US100": "US100",
-    "NAS100": "US100",
-    "NASDAQ": "US100",
-    "NDX": "US100",
+    "NAS100": "NAS100",
+    "US100": "NAS100",
+    "NASDAQ": "NAS100",
+    "NDX": "NAS100",
+    "USTEC": "NAS100",
     "US500": "US500",
     "SPX500": "US500",
     "SPX": "US500",
@@ -55,6 +56,7 @@ NAME_FA: dict[str, str] = {
     "SOL": "سولانا",
     "BNB": "بایننس‌کوین",
     "LINK": "چین‌لینک",
+    "NAS100": "نزدک ۱۰۰",
     "US100": "نزدک ۱۰۰",
     "US500": "اس‌اند‌پی ۵۰۰",
     "US30": "داوجونز",
@@ -64,7 +66,7 @@ BACKTEST_CSVS: tuple[Path, ...] = (
     Path("data/btcusdt_4h.csv"),
     Path("data/ethusdt_4h.csv"),
     Path("data/solusdt_4h.csv"),
-    Path("data/us100_4h.csv"),
+    Path("data/nas100_4h.csv"),
     Path("data/us500_4h.csv"),
     Path("data/us30_4h.csv"),
 )

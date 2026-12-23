@@ -58,7 +58,7 @@ jobs:
           python download_data.py --symbol BTCUSDT --timeframe 4h --days 400
           python download_data.py --symbol ETHUSDT --timeframe 4h --days 400
           python download_data.py --symbol SOLUSDT --timeframe 4h --days 400
-          python download_data.py --symbol US100 --timeframe 4h --days 400
+          python download_data.py --symbol NAS100 --timeframe 4h --days 400
           python download_data.py --symbol US500 --timeframe 4h --days 400
           python download_data.py --symbol US30 --timeframe 4h --days 400
           python paper_journal.py --check --resolve --days 400 --preset javid
