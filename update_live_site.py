@@ -21,7 +21,7 @@ from live_diagnostics import (
 )
 from demo_trader import load_demo_account, sync_demo_account
 from market_symbols import INDEX_SYMBOLS, NAME_FA
-from notify_telegram import maybe_notify_paper_signal
+from notify_telegram import maybe_notify_paper_signal, notify_pending_live_signals
 from testnet_trader import write_status as write_testnet_status
 from paper_journal import OUTCOMES_PATH, READINESS_PATH
 from paper_trader import (
@@ -101,17 +101,17 @@ def build_snapshot(
                     preset=preset,
                 ),
             )
-            notify_status = maybe_notify_paper_signal(
-                symbol=symbol,
-                side=sig.side.value,
-                entry=float(sig.entry),
-                stop_loss=float(sig.stop_loss),
-                take_profit=float(sig.take_profit),
-                score=sig.score,
-                score_quality=sig.score_quality,
-                signal_time=last_bar_time.isoformat(),
-                preset=preset,
-            )
+        notify_status = maybe_notify_paper_signal(
+            symbol=symbol,
+            side=sig.side.value,
+            entry=float(sig.entry),
+            stop_loss=float(sig.stop_loss),
+            take_profit=float(sig.take_profit),
+            score=sig.score,
+            score_quality=sig.score_quality,
+            signal_time=last_bar_time.isoformat(),
+            preset=preset,
+        )
 
     recent = [
         _signal_public(s, ohlcv.index[s.index].isoformat())
@@ -275,6 +275,8 @@ def write_snapshot(snapshot: dict) -> None:
 
 def main() -> None:
     snapshot = build_snapshot(preset="javid")
+    pending = notify_pending_live_signals()
+    snapshot["telegram_live_signals"] = pending
     write_snapshot(snapshot)
     nt = snapshot.get("no_trade") or {}
     print(

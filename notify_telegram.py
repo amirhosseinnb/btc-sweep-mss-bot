@@ -20,8 +20,10 @@ from urllib import parse, request
 STATE_PATH = Path("data/telegram_notified.json")
 DEMO_ACCOUNT_PATH = Path("data/demo_account.json")
 READINESS_PATH = Path("data/paper_readiness.json")
-MIN_SCORE_DEFAULT = 19
+MIN_SCORE_DEFAULT = 16  # javid rejects Weak; live engine signals at/above this are eligible
 SITE_URL = "https://amirhosseinnb.github.io/btc-sweep-mss-bot/"
+SIGNALS_PATH = Path("data/paper_signals.csv")
+CHECKS_PATH = Path("data/paper_checks.csv")
 
 
 def _load_state() -> dict:
@@ -239,6 +241,7 @@ def format_demo_daily_report(
         ready_s = f"⏳  در حال تکمیل  ({ready.get('progress_pct', '—')}٪)"
     updated = (account.get("updated_at") or {}).get("label") or "—"
     preset_fa = "قوانین کامل (javid)" if str(preset).lower() == "javid" else str(preset)
+    engine = _engine_status_lines()
     return (
         "📊  AJV  ·  گزارش روزانه Demo مجازی\n"
         "────────────────────\n"
@@ -261,9 +264,61 @@ def format_demo_daily_report(
         f"🕒  به‌روزرسانی:  {updated}\n"
         "\n"
         "────────────────────\n"
+        "⚙️  وضعیت انجین\n"
+        f"{engine}\n"
+        "\n"
+        "────────────────────\n"
         "ℹ️  این حساب مجازی است و به صرافی وصل نیست.\n"
         "🚫  سفارش واقعی خاموش است.\n"
+        "📡  سیگنال جدید جداگانه همان لحظه به گروه می‌آید.\n"
         f"🔗  {SITE_URL}"
+    )
+
+
+def _engine_status_lines() -> str:
+    last_check = "—"
+    symbols_checked = 0
+    if CHECKS_PATH.exists():
+        try:
+            import pandas as pd
+
+            checks = pd.read_csv(CHECKS_PATH)
+            if not checks.empty:
+                last_check = str(checks.iloc[-1].get("checked_at_utc") or "—")
+                if "checked_at_utc" in checks.columns:
+                    last_day = str(checks.iloc[-1]["checked_at_utc"])[:10]
+                    today = checks[checks["checked_at_utc"].astype(str).str.startswith(last_day)]
+                    symbols_checked = int(today["symbol"].nunique()) if "symbol" in today.columns else 0
+        except Exception:  # noqa: BLE001
+            pass
+
+    live_today = 0
+    last_live = "هنوز سیگنال زنده‌ای ثبت نشده"
+    if SIGNALS_PATH.exists():
+        try:
+            import pandas as pd
+
+            sigs = pd.read_csv(SIGNALS_PATH)
+            if not sigs.empty and "source" in sigs.columns:
+                live = sigs[sigs["source"].astype(str) == "live_paper"]
+                if not live.empty:
+                    last = live.iloc[-1]
+                    last_live = (
+                        f"{last.get('symbol')} · {last.get('side')} · "
+                        f"امتیاز {last.get('score')} · {last.get('signal_time')}"
+                    )
+                    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                    live_today = int(
+                        live["checked_at_utc"].astype(str).str.startswith(day).sum()
+                    ) if "checked_at_utc" in live.columns else 0
+        except Exception:  # noqa: BLE001
+            pass
+
+    return (
+        f"آخرین بررسی:  {last_check}\n"
+        f"نمادهای بررسی‌شده امروز:  {symbols_checked or '—'}\n"
+        f"سیگنال زنده امروز:  {live_today}\n"
+        f"آخرین سیگنال زنده:  {last_live}"
     )
 
 
@@ -682,7 +737,7 @@ def maybe_notify_paper_signal(
         status["skipped_reason"] = "missing_telegram_secrets"
         return status
 
-    if score is None or float(score) < min_score:
+    if score is None or float(score) < float(min_score):
         status["skipped_reason"] = f"score_below_{min_score}"
         return status
 
@@ -720,6 +775,59 @@ def maybe_notify_paper_signal(
     return status
 
 
+def notify_pending_live_signals(
+    *,
+    signals_path: Path = SIGNALS_PATH,
+    min_score: int = MIN_SCORE_DEFAULT,
+) -> dict:
+    """Send Telegram alerts for live paper signals that are not yet notified."""
+    status = {
+        "attempted": False,
+        "sent": 0,
+        "skipped": 0,
+        "pending": 0,
+        "skipped_reason": None,
+        "at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": "live_signals",
+    }
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        status["skipped_reason"] = "missing_telegram_secrets"
+        return status
+    if not signals_path.exists():
+        status["skipped_reason"] = "missing_signals"
+        return status
+
+    import pandas as pd
+
+    df = pd.read_csv(signals_path)
+    if df.empty:
+        return status
+    if "source" in df.columns:
+        df = df[df["source"].astype(str) == "live_paper"].copy()
+    status["pending"] = int(len(df))
+    status["attempted"] = True
+    for _, row in df.iterrows():
+        result = maybe_notify_paper_signal(
+            symbol=str(row.get("symbol") or ""),
+            side=str(row.get("side") or ""),
+            entry=float(row.get("entry") or 0.0),
+            stop_loss=float(row.get("stop_loss") or 0.0),
+            take_profit=float(row.get("take_profit") or 0.0),
+            score=None if pd.isna(row.get("score")) else float(row.get("score")),
+            score_quality=None if pd.isna(row.get("score_quality")) else str(row.get("score_quality")),
+            signal_time=str(row.get("signal_time") or ""),
+            min_score=min_score,
+            preset=str(row.get("preset") or "javid"),
+        )
+        if result.get("sent"):
+            status["sent"] += 1
+        else:
+            status["skipped"] += 1
+    return status
+
+
 def main() -> None:
     import argparse
 
@@ -729,6 +837,11 @@ def main() -> None:
         "--demo-daily",
         action="store_true",
         help="Send virtual Demo daily digest (once per UTC day)",
+    )
+    p.add_argument(
+        "--notify-signals",
+        action="store_true",
+        help="Send Telegram alerts for new live paper signals",
     )
     p.add_argument(
         "--project-briefing",
@@ -804,6 +917,11 @@ def main() -> None:
             mark = " ← GROUP/SUPERGROUP" if str(c["id"]).startswith("-") else ""
             print(f"  id={c['id']}  type={c['type']}  title={c['title']}{mark}")
         return
+
+    if args.notify_signals:
+        st = notify_pending_live_signals()
+        print(st)
+        raise SystemExit(0 if st.get("skipped_reason") in {None, "missing_telegram_secrets", "missing_signals"} else 1)
 
     if args.demo_daily:
         # Sync demo numbers first when possible.

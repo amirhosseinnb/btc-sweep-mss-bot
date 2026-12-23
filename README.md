@@ -112,7 +112,7 @@ python testnet_trader.py --symbol BTCUSDT --live
    ```
 6. همان دو مقدار را در GitHub → Settings → Secrets → Actions بگذار:
    `TELEGRAM_BOT_TOKEN` و `TELEGRAM_CHAT_ID`  
-فقط سیگنال تازه با امتیاز ≥۱۹ به گروه می‌رود.  
+سیگنال زندهٔ جدید انجین (امتیاز ≥۱۶ طبق javid) همان موقع به گروه می‌رود. گزارش روزانه Demo جداست و روزی یک‌بار ارسال می‌شود.  
 گزارش روزانهٔ Demo مجازی هم یک‌بار در روز (UTC) می‌آید.  
 پیام‌های فارسی با RTL ارسال می‌شوند.
 

@@ -76,6 +76,13 @@ jobs:
       - name: Sync virtual Demo account
         run: python demo_trader.py --days 400 --no-resolve
 
+      - name: Telegram live signal alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python notify_telegram.py --notify-signals
+        continue-on-error: true
+
       - name: Demo daily Telegram (once per UTC day)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
