@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-23T11:23:08.754439+00:00",
+  "symbol": "NAS100",
+  "timeframe": "4h",
+  "preset": "javid",
+  "last_closed_bar": "2026-12-23 03:00:00-05:00",
+  "last_close": 27846.0,
+  "mark_price": 27846.0,
+  "n_bars": 1690,
+  "n_signals_total": 2,
+  "new_signal": false,
+  "min_score": 16,
+  "risk_reward": 2.5
+}
