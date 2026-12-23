@@ -97,8 +97,18 @@ def _yahoo_chart(ticker: str, *, interval: str, start_s: int, end_s: int) -> dic
                 headers=YAHOO_HEADERS,
                 timeout=30,
             )
+            # Some Yahoo futures reject older 60m windows with 422; caller may shrink.
+            if resp.status_code == 422:
+                last_error = requests.HTTPError(
+                    f"422 from {host} for {ticker} {interval}",
+                    response=resp,
+                )
+                continue
             resp.raise_for_status()
             payload = resp.json()
+            err = (payload.get("chart") or {}).get("error")
+            if err:
+                raise RuntimeError(f"Yahoo chart error for {ticker}: {err}")
             result = ((payload.get("chart") or {}).get("result") or [None])[0]
             if not result:
                 raise RuntimeError(f"Empty Yahoo chart for {ticker}")
@@ -138,32 +148,38 @@ def fetch_yahoo_ohlcv(
     # Pull 60m in chunks — Yahoo rejects some futures if the 60m window is too wide.
     start_s = int(start_ms // 1000)
     end_s = int(end_ms // 1000)
-    chunk_s = 59 * 86400
+    chunk_s = 30 * 86400
     frames: list[pd.DataFrame] = []
     cursor = start_s
     while cursor < end_s:
         chunk_end = min(end_s, cursor + chunk_s)
-        result = _yahoo_chart(
-            ticker,
-            interval="60m",
-            start_s=cursor,
-            end_s=chunk_end,
-        )
-        stamps = result.get("timestamp") or []
-        quote_rows = ((result.get("indicators") or {}).get("quote") or [{}])[0]
-        if stamps:
-            frames.append(
-                pd.DataFrame(
-                    {
-                        "timestamp": pd.to_datetime(stamps, unit="s", utc=True),
-                        "open": pd.to_numeric(quote_rows.get("open"), errors="coerce"),
-                        "high": pd.to_numeric(quote_rows.get("high"), errors="coerce"),
-                        "low": pd.to_numeric(quote_rows.get("low"), errors="coerce"),
-                        "close": pd.to_numeric(quote_rows.get("close"), errors="coerce"),
-                        "volume": pd.to_numeric(quote_rows.get("volume"), errors="coerce"),
-                    }
-                )
+        result = None
+        try:
+            result = _yahoo_chart(
+                ticker,
+                interval="60m",
+                start_s=cursor,
+                end_s=chunk_end,
             )
+        except Exception:
+            # Oldest 60m windows can 422 on some futures; skip and keep newer bars.
+            result = None
+        if result:
+            stamps = result.get("timestamp") or []
+            quote_rows = ((result.get("indicators") or {}).get("quote") or [{}])[0]
+            if stamps:
+                frames.append(
+                    pd.DataFrame(
+                        {
+                            "timestamp": pd.to_datetime(stamps, unit="s", utc=True),
+                            "open": pd.to_numeric(quote_rows.get("open"), errors="coerce"),
+                            "high": pd.to_numeric(quote_rows.get("high"), errors="coerce"),
+                            "low": pd.to_numeric(quote_rows.get("low"), errors="coerce"),
+                            "close": pd.to_numeric(quote_rows.get("close"), errors="coerce"),
+                            "volume": pd.to_numeric(quote_rows.get("volume"), errors="coerce"),
+                        }
+                    )
+                )
         if chunk_end <= cursor:
             break
         cursor = chunk_end

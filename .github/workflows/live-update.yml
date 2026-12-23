@@ -61,9 +61,9 @@ jobs:
           python download_data.py --symbol SOLUSDT --timeframe 4h --days 1460
           python download_data.py --symbol BNBUSDT --timeframe 4h --days 1460
           python download_data.py --symbol LINKUSDT --timeframe 4h --days 1460
-          python download_data.py --symbol US100 --timeframe 4h --days 730
-          python download_data.py --symbol US500 --timeframe 4h --days 730
-          python download_data.py --symbol US30 --timeframe 4h --days 730
+          python download_data.py --symbol US100 --timeframe 4h --days 700
+          python download_data.py --symbol US500 --timeframe 4h --days 700
+          python download_data.py --symbol US30 --timeframe 4h --days 700
 
       - name: Paper journal (multi-symbol + outcomes)
         run: |
