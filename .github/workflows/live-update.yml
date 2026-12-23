@@ -107,19 +107,19 @@ jobs:
         run: |
           git config user.name "ajv-live"
           git config user.email "ajv-live@users.noreply.github.com"
-          git add \
+          git add -u -- \
             docs/live.json share/live.json \
             docs/performance.json share/performance.json \
             docs/paper_readiness.json share/paper_readiness.json \
             docs/paper_journal.json share/paper_journal.json \
             docs/demo_account.json share/demo_account.json \
             docs/testnet_status.json share/testnet_status.json \
-            data/testnet_status.json data/testnet_orders.csv data/testnet_state.json \
+            data/testnet_status.json data/testnet_state.json \
             data/paper_signals.csv data/paper_checks.csv \
             data/paper_outcomes.json data/paper_readiness.json \
             data/demo_account.json data/demo_equity.json data/demo_trades.csv \
-            data/paper_state.json data/paper_state_*.json \
-            data/telegram_notified.json || true
+            data/paper_state.json data/telegram_notified.json
+          git add data/paper_state_*.json data/testnet_orders.csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to publish"
             exit 0
