@@ -135,28 +135,43 @@ def fetch_yahoo_ohlcv(
     if timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
-    # Pull 60m then resample so 4h matches the rest of AJV.
-    result = _yahoo_chart(
-        ticker,
-        interval="60m",
-        start_s=int(start_ms // 1000),
-        end_s=int(end_ms // 1000),
-    )
-    stamps = result.get("timestamp") or []
-    quote_rows = ((result.get("indicators") or {}).get("quote") or [{}])[0]
-    if not stamps:
-        raise RuntimeError(f"No Yahoo bars for {ticker}")
+    # Pull 60m in chunks — Yahoo rejects some futures if the 60m window is too wide.
+    start_s = int(start_ms // 1000)
+    end_s = int(end_ms // 1000)
+    chunk_s = 59 * 86400
+    frames: list[pd.DataFrame] = []
+    cursor = start_s
+    while cursor < end_s:
+        chunk_end = min(end_s, cursor + chunk_s)
+        result = _yahoo_chart(
+            ticker,
+            interval="60m",
+            start_s=cursor,
+            end_s=chunk_end,
+        )
+        stamps = result.get("timestamp") or []
+        quote_rows = ((result.get("indicators") or {}).get("quote") or [{}])[0]
+        if stamps:
+            frames.append(
+                pd.DataFrame(
+                    {
+                        "timestamp": pd.to_datetime(stamps, unit="s", utc=True),
+                        "open": pd.to_numeric(quote_rows.get("open"), errors="coerce"),
+                        "high": pd.to_numeric(quote_rows.get("high"), errors="coerce"),
+                        "low": pd.to_numeric(quote_rows.get("low"), errors="coerce"),
+                        "close": pd.to_numeric(quote_rows.get("close"), errors="coerce"),
+                        "volume": pd.to_numeric(quote_rows.get("volume"), errors="coerce"),
+                    }
+                )
+            )
+        if chunk_end <= cursor:
+            break
+        cursor = chunk_end
+        time.sleep(0.2)
 
-    raw = pd.DataFrame(
-        {
-            "timestamp": pd.to_datetime(stamps, unit="s", utc=True),
-            "open": pd.to_numeric(quote_rows.get("open"), errors="coerce"),
-            "high": pd.to_numeric(quote_rows.get("high"), errors="coerce"),
-            "low": pd.to_numeric(quote_rows.get("low"), errors="coerce"),
-            "close": pd.to_numeric(quote_rows.get("close"), errors="coerce"),
-            "volume": pd.to_numeric(quote_rows.get("volume"), errors="coerce"),
-        }
-    )
+    if not frames:
+        raise RuntimeError(f"No Yahoo bars for {ticker}")
+    raw = pd.concat(frames, ignore_index=True)
     raw = (
         raw.dropna(subset=["open", "high", "low", "close"])
         .drop_duplicates(subset=["timestamp"])
