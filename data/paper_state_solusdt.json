@@ -1,13 +1,13 @@
 {
-  "checked_at_utc": "2026-12-24T23:00:25.188199+00:00",
+  "checked_at_utc": "2026-12-25T06:09:57.356140+00:00",
   "symbol": "SOLUSDT",
   "timeframe": "4h",
   "preset": "javid",
-  "last_closed_bar": "2026-12-24 15:00:00-05:00",
-  "last_close": 60.98,
-  "mark_price": 60.99,
+  "last_closed_bar": "2026-12-24 23:00:00-05:00",
+  "last_close": 61.74,
+  "mark_price": 61.74,
   "n_bars": 2400,
-  "n_signals_total": 4,
+  "n_signals_total": 3,
   "new_signal": false,
   "min_score": 16,
   "risk_reward": 2.5
