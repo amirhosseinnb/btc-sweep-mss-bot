@@ -1,0 +1,28 @@
+🧭  AJV  ·  سایت به لندینگ و صفحات جدا تقسیم شد
+────────────────────
+
+خانه سایت حالا لندینگ است.
+عملیات زنده، Demo، ژورنال، بازارها، SMT، قوانین و آموزش هر کدام صفحهٔ جدا دارند.
+
+گزارش SMT بین نزدک، اس‌اند‌پی و داوجونز:
+• ۵۴۲ رویداد
+• برخورد جهت ۶ کندل: حدود ۵۱٪
+• برخورد جهت ۱۲ کندل: حدود ۴۸٪
+فعلاً برتری پایداری نسبت به جهت تصادفی دیده نشد؛ فیلتر ورود Demo نمی‌شود.
+
+Demo مجازی شاخص‌ها جدا از حساب کریپتو ماند.
+سرمایه مجازی شاخص‌ها: 10,544
+سود / زیان مجازی: +544
+سفارش واقعی خاموش است.
+
+خانه:
+https://amirhosseinnb.github.io/btc-sweep-mss-bot/
+
+عملیات زنده:
+https://amirhosseinnb.github.io/btc-sweep-mss-bot/live.html
+
+Demo:
+https://amirhosseinnb.github.io/btc-sweep-mss-bot/demo.html
+
+SMT:
+https://amirhosseinnb.github.io/btc-sweep-mss-bot/smt.html
