@@ -1,8 +1,8 @@
 {
   "generated_at": {
-    "gregorian": "2026-12-25 22:15",
-    "jalali": "1405/10/04 22:15",
-    "label": "2026-12-25 22:15 · 1405/10/04 22:15"
+    "gregorian": "2026-12-25 22:28",
+    "jalali": "1405/10/04 22:28",
+    "label": "2026-12-25 22:28 · 1405/10/04 22:28"
   },
   "timeframe": "4h",
   "symbols": [
@@ -18,15 +18,15 @@
     12
   ],
   "overall": {
-    "n": 541,
-    "n_6": 541,
-    "hit_rate_6": 0.5102,
-    "avg_ret_6": -0.000385,
-    "baseline_hit_6": 0.5462,
-    "n_12": 537,
-    "hit_rate_12": 0.4749,
-    "avg_ret_12": 0.000117,
-    "baseline_hit_12": 0.5604
+    "n": 537,
+    "n_6": 537,
+    "hit_rate_6": 0.5121,
+    "avg_ret_6": -0.000501,
+    "baseline_hit_6": 0.5473,
+    "n_12": 533,
+    "hit_rate_12": 0.4728,
+    "avg_ret_12": -1.1e-05,
+    "baseline_hit_12": 0.5619
   },
   "pairs": [
     {
@@ -35,12 +35,12 @@
         "n": 119,
         "n_6": 119,
         "hit_rate_6": 0.4538,
-        "avg_ret_6": 0.000122,
-        "baseline_hit_6": 0.5462,
+        "avg_ret_6": -0.000236,
+        "baseline_hit_6": 0.5473,
         "n_12": 119,
-        "hit_rate_12": 0.4706,
-        "avg_ret_12": -5.9e-05,
-        "baseline_hit_12": 0.5604
+        "hit_rate_12": 0.4622,
+        "avg_ret_12": -0.000479,
+        "baseline_hit_12": 0.5619
       },
       "recent": [
         {
@@ -63,7 +63,7 @@
           "laggard": "NAS100",
           "ret_6": -0.007377,
           "hit_6": true,
-          "ret_12": -0.004964,
+          "ret_12": -0.004998,
           "hit_12": true,
           "time_label": "2026-11-23 15:00 · 1405/09/02 15:00"
         },
@@ -109,9 +109,9 @@
           "side": "bullish",
           "leader": "US500",
           "laggard": "NAS100",
-          "ret_6": -0.018675,
+          "ret_6": -0.01871,
           "hit_6": false,
-          "ret_12": -0.024144,
+          "ret_12": -0.024109,
           "hit_12": false,
           "time_label": "2026-12-09 07:00 · 1405/09/18 07:00"
         },
@@ -144,15 +144,15 @@
     {
       "pair": "NAS100/US30",
       "summary": {
-        "n": 234,
-        "n_6": 234,
-        "hit_rate_6": 0.5171,
-        "avg_ret_6": -0.000521,
-        "baseline_hit_6": 0.5462,
-        "n_12": 232,
-        "hit_rate_12": 0.4741,
-        "avg_ret_12": 0.000156,
-        "baseline_hit_12": 0.5604
+        "n": 232,
+        "n_6": 232,
+        "hit_rate_6": 0.5172,
+        "avg_ret_6": -0.000592,
+        "baseline_hit_6": 0.5473,
+        "n_12": 230,
+        "hit_rate_12": 0.4739,
+        "avg_ret_12": 5.4e-05,
+        "baseline_hit_12": 0.5619
       },
       "recent": [
         {
@@ -161,9 +161,9 @@
           "side": "bullish",
           "leader": "US30",
           "laggard": "NAS100",
-          "ret_6": 0.011188,
+          "ret_6": 0.011147,
           "hit_6": true,
-          "ret_12": 0.010097,
+          "ret_12": 0.010057,
           "hit_12": true,
           "time_label": "2026-11-25 15:00 · 1405/09/04 15:00"
         },
@@ -209,9 +209,9 @@
           "side": "bullish",
           "leader": "US30",
           "laggard": "NAS100",
-          "ret_6": -0.021443,
+          "ret_6": -0.021344,
           "hit_6": false,
-          "ret_12": -0.017856,
+          "ret_12": -0.017757,
           "hit_12": false,
           "time_label": "2026-12-14 23:00 · 1405/09/23 23:00"
         },
@@ -221,9 +221,9 @@
           "side": "bullish",
           "leader": "NAS100",
           "laggard": "US30",
-          "ret_6": -0.013544,
+          "ret_6": -0.013535,
           "hit_6": false,
-          "ret_12": -0.002027,
+          "ret_12": -0.002063,
           "hit_12": false,
           "time_label": "2026-12-21 15:00 · 1405/09/30 15:00"
         },
@@ -245,7 +245,7 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "NAS100",
-          "ret_6": 0.007199,
+          "ret_6": 0.007239,
           "hit_6": false,
           "ret_12": null,
           "hit_12": null,
@@ -256,15 +256,15 @@
     {
       "pair": "US500/US30",
       "summary": {
-        "n": 188,
-        "n_6": 188,
-        "hit_rate_6": 0.5372,
-        "avg_ret_6": -0.000537,
-        "baseline_hit_6": 0.5419,
-        "n_12": 186,
-        "hit_rate_12": 0.4785,
-        "avg_ret_12": 0.00018,
-        "baseline_hit_12": 0.5589
+        "n": 186,
+        "n_6": 186,
+        "hit_rate_6": 0.543,
+        "avg_ret_6": -0.000557,
+        "baseline_hit_6": 0.5423,
+        "n_12": 184,
+        "hit_rate_12": 0.4783,
+        "avg_ret_12": 0.000211,
+        "baseline_hit_12": 0.5596
       },
       "recent": [
         {
@@ -273,9 +273,9 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "US500",
-          "ret_6": 0.000487,
+          "ret_6": 0.000584,
           "hit_6": false,
-          "ret_12": 0.024435,
+          "ret_12": 0.024496,
           "hit_12": false,
           "time_label": "2026-11-05 15:00 · 1405/08/14 15:00"
         },
@@ -285,7 +285,7 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "US500",
-          "ret_6": -0.00111,
+          "ret_6": -0.001151,
           "hit_6": true,
           "ret_12": 0.023476,
           "hit_12": false,
@@ -311,7 +311,7 @@
           "laggard": "US500",
           "ret_6": -0.001404,
           "hit_6": false,
-          "ret_12": -0.028952,
+          "ret_12": -0.028892,
           "hit_12": false,
           "time_label": "2026-12-08 19:00 · 1405/09/17 19:00"
         },
@@ -321,9 +321,9 @@
           "side": "bullish",
           "leader": "US500",
           "laggard": "US30",
-          "ret_6": -0.018675,
+          "ret_6": -0.01871,
           "hit_6": false,
-          "ret_12": -0.024144,
+          "ret_12": -0.024109,
           "hit_12": false,
           "time_label": "2026-12-09 07:00 · 1405/09/18 07:00"
         },
@@ -333,9 +333,9 @@
           "side": "bullish",
           "leader": "US30",
           "laggard": "US500",
-          "ret_6": -0.021443,
+          "ret_6": -0.021344,
           "hit_6": false,
-          "ret_12": -0.017856,
+          "ret_12": -0.017757,
           "hit_12": false,
           "time_label": "2026-12-14 23:00 · 1405/09/23 23:00"
         },
@@ -357,7 +357,7 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "US500",
-          "ret_6": 0.007199,
+          "ret_6": 0.007239,
           "hit_6": false,
           "ret_12": null,
           "hit_12": null,
