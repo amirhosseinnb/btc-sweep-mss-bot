@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AJV — سامانه قانون‌محور با تمرکز پایش روی نزدک، اس‌اند‌پی و داوجونز." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>AJV — آموزش</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+
+  <header class="page-top">
+    <div class="logo">
+      <div class="mark" aria-hidden="true">AJV</div>
+      <div class="logo-text">
+        <strong>AJV</strong>
+        <span>Amir · Javid · Vahid</span>
+      </div>
+    </div>
+    <div class="top-update" aria-label="آخرین آپدیت پروژه">
+      <span class="label">آخرین آپدیت</span>
+      <div id="projectUpdateDate">—</div>
+    </div>
+    <div class="status-pill" id="statusChip"><i></i> CONNECTING</div>
+  </header>
+  <div class="wrap">
+
+    <nav class="site-nav" aria-label="صفحات AJV">
+      <a href="./index.html">خانه</a>
+      <a href="./live.html">عملیات زنده</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./journal.html">ژورنال</a>
+      <a href="./markets.html">بازارها</a>
+      <a href="./smt.html">SMT</a>
+      <a href="./rules.html">قوانین</a>
+      <a href="./learn.html">آموزش</a>
+    </nav>
+
+<section class="chapter" id="phase1">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-badge">SECTION B · PHASE 1</div>
+          <h2>فاز ۱: چه کردیم و به چه نتیجه‌ای رسیدیم؟</h2>
+        </div>
+        <p>اینجا گزارش کار تیم است؛ نه آموزش ترید. تمرکز روی کارهای انجام‌شده و عددهای آزمایشی.</p>
+      </div>
+
+      <div class="prose" style="margin-bottom:22px">
+        <p>
+          <strong>AJV</strong> پروژهٔ مشترک <strong>Amir · Javid · Vahid</strong> است.
+          در فاز ۱ هدف این بود که یک هستهٔ معاملاتی قانون‌محور بسازیم، روی دادهٔ گذشته تست کنیم،
+          و ببینیم ایده اصلاً ارزش ادامه دارد یا نه — بدون معامله واقعی.
+        </p>
+      </div>
+
+      <h3 class="sec-title" style="font-size:1.35rem; margin-top:8px">کارهای انجام‌شده در فاز ۱</h3>
+      <div class="done-list">
+        <div class="done-item"><i>✓</i><p><strong>موتور قوانین:</strong> تشخیص شکار نقدینگی، تغییر ساختار، و صدور سیگنال ورود/خروج</p></div>
+        <div class="done-item"><i>✓</i><p><strong>بک‌تست:</strong> شبیه‌سازی معامله روی تاریخچه قیمت با کارمزد و لغزش واقعی‌تر</p></div>
+        <div class="done-item"><i>✓</i><p><strong>مدیریت ریسک:</strong> ریسک ۱٪ در هر معامله، سقف ضرر روزانه، توقف بعد از ضررهای متوالی</p></div>
+        <div class="done-item"><i>✓</i><p><strong>بررسی چند ارز مهم:</strong> بیت‌کوین، اتریوم و سولانا روی تایم‌فریم ۴ ساعته</p></div>
+        <div class="done-item"><i>✓</i><p><strong>اعتبارسنجی زمانی:</strong> تست تکه‌تکه (Walk-Forward) برای بیت‌کوین</p></div>
+        <div class="done-item"><i>✓</i><p><strong>مانیتور زنده فقط‌خواندنی:</strong> قیمت و سیگنال آزمایشی روی همین صفحه، بدون سفارش واقعی</p></div>
+      </div>
+
+      <div class="prose" style="margin-top:22px">
+        <p>
+          عددهای کامل بازارها، تاریخ میلادی/شمسی، و جدول پایداری بیت‌کوین
+          در صفحه <a href="./markets.html">گزارش بازارها</a> به‌روز از
+          <span class="mono">performance.json</span> خوانده می‌شوند —
+          اینجا دیگر جدول تکراری نگه نمی‌داریم تا نسخهٔ قدیمی نماند.
+        </p>
+      </div>
+
+      <h3 class="sec-title" style="font-size:1.35rem; margin-top:28px">گیت آمادگی ورود به فاز بعد</h3>
+      <p class="sec-lead" id="readinessLead">Train مدل ML نداریم؛ فقط شواهد Paper و Walk-Forward.</p>
+      <div class="progress-wrap" id="readinessProgressWrap">
+        <div class="progress-meta">
+          <span>پیشرفت کلی آمادگی</span>
+          <b id="readinessPct">—</b>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="readinessFill"></div></div>
+      </div>
+      <div id="readinessGates">
+        <div class="gate-row muted">در حال بارگذاری گیت‌های آمادگی…</div>
+      </div>
+
+      <div class="split" style="margin-top:22px">
+        <div class="block">
+          <h4>در فاز ۱ انجام شد</h4>
+          <ul>
+            <li>هسته قوانین + امتیاز ۲۴تایی طبق منابع</li>
+            <li>بک‌تست BTC / ETH / SOL</li>
+            <li>Walk-Forward بیت‌کوین</li>
+            <li>Paper فقط‌خواندنی + ژورنال + مانیتور زنده</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>عمداً هنوز نه</h4>
+          <ul>
+            <li>سفارش واقعی صرافی</li>
+            <li>تضمین سود</li>
+            <li>اپ کامل FastAPI / داشبورد ترید</li>
+            <li>ادعا برای همه ارزها و تایم‌فریم‌ها</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="learn">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-badge">SECTION C · LEARN</div>
+          <h2>آموزش: سیستم چطور فکر می‌کند؟</h2>
+        </div>
+        <p>اگر تازه واردی و می‌خواهی منطق کار را بفهمی، این بخش برای توست. از نتایج فاز ۱ جداست.</p>
+      </div>
+
+      <h3 class="sec-title" style="font-size:1.35rem">زنجیره ورود طبق منابع و قوانین</h3>
+      <p class="sec-lead">اگر حلقهٔ بحرانی (Sweep + MSS + R:R≥۲) نباشد، ورود انجام نمی‌شود.</p>
+      <div class="pipeline" style="margin-bottom:18px">
+        <div class="pipe">
+          <div class="n">01</div>
+          <h4>Context</h4>
+          <p>جهت HTF، سشن، و ناحیه Premium/Discount.</p>
+        </div>
+        <div class="pipe">
+          <div class="n">02</div>
+          <h4>Sweep + CRT</h4>
+          <p>شکار نقدینگی و reclaim به داخل رنج.</p>
+        </div>
+        <div class="pipe">
+          <div class="n">03</div>
+          <h4>تأیید</h4>
+          <p>Displacement، MSS/BOS، و در صورت نیاز Divergence.</p>
+        </div>
+        <div class="pipe">
+          <div class="n">04</div>
+          <h4>ورود و مدیریت</h4>
+          <p>امتیاز ۲۴تایی، SL/TP با R:R سخت‌تر، ریسک ۱٪، و No-Trade.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">۱</div>
+          <div>
+            <h4>شکار نقدینگی</h4>
+            <p>قیمت برای جمع سفارش‌ها از سقف/کف مهم رد می‌شود و برمی‌گردد. Sweep به‌تنهایی ورود نیست.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">۲</div>
+          <div>
+            <h4>Reclaim + Displacement + MSS</h4>
+            <p>بازگشت به رنج، حرکت پرقدرت، و شکست ساختار باید قانون‌مند دیده شود.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">۳</div>
+          <div>
+            <h4>امتیاز و No-Trade</h4>
+            <p>چک‌لیست ۲۴تایی + فیلتر ریسک/سشن/کول‌داون؛ امتیاز ضعیف حذف می‌شود.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">۴</div>
+          <div>
+            <h4>هدف و مدیریت</h4>
+            <p>حداقل R:R برابر ۲، ترجیحاً هدف نقدینگی مقابل، و مدیریت معاملهٔ ازپیش‌تعریف‌شده.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-title" id="words" style="font-size:1.35rem; margin-top:28px">معنی واژه‌ها</h3>
+      <div class="glossary">
+        <div class="term"><h4>بک‌تست</h4><p>امتحان استراتژی روی قیمت‌های گذشته.</p></div>
+        <div class="term"><h4>سیگنال</h4><p>یعنی شرایط ورود از نظر قوانین سیستم برقرار است.</p></div>
+        <div class="term"><h4>حد ضرر</h4><p>خط قرمز خروج برای اینکه ضرر بزرگ نشود.</p></div>
+        <div class="term"><h4>حد سود</h4><p>هدف قیمتی برای بستن معامله با سود.</p></div>
+        <div class="term"><h4>درصد برد</h4><p>از هر ۱۰۰ معامله، چندتایش سود بوده.</p></div>
+        <div class="term"><h4>بیشترین افت</h4><p>بدترین افت سرمایه از قله تا دره در طول آزمایش.</p></div>
+        <div class="term"><h4>قدرت سود</h4><p>جمع سودها ÷ جمع ضررها. بالای ۱ یعنی سود کل بیشتر بوده.</p></div>
+        <div class="term"><h4>Paper</h4><p>تمرین با بازار واقعی، بدون پول واقعی.</p></div>
+      </div>
+
+      <h3 class="sec-title" id="roadmap" style="font-size:1.35rem; margin-top:28px">مسیر بعدی</h3>
+      <div class="roadmap">
+        <div class="road">
+          <div class="tag done">انجام شده</div>
+          <p><strong>فاز ۱:</strong> هسته قوانین، تست روی BTC/ETH/SOL، ریسک، مانیتور زنده</p>
+        </div>
+        <div class="road">
+          <div class="tag now">الان</div>
+          <p><strong>Demo مجازی شاخص‌ها:</strong> نزدک، اس‌اند‌پی و داوجونز بدون پول واقعی</p>
+        </div>
+        <div class="road">
+          <div class="tag next">بعدی</div>
+          <p><strong>دموی بروکر:</strong> فقط بعد از شواهد بیشتر حساب مجازی شاخص‌ها</p>
+        </div>
+        <div class="road">
+          <div class="tag next">آینده</div>
+          <p><strong>نسخه جدی‌تر:</strong> فقط اگر آمار پایدار بود</p>
+        </div>
+      </div>
+      <div class="disclaimer">
+        این صفحه توصیه سرمایه‌گذاری نیست.
+        فقط نشان می‌دهد تیم <strong>AJV</strong> در فاز ۱ چه کرده و به چه نتایج آزمایشی رسیده است.
+        حالت فعلی: فقط‌خواندنی — سفارش واقعی ارسال نمی‌شود.
+      </div>
+    </section>
+
+    
+    <footer>
+      <div><span class="brand-en">AJV</span> · Amir · Javid · Vahid</div>
+      <div>Read-only · No live orders</div>
+    </footer>
+  </div>
+
+  <script src="./site.js"></script>
+</body>
+</html>

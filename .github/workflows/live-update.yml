@@ -29,6 +29,10 @@ on:
       - "telegram_bot.py"
       - "telegram_kb.py"
       - "docs/index.html"
+      - "docs/*.html"
+      - "docs/site.css"
+      - "docs/site.js"
+      - "smt_report.py"
 
 permissions:
   contents: write
@@ -115,6 +119,9 @@ jobs:
       - name: Rebuild performance + readiness report
         run: python build_performance_json.py
 
+      - name: Rebuild SMT research report
+        run: python smt_report.py
+
       - name: Commit and push snapshots
         run: |
           git config user.name "ajv-live"
@@ -133,6 +140,7 @@ jobs:
             docs/paper_journal.json share/paper_journal.json \
             docs/demo_account.json share/demo_account.json \
             docs/index_demo_account.json share/index_demo_account.json \
+            docs/smt_report.json share/smt_report.json \
             docs/testnet_status.json share/testnet_status.json \
             data/testnet_status.json data/testnet_state.json data/testnet_orders.csv \
             data/paper_signals.csv data/paper_checks.csv \

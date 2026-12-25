@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AJV — سامانه قانون‌محور با تمرکز پایش روی نزدک، اس‌اند‌پی و داوجونز." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>AJV — Demo مجازی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+
+  <header class="page-top">
+    <div class="logo">
+      <div class="mark" aria-hidden="true">AJV</div>
+      <div class="logo-text">
+        <strong>AJV</strong>
+        <span>Amir · Javid · Vahid</span>
+      </div>
+    </div>
+    <div class="top-update" aria-label="آخرین آپدیت پروژه">
+      <span class="label">آخرین آپدیت</span>
+      <div id="projectUpdateDate">—</div>
+    </div>
+    <div class="status-pill" id="statusChip"><i></i> CONNECTING</div>
+  </header>
+  <div class="wrap">
+
+    <nav class="site-nav" aria-label="صفحات AJV">
+      <a href="./index.html">خانه</a>
+      <a href="./live.html">عملیات زنده</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./journal.html">ژورنال</a>
+      <a href="./markets.html">بازارها</a>
+      <a href="./smt.html">SMT</a>
+      <a href="./rules.html">قوانین</a>
+      <a href="./learn.html">آموزش</a>
+    </nav>
+
+
+    <div class="page-hero">
+      <h1>حساب‌های Demo مجازی</h1>
+      <p class="muted">خرید و فروش اینجا شبیه‌سازی است. پول واقعی جابه‌جا نمی‌شود.</p>
+    </div>
+    <section class="terminal" id="demoLive">
+      <div class="demo-panel" id="indexDemoPanel">
+        <h3>Demo مجازی شاخص‌ها · نزدک / اس‌اند‌پی / داو</h3>
+        <p class="demo-note" id="indexDemoLead">در حال بارگذاری حساب مجازی شاخص‌ها…</p>
+        <div class="warn-banner" id="indexDemoWarn">سفارش واقعی خاموش است؛ این حساب فقط شبیه‌سازی است.</div>
+        <div class="demo-kpis" id="indexDemoKpis"></div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>زمان</th><th>نماد</th><th>سمت</th><th>ورود</th>
+                <th>خروج</th><th>PnL</th><th>نتیجه</th>
+              </tr>
+            </thead>
+            <tbody id="indexDemoTradesBody">
+              <tr><td colspan="7">در حال بارگذاری معاملات Demo شاخص…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="demoPanel">
+        <h3>حساب Demo مجازی کریپتو · پایهٔ شواهد</h3>
+        <p class="demo-note" id="demoLead">در حال بارگذاری حساب مجازی…</p>
+        <div class="warn-banner" id="demoWarn">آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.</div>
+        <div class="demo-kpis" id="demoKpis"></div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>زمان</th><th>نماد</th><th>سمت</th><th>ورود</th>
+                <th>خروج</th><th>PnL</th><th>نتیجه</th>
+              </tr>
+            </thead>
+            <tbody id="demoTradesBody">
+              <tr><td colspan="7">در حال بارگذاری معاملات Demo…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="testnetPanel">
+        <h3>Binance Futures Testnet</h3>
+        <p class="demo-note" id="testnetLead">در حال بارگذاری وضعیت Testnet…</p>
+        <div class="warn-banner" id="testnetWarn">Mainnet خاموش است — فقط Testnet.</div>
+        <div class="demo-kpis" id="testnetKpis"></div>
+      </div>
+
+      
+    </section>
+
+    <footer>
+      <div><span class="brand-en">AJV</span> · Amir · Javid · Vahid</div>
+      <div>Read-only · No live orders</div>
+    </footer>
+  </div>
+
+  <script src="./site.js"></script>
+</body>
+</html>

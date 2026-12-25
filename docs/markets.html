@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AJV — سامانه قانون‌محور با تمرکز پایش روی نزدک، اس‌اند‌پی و داوجونز." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>AJV — گزارش بازارها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+
+  <header class="page-top">
+    <div class="logo">
+      <div class="mark" aria-hidden="true">AJV</div>
+      <div class="logo-text">
+        <strong>AJV</strong>
+        <span>Amir · Javid · Vahid</span>
+      </div>
+    </div>
+    <div class="top-update" aria-label="آخرین آپدیت پروژه">
+      <span class="label">آخرین آپدیت</span>
+      <div id="projectUpdateDate">—</div>
+    </div>
+    <div class="status-pill" id="statusChip"><i></i> CONNECTING</div>
+  </header>
+  <div class="wrap">
+
+    <nav class="site-nav" aria-label="صفحات AJV">
+      <a href="./index.html">خانه</a>
+      <a href="./live.html">عملیات زنده</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./journal.html">ژورنال</a>
+      <a href="./markets.html">بازارها</a>
+      <a href="./smt.html">SMT</a>
+      <a href="./rules.html">قوانین</a>
+      <a href="./learn.html">آموزش</a>
+    </nav>
+
+<section class="chapter" id="markets">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-badge">SECTION · MARKET REPORT</div>
+          <h2>گزارش دقیق عملکرد بازارها</h2>
+        </div>
+        <p>عددها از بک‌تست آفلاین‌اند. کنار هر تاریخ میلادی، تاریخ شمسی هم آمده است.</p>
+      </div>
+
+      <div class="assumptions" id="perfAssumptions"></div>
+      <div class="market-report-meta" id="perfMeta">در حال بارگذاری گزارش…</div>
+
+      <div class="perf-tabs" role="tablist">
+        <button type="button" class="perf-tab active" data-preset="best" id="tabBest">Preset best (پایه)</button>
+        <button type="button" class="perf-tab" data-preset="javid" id="tabJavid">قوانین کامل (Rulebook)</button>
+        <button type="button" class="perf-tab" data-preset="sfp" id="tabSfp">SFP (Swing Failure)</button>
+      </div>
+
+      <div class="kpi-strip" id="perfKpis"></div>
+      <div id="marketWarnings"></div>
+      <div class="result-cards" id="perfCards"></div>
+
+      <div class="equity-panel">
+        <h3 class="sec-title" style="font-size:1.25rem; margin-top:8px">منحنی سرمایه و افت (BTC)</h3>
+        <p class="sec-lead" id="equityLead">نمودار بک‌تست آفلاین بیت‌کوین برای preset فعال.</p>
+        <svg id="equityChart" viewBox="0 0 800 220" role="img" aria-label="منحنی سرمایه"></svg>
+        <div class="equity-legend">
+          <span>سرمایه</span>
+          <span class="dd">افت از قله</span>
+        </div>
+      </div>
+
+      <h3 class="sec-title" style="font-size:1.25rem; margin-top:28px">جزئیات عددی</h3>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>بازار</th><th>بازه (میلادی / شمسی)</th><th>سود/زیان</th>
+              <th>برد</th><th>معامله</th><th>قدرت سود</th><th>افت</th><th>سرمایه نهایی</th>
+            </tr>
+          </thead>
+          <tbody id="perfTableBody">
+            <tr><td colspan="8">در حال بارگذاری…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-title" id="validation" style="font-size:1.25rem; margin-top:28px">پایداری نتیجه روی بیت‌کوین</h3>
+      <p class="sec-lead" id="wfLead">تکه‌های حدود ۹۰ روزه با تاریخ میلادی و شمسی، برای سنجش پایداری خارج از یک دورهٔ خوش‌شانس.</p>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>بازه میلادی</th><th>بازه شمسی</th><th>معامله</th><th>برد</th><th>سود/زیان</th><th>قدرت سود</th>
+            </tr>
+          </thead>
+          <tbody id="wfTableBody">
+            <tr><td colspan="6">در حال بارگذاری…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">این عددها آزمایش روی گذشته‌اند، نه سود واقعی حساب صرافی. منبع زنده: <span class="mono">performance.json</span>.</div>
+    </section>
+
+    
+    <footer>
+      <div><span class="brand-en">AJV</span> · Amir · Javid · Vahid</div>
+      <div>Read-only · No live orders</div>
+    </footer>
+  </div>
+
+  <script src="./site.js"></script>
+</body>
+</html>
