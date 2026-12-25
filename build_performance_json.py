@@ -166,6 +166,17 @@ def build() -> dict:
     wf_sfp = _wf_pack(btc, preset="sfp") if btc.exists() else {
         "preset": "sfp", "fold_days": 90, "positive_folds": 0, "total_folds": 0, "folds": []
     }
+    index_csvs = {
+        "NAS100": Path("data/nas100_4h.csv"),
+        "US500": Path("data/us500_4h.csv"),
+        "US30": Path("data/us30_4h.csv"),
+    }
+    walk_forward = {"best": {"BTC": wf_best}, "javid": {"BTC": wf_javid}, "sfp": {"BTC": wf_sfp}}
+    for name, path in index_csvs.items():
+        if not path.exists():
+            continue
+        for preset in ("best", "javid", "sfp"):
+            walk_forward[preset][name] = _wf_pack(path, preset=preset)
 
     if Path("data/paper_signals.csv").exists():
         paper = update_signal_outcomes(days=400)
@@ -220,6 +231,7 @@ def build() -> dict:
         "walk_forward_btc_best": wf_best,
         "walk_forward_btc_javid": wf_javid,
         "walk_forward_btc_sfp": wf_sfp,
+        "walk_forward": walk_forward,
         "paper_outcomes": paper,
         "paper_journal": journal,
         "readiness": readiness,

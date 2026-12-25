@@ -45,10 +45,11 @@ QUALITY_FA = {
 }
 
 
-def _signal_public(sig, bar_time: str) -> dict:
+def _signal_public(sig, bar_time: str, symbol: str | None = None) -> dict:
     quality = sig.score_quality
     when = dual_date(bar_time, with_time=True)
     return {
+        "symbol": symbol,
         "side": sig.side.value,
         "entry": round(sig.entry, 2),
         "stop_loss": round(sig.stop_loss, 2),
@@ -86,7 +87,7 @@ def build_snapshot(
     notify_status = None
     if active:
         sig = active[0]
-        signal_payload = _signal_public(sig, last_bar_time.isoformat())
+        signal_payload = _signal_public(sig, last_bar_time.isoformat(), symbol=symbol)
         signal_payload["signal_time"] = last_bar_time.isoformat()
         log_path = Path("data/paper_signals.csv")
         if not already_logged(log_path, last_bar_time, symbol=symbol):
@@ -115,7 +116,7 @@ def build_snapshot(
         )
 
     recent = [
-        _signal_public(s, ohlcv.index[s.index].isoformat())
+        _signal_public(s, ohlcv.index[s.index].isoformat(), symbol=symbol)
         for s in signals[-8:]
     ]
     recent.reverse()
@@ -172,6 +173,26 @@ def build_snapshot(
     if READINESS_PATH.exists():
         readiness = json.loads(READINESS_PATH.read_text(encoding="utf-8"))
 
+    index_watch = _index_watch(timeframe=timeframe, days=days, preset=preset)
+    combined_recent = list(recent)
+    for row in index_watch:
+        combined_recent.extend(row.get("recent_signals") or [])
+    combined_recent.sort(key=lambda item: str(item.get("bar_time") or ""), reverse=True)
+    recent = combined_recent[:12]
+    if not (signal_payload and signal_payload.get("score_parts")):
+        score_breakdown = None
+        for item in recent:
+            if item.get("score_parts"):
+                score_breakdown = {
+                    "source": "recent",
+                    "symbol": item.get("symbol"),
+                    "score": item.get("score"),
+                    "quality": item.get("score_quality"),
+                    "bar_time_label": item.get("bar_time_label"),
+                    "parts": item.get("score_parts"),
+                }
+                break
+
     try:
         demo_account = sync_demo_account(days=days, resolve_paper=False)
     except Exception:
@@ -226,7 +247,7 @@ def build_snapshot(
         "testnet": testnet,
         "focus": "indices",
         "focus_symbols": list(INDEX_SYMBOLS),
-        "index_watch": _index_watch(timeframe=timeframe, days=days, preset=preset),
+        "index_watch": index_watch,
         "nobitex": _nobitex_compare(mark),
         "nobitex_markets": _nobitex_markets(),
         "telegram_notify": notify_status,
@@ -253,7 +274,7 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
             sig = None
             notify_status = None
             if active:
-                sig = _signal_public(active[0], last_bar.isoformat())
+                sig = _signal_public(active[0], last_bar.isoformat(), symbol=symbol)
                 sig["signal_time"] = last_bar.isoformat()
                 log_path = Path("data/paper_signals.csv")
                 if not already_logged(log_path, last_bar, symbol=symbol):
@@ -281,6 +302,11 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
                     preset=preset,
                 )
             last_dual = dual_date(last_bar, with_time=True)
+            recent_signals = [
+                _signal_public(s, ohlcv.index[s.index].isoformat(), symbol=symbol)
+                for s in signals[-6:]
+            ]
+            recent_signals.reverse()
             rows.append(
                 {
                     "symbol": symbol,
@@ -290,6 +316,7 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
                     "last_closed_bar": last_bar.isoformat(),
                     "last_closed_bar_label": last_dual["label"],
                     "active_signal": sig,
+                    "recent_signals": recent_signals,
                     "no_trade_status": no_trade.get("status"),
                     "no_trade_status_fa": no_trade.get("status_fa"),
                     "no_trade_reasons_fa": no_trade.get("reasons_fa") or [],

@@ -289,11 +289,11 @@
         ? 'قوانین کامل'
         : data.preset;
       presetEl.textContent = 'Preset: ' + presetLabel +
-        ' · سیگنال‌های کل: ' + (data.signals_total != null ? data.signals_total : '—');
+        ' · سیگنال‌های اخیر شاخص و پایه: ' + ((data.recent_signals || []).length);
 
       const recent = data.recent_signals || [];
       if (!recent.length) {
-        body.innerHTML = '<tr><td colspan="6">هنوز سیگنال اخیر ثبت نشده</td></tr>';
+        body.innerHTML = '<tr><td colspan="7">هنوز سیگنال اخیر ثبت نشده</td></tr>';
         return;
       }
       body.innerHTML = recent.map(function (s) {
@@ -305,6 +305,7 @@
         const j = s.bar_time_jalali || dualFromIso(s.bar_time).j;
         return '<tr>' +
           '<td>' + dualHtml(g, j) + '</td>' +
+          '<td class="mono">' + (s.symbol || 'BTCUSDT') + '</td>' +
           '<td>' + sideFa + '</td>' +
           '<td class="mono">' + (s.entry != null ? s.entry : '—') + '</td>' +
           '<td class="mono">' + scoreTxt + '</td>' +
@@ -431,22 +432,43 @@
         body.innerHTML = '<tr><td colspan="6">داده‌ای نیست</td></tr>';
         return;
       }
-      const wf = preset === 'javid'
-        ? (perfData.walk_forward_btc_javid || perfData.walk_forward_btc_best)
-        : (preset === 'sfp'
-          ? (perfData.walk_forward_btc_sfp || perfData.walk_forward_btc_best)
-          : perfData.walk_forward_btc_best);
-      if (!wf) {
-        body.innerHTML = '<tr><td colspan="6">داده‌ای نیست</td></tr>';
+      const pack = (perfData.walk_forward && perfData.walk_forward[preset]) || null;
+      const order = ['NAS100', 'US500', 'US30', 'BTC'];
+      const names = { NAS100: 'نزدک', US500: 'اس‌اند‌پی', US30: 'داوجونز', BTC: 'بیت‌کوین' };
+      const rows = [];
+      const bits = [];
+      if (pack) {
+        order.forEach(function (name) {
+          const wf = pack[name];
+          if (!wf) return;
+          bits.push(names[name] + ' ' + wf.positive_folds + '/' + wf.total_folds);
+          (wf.folds || []).forEach(function (f) {
+            rows.push({ name: name, fold: f });
+          });
+        });
+      } else {
+        const wf = preset === 'javid'
+          ? (perfData.walk_forward_btc_javid || perfData.walk_forward_btc_best)
+          : (preset === 'sfp'
+            ? (perfData.walk_forward_btc_sfp || perfData.walk_forward_btc_best)
+            : perfData.walk_forward_btc_best);
+        if (wf) {
+          bits.push('بیت‌کوین ' + wf.positive_folds + '/' + wf.total_folds);
+          (wf.folds || []).forEach(function (f) { rows.push({ name: 'BTC', fold: f }); });
+        }
+      }
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
         return;
       }
       const label = presetLabelFa(preset);
-      lead.textContent = 'تکه‌های حدود ' + wf.fold_days +
-        ' روزه · ' + wf.positive_folds + ' از ' + wf.total_folds +
-        ' تکه مثبت · preset ' + label + '.';
-      body.innerHTML = (wf.folds || []).map(function (f) {
+      lead.textContent = 'تکه‌های حدود ۹۰ روزه · تکه مثبت: ' + bits.join(' · ') +
+        ' · preset ' + label + '. بیت‌کوین پایهٔ شواهد است.';
+      body.innerHTML = rows.map(function (item) {
+        const f = item.fold;
         const cls = f.pnl >= 0 ? 'up' : 'down';
         return '<tr>' +
+          '<td>' + (names[item.name] || item.name) + '</td>' +
           '<td class="mono">' + f.start.gregorian + ' → ' + f.end.gregorian + '</td>' +
           '<td><span class="dual-date"><span class="j">' + f.start.jalali + ' → ' + f.end.jalali + '</span></span></td>' +
           '<td>' + f.trades + '</td>' +
