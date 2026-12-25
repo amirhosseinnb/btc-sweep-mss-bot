@@ -7,15 +7,15 @@
   "symbol": "BTCUSDT",
   "timeframe": "4h",
   "timezone": "America/New_York",
-  "updated_at_utc": "2026-12-25T19:54:44.072043+00:00",
-  "updated_at_gregorian": "2026-12-25 19:54",
-  "updated_at_jalali": "1405/10/04 19:54",
-  "mark_price": 49470.95,
-  "last_closed_bar": "2026-12-25T11:00:00-05:00",
-  "last_closed_bar_gregorian": "2026-12-25 11:00",
-  "last_closed_bar_jalali": "1405/10/04 11:00",
-  "last_closed_bar_label": "2026-12-25 11:00 · 1405/10/04 11:00",
-  "last_close": 49470.95,
+  "updated_at_utc": "2026-12-25T21:11:24.273238+00:00",
+  "updated_at_gregorian": "2026-12-25 21:11",
+  "updated_at_jalali": "1405/10/04 21:11",
+  "mark_price": 49500.0,
+  "last_closed_bar": "2026-12-25T15:00:00-05:00",
+  "last_closed_bar_gregorian": "2026-12-25 15:00",
+  "last_closed_bar_jalali": "1405/10/04 15:00",
+  "last_closed_bar_label": "2026-12-25 15:00 · 1405/10/04 15:00",
+  "last_close": 49499.99,
   "bars_used": 2400,
   "signals_total": 5,
   "active_signal": null,
@@ -535,9 +535,9 @@
     "status": "no_trade",
     "status_fa": "بدون معامله",
     "bar_time": {
-      "gregorian": "2026-12-25 11:00",
-      "jalali": "1405/10/04 11:00",
-      "label": "2026-12-25 11:00 · 1405/10/04 11:00"
+      "gregorian": "2026-12-25 15:00",
+      "jalali": "1405/10/04 15:00",
+      "label": "2026-12-25 15:00 · 1405/10/04 15:00"
     },
     "reasons_fa": [
       "MSS/BOS در 16 کندل اخیر برقرار نیست",
@@ -700,7 +700,7 @@
   },
   "risk_reward_min": 2.5,
   "paper_outcomes": {
-    "updated_at_utc": "2026-12-25T19:54:39.416334+00:00",
+    "updated_at_utc": "2026-12-25T21:11:20.630330+00:00",
     "n_signals": 41,
     "n_closed": 41,
     "n_open": 0,
@@ -5760,9 +5760,9 @@
   },
   "readiness": {
     "updated_at": {
-      "gregorian": "2026-12-25 13:56",
-      "jalali": "1405/10/04 13:56",
-      "label": "2026-12-25 13:56 · 1405/10/04 13:56"
+      "gregorian": "2026-12-25 19:55",
+      "jalali": "1405/10/04 19:55",
+      "label": "2026-12-25 19:55 · 1405/10/04 19:55"
     },
     "phase2_ready": true,
     "progress_overall": 1.0,
@@ -5808,7 +5808,7 @@
       }
     ],
     "paper": {
-      "updated_at_utc": "2026-12-25T13:56:26.482408+00:00",
+      "updated_at_utc": "2026-12-25T19:55:19.583224+00:00",
       "n_signals": 41,
       "n_closed": 41,
       "n_open": 0,
@@ -5839,9 +5839,9 @@
     "slippage_bps": 2.0,
     "spread_bps": 2.0,
     "updated_at": {
-      "gregorian": "2026-12-25 19:54",
-      "jalali": "1405/10/04 19:54",
-      "label": "2026-12-25 19:54 · 1405/10/04 19:54"
+      "gregorian": "2026-12-25 21:11",
+      "jalali": "1405/10/04 21:11",
+      "label": "2026-12-25 21:11 · 1405/10/04 21:11"
     },
     "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
     "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
@@ -6354,15 +6354,21 @@
     "orders_enabled": false,
     "note_fa": "کلید Testnet یا فلگ ENABLE_TESTNET_ORDERS هنوز فعال نیست",
     "updated_at": {
-      "gregorian": "2026-12-25 19:54",
-      "jalali": "1405/10/04 19:54",
-      "label": "2026-12-25 19:54 · 1405/10/04 19:54"
+      "gregorian": "2026-12-25 21:11",
+      "jalali": "1405/10/04 21:11",
+      "label": "2026-12-25 21:11 · 1405/10/04 21:11"
     },
     "preset": "javid",
     "risk_per_trade": 0.01,
     "leverage": 1,
     "symbol": "BTCUSDT"
   },
+  "focus": "indices",
+  "focus_symbols": [
+    "NAS100",
+    "US500",
+    "US30"
+  ],
   "index_watch": [
     {
       "symbol": "NAS100",
@@ -6370,9 +6376,17 @@
       "mark_price": 28272.5,
       "last_close": 28272.5,
       "last_closed_bar": "2026-12-24T11:00:00-05:00",
+      "last_closed_bar_label": "2026-12-24 11:00 · 1405/10/03 11:00",
       "active_signal": null,
       "no_trade_status": "no_trade",
-      "no_trade_status_fa": "بدون معامله"
+      "no_trade_status_fa": "بدون معامله",
+      "no_trade_reasons_fa": [
+        "MSS/BOS در 16 کندل اخیر برقرار نیست",
+        "Divergence در پنجرهٔ اخیر برقرار نیست"
+      ],
+      "score": null,
+      "telegram_notify": null,
+      "focus": true
     },
     {
       "symbol": "US500",
@@ -6380,9 +6394,18 @@
       "mark_price": 7494.25,
       "last_close": 7494.25,
       "last_closed_bar": "2026-12-24T11:00:00-05:00",
+      "last_closed_bar_label": "2026-12-24 11:00 · 1405/10/03 11:00",
       "active_signal": null,
       "no_trade_status": "no_trade",
-      "no_trade_status_fa": "بدون معامله"
+      "no_trade_status_fa": "بدون معامله",
+      "no_trade_reasons_fa": [
+        "Sweep در 16 کندل اخیر برقرار نیست",
+        "MSS/BOS در 16 کندل اخیر برقرار نیست",
+        "Divergence در پنجرهٔ اخیر برقرار نیست"
+      ],
+      "score": null,
+      "telegram_notify": null,
+      "focus": true
     },
     {
       "symbol": "US30",
@@ -6390,18 +6413,25 @@
       "mark_price": 50880.0,
       "last_close": 50880.0,
       "last_closed_bar": "2026-12-24T11:00:00-05:00",
+      "last_closed_bar_label": "2026-12-24 11:00 · 1405/10/03 11:00",
       "active_signal": null,
       "no_trade_status": "no_trade",
-      "no_trade_status_fa": "بدون معامله"
+      "no_trade_status_fa": "بدون معامله",
+      "no_trade_reasons_fa": [
+        "MSS/BOS در 16 کندل اخیر برقرار نیست"
+      ],
+      "score": null,
+      "telegram_notify": null,
+      "focus": true
     }
   ],
   "nobitex": {
     "ok": true,
     "symbol": "BTCUSDT",
-    "last_price": 49488.0,
-    "engine_mark": 49470.95,
-    "diff": 17.05,
-    "diff_pct": 0.0345,
+    "last_price": 49460.0,
+    "engine_mark": 49500.0,
+    "diff": -40.0,
+    "diff_pct": -0.0808,
     "source": "nobitex_public_orderbook",
     "note_fa": "قیمت عمومی نوبیتکس کنار قیمت موتور؛ سفارش واقعی خاموش است."
   },
@@ -6409,42 +6439,42 @@
     {
       "symbol": "BTCUSDT",
       "ok": true,
-      "nobitex": 49488.0,
-      "engine": 49458.04,
-      "diff": 29.96,
-      "diff_pct": 0.0606
+      "nobitex": 49460.0,
+      "engine": 49511.76,
+      "diff": -51.76,
+      "diff_pct": -0.1045
     },
     {
       "symbol": "ETHUSDT",
       "ok": true,
-      "nobitex": 1576.83,
-      "engine": 1575.78,
-      "diff": 1.05,
-      "diff_pct": 0.0666
+      "nobitex": 1577.14,
+      "engine": 1575.88,
+      "diff": 1.26,
+      "diff_pct": 0.08
     },
     {
       "symbol": "SOLUSDT",
       "ok": true,
-      "nobitex": 60.996,
-      "engine": 60.98,
-      "diff": 0.016,
-      "diff_pct": 0.0262
+      "nobitex": 60.9,
+      "engine": 60.93,
+      "diff": -0.03,
+      "diff_pct": -0.0492
     },
     {
       "symbol": "BNBUSDT",
       "ok": true,
-      "nobitex": 465.51,
-      "engine": 465.1,
-      "diff": 0.4065,
-      "diff_pct": 0.0874
+      "nobitex": 465.55,
+      "engine": 465.4,
+      "diff": 0.1476,
+      "diff_pct": 0.0317
     },
     {
       "symbol": "LINKUSDT",
       "ok": true,
-      "nobitex": 7.845,
-      "engine": 7.844,
-      "diff": 0.001,
-      "diff_pct": 0.0127
+      "nobitex": 7.842,
+      "engine": 7.839,
+      "diff": 0.003,
+      "diff_pct": 0.0383
     }
   ],
   "telegram_notify": null,
@@ -6455,7 +6485,7 @@
     "skipped": 0,
     "pending": 0,
     "skipped_reason": null,
-    "at_utc": "2026-12-25T19:55:09.022248+00:00",
+    "at_utc": "2026-12-25T21:11:45.988327+00:00",
     "kind": "live_signals"
   }
 }
