@@ -1,8 +1,8 @@
 {
   "updated_at": {
-    "gregorian": "2026-12-25 21:55",
-    "jalali": "1405/10/04 21:55",
-    "label": "2026-12-25 21:55 · 1405/10/04 21:55"
+    "gregorian": "2026-12-25 22:00",
+    "jalali": "1405/10/04 22:00",
+    "label": "2026-12-25 22:00 · 1405/10/04 22:00"
   },
   "phase2_ready": true,
   "progress_overall": 1.0,
@@ -36,19 +36,19 @@
     {
       "id": "wf_javid",
       "title_fa": "نسبت فولد مثبت WF (با معامله) ≥ 50%",
-      "current": 0.7,
+      "current": 0.625,
       "target": 0.5,
       "ok": true,
       "progress": 1.0,
       "detail": {
-        "active_folds": 10,
-        "positive_folds": 7,
+        "active_folds": 8,
+        "positive_folds": 5,
         "all_folds": 16
       }
     }
   ],
   "paper": {
-    "updated_at_utc": "2026-12-25T21:55:24.147974+00:00",
+    "updated_at_utc": "2026-12-25T22:00:10.910753+00:00",
     "n_signals": 41,
     "n_closed": 41,
     "n_open": 0,
