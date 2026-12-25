@@ -1,12 +1,12 @@
 {
   "summary": {
-    "n_rows": 41,
-    "n_closed": 41,
-    "n_wins": 24,
-    "win_rate": 0.5853658536585366,
-    "avg_pnl_r": 0.1871354642573537,
+    "n_rows": 51,
+    "n_closed": 51,
+    "n_wins": 32,
+    "win_rate": 0.6274509803921569,
+    "avg_pnl_r": 0.26318733401081373,
     "n_live": 0,
-    "n_seed": 41,
+    "n_seed": 51,
     "live": {
       "n_rows": 0,
       "n_closed": 0,
@@ -15,15 +15,247 @@
       "avg_pnl_r": 0.0
     },
     "seed": {
-      "n_rows": 41,
-      "n_closed": 41,
-      "n_wins": 24,
-      "win_rate": 0.5853658536585366,
-      "avg_pnl_r": 0.1871354642573537
+      "n_rows": 51,
+      "n_closed": 51,
+      "n_wins": 32,
+      "win_rate": 0.6274509803921569,
+      "avg_pnl_r": 0.26318733401081373
     },
     "note_fa": "آمار live از مانیتور واقعی جدا از بک‌فیل تاریخی است."
   },
   "rows": [
+    {
+      "signal_time": {
+        "gregorian": "2026-11-05 12:00",
+        "jalali": "1405/08/14 12:00",
+        "label": "2026-11-05 12:00 · 1405/08/14 12:00"
+      },
+      "symbol": "NAS100",
+      "side": "short",
+      "side_fa": "فروش",
+      "entry": 26979.75,
+      "stop_loss": 28969.0,
+      "take_profit": 21951.0,
+      "score": 19,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "19/24:good(htf2|ms1|kz0|crt2|sw1|div1|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2026-11-23 12:00",
+        "jalali": "1405/09/02 12:00",
+        "label": "2026-11-23 12:00 · 1405/09/02 12:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2026-10-29 20:00",
+        "jalali": "1405/08/07 20:00",
+        "label": "2026-10-29 20:00 · 1405/08/07 20:00"
+      },
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "side_fa": "فروش",
+      "entry": 95.64,
+      "stop_loss": 103.85,
+      "take_profit": 75.1,
+      "score": 21,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2026-11-14 00:00",
+        "jalali": "1405/08/23 00:00",
+        "label": "2026-11-14 00:00 · 1405/08/23 00:00"
+      },
+      "pnl_r": 1.7509135200974435,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
     {
       "signal_time": {
         "gregorian": "2026-10-29 20:00",
@@ -142,20 +374,20 @@
     },
     {
       "signal_time": {
-        "gregorian": "2026-10-29 20:00",
-        "jalali": "1405/08/07 20:00",
-        "label": "2026-10-29 20:00 · 1405/08/07 20:00"
+        "gregorian": "2026-10-20 12:00",
+        "jalali": "1405/07/28 12:00",
+        "label": "2026-10-20 12:00 · 1405/07/28 12:00"
       },
-      "symbol": "SOLUSDT",
-      "side": "short",
-      "side_fa": "فروش",
-      "entry": 95.64,
-      "stop_loss": 103.85,
-      "take_profit": 75.1,
-      "score": 21,
+      "symbol": "US30",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 52686.0,
+      "stop_loss": 52049.0,
+      "take_profit": 54336.0,
+      "score": 20,
       "score_quality": "good",
       "score_quality_fa": "خوب",
-      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_detail": "20/24:good(htf2|ms2|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo1|lt2|rr2)",
       "score_parts": [
         {
           "id": "htf",
@@ -188,16 +420,16 @@
         {
           "id": "sw",
           "label_fa": "Liquidity Sweep",
-          "score": 2,
+          "score": 1,
           "max": 2,
-          "pct": 1.0
+          "pct": 0.5
         },
         {
           "id": "div",
           "label_fa": "Divergence",
-          "score": 1,
+          "score": 2,
           "max": 2,
-          "pct": 0.5
+          "pct": 1.0
         },
         {
           "id": "rc",
@@ -223,9 +455,9 @@
         {
           "id": "zo",
           "label_fa": "FVG / OB",
-          "score": 2,
+          "score": 1,
           "max": 2,
-          "pct": 1.0
+          "pct": 0.5
         },
         {
           "id": "lt",
@@ -243,15 +475,15 @@
         }
       ],
       "outcome_status": "closed",
-      "result_fa": "برد",
-      "exit_reason": "take_profit|partial_tp,breakeven",
+      "result_fa": "باخت",
+      "exit_reason": "stop_loss",
       "exit_time": {
-        "gregorian": "2026-11-14 00:00",
-        "jalali": "1405/08/23 00:00",
-        "label": "2026-11-14 00:00 · 1405/08/23 00:00"
+        "gregorian": "2026-10-30 16:00",
+        "jalali": "1405/08/08 16:00",
+        "label": "2026-10-30 16:00 · 1405/08/08 16:00"
       },
-      "pnl_r": 1.7509135200974435,
-      "win": true,
+      "pnl_r": -1.0,
+      "win": false,
       "source": "historical_seed",
       "source_fa": "بک‌فیل",
       "preset": "javid"
@@ -484,6 +716,122 @@
       },
       "pnl_r": -1.0,
       "win": false,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2026-09-09 08:00",
+        "jalali": "1405/06/18 08:00",
+        "label": "2026-09-09 08:00 · 1405/06/18 08:00"
+      },
+      "symbol": "US30",
+      "side": "short",
+      "side_fa": "فروش",
+      "entry": 52495.0,
+      "stop_loss": 53302.0,
+      "take_profit": 50425.0,
+      "score": 21,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2026-09-17 12:00",
+        "jalali": "1405/06/26 12:00",
+        "label": "2026-09-17 12:00 · 1405/06/26 12:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
       "source": "historical_seed",
       "source_fa": "بک‌فیل",
       "preset": "javid"
@@ -1766,6 +2114,238 @@
     },
     {
       "signal_time": {
+        "gregorian": "2026-04-13 16:00",
+        "jalali": "1405/01/24 16:00",
+        "label": "2026-04-13 16:00 · 1405/01/24 16:00"
+      },
+      "symbol": "US500",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 6921.25,
+      "stop_loss": 6777.25,
+      "take_profit": 7281.25,
+      "score": 20,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "20/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2026-05-01 12:00",
+        "jalali": "1405/02/11 12:00",
+        "label": "2026-05-01 12:00 · 1405/02/11 12:00"
+      },
+      "pnl_r": 1.75,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2026-04-07 20:00",
+        "jalali": "1405/01/18 20:00",
+        "label": "2026-04-07 20:00 · 1405/01/18 20:00"
+      },
+      "symbol": "NAS100",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 25050.75,
+      "stop_loss": 23941.5,
+      "take_profit": 27823.88,
+      "score": 19,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "19/24:good(htf2|ms1|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2026-05-01 12:00",
+        "jalali": "1405/02/11 12:00",
+        "label": "2026-05-01 12:00 · 1405/02/11 12:00"
+      },
+      "pnl_r": 1.75,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
         "gregorian": "2025-12-18 16:00",
         "jalali": "1404/09/27 16:00",
         "label": "2025-12-18 16:00 · 1404/09/27 16:00"
@@ -1876,6 +2456,122 @@
       },
       "pnl_r": -1.0,
       "win": false,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2025-12-10 16:00",
+        "jalali": "1404/09/19 16:00",
+        "label": "2025-12-10 16:00 · 1404/09/19 16:00"
+      },
+      "symbol": "US30",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 48149.0,
+      "stop_loss": 47504.0,
+      "take_profit": 49761.5,
+      "score": 19,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "19/24:good(htf2|ms1|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2025-12-16 12:00",
+        "jalali": "1404/09/25 12:00",
+        "label": "2025-12-16 12:00 · 1404/09/25 12:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
       "source": "historical_seed",
       "source_fa": "بک‌فیل",
       "preset": "javid"
@@ -2118,6 +2814,122 @@
         "jalali": "1404/05/31 12:00",
         "label": "2025-08-22 12:00 · 1404/05/31 12:00"
       },
+      "symbol": "US30",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 45789.0,
+      "stop_loss": 44749.0,
+      "take_profit": 48389.0,
+      "score": 20,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "20/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2025-10-10 16:00",
+        "jalali": "1404/07/18 16:00",
+        "label": "2025-10-10 16:00 · 1404/07/18 16:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2025-08-22 12:00",
+        "jalali": "1404/05/31 12:00",
+        "label": "2025-08-22 12:00 · 1404/05/31 12:00"
+      },
       "symbol": "ETHUSDT",
       "side": "long",
       "side_fa": "خرید",
@@ -2346,6 +3158,122 @@
     },
     {
       "signal_time": {
+        "gregorian": "2025-07-30 20:00",
+        "jalali": "1404/05/08 20:00",
+        "label": "2025-07-30 20:00 · 1404/05/08 20:00"
+      },
+      "symbol": "NAS100",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 23725.0,
+      "stop_loss": 23356.5,
+      "take_profit": 24646.25,
+      "score": 19,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "19/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo1|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "باخت",
+      "exit_reason": "stop_loss",
+      "exit_time": {
+        "gregorian": "2025-07-31 16:00",
+        "jalali": "1404/05/09 16:00",
+        "label": "2025-07-31 16:00 · 1404/05/09 16:00"
+      },
+      "pnl_r": -1.0,
+      "win": false,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
         "gregorian": "2025-07-09 16:00",
         "jalali": "1404/04/18 16:00",
         "label": "2025-07-09 16:00 · 1404/04/18 16:00"
@@ -2455,6 +3383,238 @@
         "label": "2025-07-16 16:00 · 1404/04/25 16:00"
       },
       "pnl_r": 1.876801647220322,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2025-07-03 12:00",
+        "jalali": "1404/04/12 12:00",
+        "label": "2025-07-03 12:00 · 1404/04/12 12:00"
+      },
+      "symbol": "NAS100",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 23081.75,
+      "stop_loss": 22582.0,
+      "take_profit": 24331.12,
+      "score": 19,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "19/24:good(htf2|ms1|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2025-08-01 08:00",
+        "jalali": "1404/05/10 08:00",
+        "label": "2025-08-01 08:00 · 1404/05/10 08:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2025-05-28 20:00",
+        "jalali": "1404/03/07 20:00",
+        "label": "2025-05-28 20:00 · 1404/03/07 20:00"
+      },
+      "symbol": "US500",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 5991.75,
+      "stop_loss": 5828.75,
+      "take_profit": 6399.25,
+      "score": 21,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw2|div2|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2025-07-23 16:00",
+        "jalali": "1404/05/01 16:00",
+        "label": "2025-07-23 16:00 · 1404/05/01 16:00"
+      },
+      "pnl_r": 1.75,
       "win": true,
       "source": "historical_seed",
       "source_fa": "بک‌فیل",
@@ -2582,16 +3742,16 @@
         "jalali": "1403/12/06 20:00",
         "label": "2025-02-24 20:00 · 1403/12/06 20:00"
       },
-      "symbol": "ETHUSDT",
+      "symbol": "BTCUSDT",
       "side": "short",
       "side_fa": "فروش",
-      "entry": 2513.52,
-      "stop_loss": 2857.34,
-      "take_profit": 1650.56,
+      "entry": 91552.88,
+      "stop_loss": 98757.0,
+      "take_profit": 71436.0,
       "score": 21,
       "score_quality": "good",
       "score_quality_fa": "خوب",
-      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt2|rr2)",
       "score_parts": [
         {
           "id": "htf",
@@ -2624,16 +3784,16 @@
         {
           "id": "sw",
           "label_fa": "Liquidity Sweep",
-          "score": 1,
+          "score": 2,
           "max": 2,
-          "pct": 0.5
+          "pct": 1.0
         },
         {
           "id": "div",
           "label_fa": "Divergence",
-          "score": 2,
+          "score": 1,
           "max": 2,
-          "pct": 1.0
+          "pct": 0.5
         },
         {
           "id": "rc",
@@ -2698,16 +3858,16 @@
         "jalali": "1403/12/06 20:00",
         "label": "2025-02-24 20:00 · 1403/12/06 20:00"
       },
-      "symbol": "BTCUSDT",
+      "symbol": "ETHUSDT",
       "side": "short",
       "side_fa": "فروش",
-      "entry": 91552.88,
-      "stop_loss": 98757.0,
-      "take_profit": 71436.0,
+      "entry": 2513.52,
+      "stop_loss": 2857.34,
+      "take_profit": 1650.56,
       "score": 21,
       "score_quality": "good",
       "score_quality_fa": "خوب",
-      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt2|rr2)",
+      "score_detail": "21/24:good(htf2|ms2|kz0|crt2|sw1|div2|rc2|dp2|mss2|zo2|lt2|rr2)",
       "score_parts": [
         {
           "id": "htf",
@@ -2740,16 +3900,16 @@
         {
           "id": "sw",
           "label_fa": "Liquidity Sweep",
-          "score": 2,
+          "score": 1,
           "max": 2,
-          "pct": 1.0
+          "pct": 0.5
         },
         {
           "id": "div",
           "label_fa": "Divergence",
-          "score": 1,
+          "score": 2,
           "max": 2,
-          "pct": 0.5
+          "pct": 1.0
         },
         {
           "id": "rc",
@@ -4438,122 +5598,6 @@
         "jalali": "1401/10/30 20:00",
         "label": "2023-01-20 20:00 · 1401/10/30 20:00"
       },
-      "symbol": "BTCUSDT",
-      "side": "long",
-      "side_fa": "خرید",
-      "entry": 22667.21,
-      "stop_loss": 20407.15,
-      "take_profit": 28317.36,
-      "score": 20,
-      "score_quality": "good",
-      "score_quality_fa": "خوب",
-      "score_detail": "20/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt1|rr2)",
-      "score_parts": [
-        {
-          "id": "htf",
-          "label_fa": "جهت HTF",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "ms",
-          "label_fa": "ساختار بازار",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "kz",
-          "label_fa": "Key Zone / PD",
-          "score": 0,
-          "max": 2,
-          "pct": 0.0
-        },
-        {
-          "id": "crt",
-          "label_fa": "CRT Range",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "sw",
-          "label_fa": "Liquidity Sweep",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "div",
-          "label_fa": "Divergence",
-          "score": 1,
-          "max": 2,
-          "pct": 0.5
-        },
-        {
-          "id": "rc",
-          "label_fa": "Reclaim",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "dp",
-          "label_fa": "Displacement",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "mss",
-          "label_fa": "MSS/BOS",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "zo",
-          "label_fa": "FVG / OB",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        },
-        {
-          "id": "lt",
-          "label_fa": "هدف نقدینگی",
-          "score": 1,
-          "max": 2,
-          "pct": 0.5
-        },
-        {
-          "id": "rr",
-          "label_fa": "R:R",
-          "score": 2,
-          "max": 2,
-          "pct": 1.0
-        }
-      ],
-      "outcome_status": "closed",
-      "result_fa": "برد",
-      "exit_reason": "stop_loss|partial_tp,breakeven",
-      "exit_time": {
-        "gregorian": "2023-03-03 00:00",
-        "jalali": "1401/12/12 00:00",
-        "label": "2023-03-03 00:00 · 1401/12/12 00:00"
-      },
-      "pnl_r": 0.5,
-      "win": true,
-      "source": "historical_seed",
-      "source_fa": "بک‌فیل",
-      "preset": "javid"
-    },
-    {
-      "signal_time": {
-        "gregorian": "2023-01-20 20:00",
-        "jalali": "1401/10/30 20:00",
-        "label": "2023-01-20 20:00 · 1401/10/30 20:00"
-      },
       "symbol": "SOLUSDT",
       "side": "long",
       "side_fa": "خرید",
@@ -4660,6 +5704,122 @@
       },
       "pnl_r": -1.0,
       "win": false,
+      "source": "historical_seed",
+      "source_fa": "بک‌فیل",
+      "preset": "javid"
+    },
+    {
+      "signal_time": {
+        "gregorian": "2023-01-20 20:00",
+        "jalali": "1401/10/30 20:00",
+        "label": "2023-01-20 20:00 · 1401/10/30 20:00"
+      },
+      "symbol": "BTCUSDT",
+      "side": "long",
+      "side_fa": "خرید",
+      "entry": 22667.21,
+      "stop_loss": 20407.15,
+      "take_profit": 28317.36,
+      "score": 20,
+      "score_quality": "good",
+      "score_quality_fa": "خوب",
+      "score_detail": "20/24:good(htf2|ms2|kz0|crt2|sw2|div1|rc2|dp2|mss2|zo2|lt1|rr2)",
+      "score_parts": [
+        {
+          "id": "htf",
+          "label_fa": "جهت HTF",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "ms",
+          "label_fa": "ساختار بازار",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "kz",
+          "label_fa": "Key Zone / PD",
+          "score": 0,
+          "max": 2,
+          "pct": 0.0
+        },
+        {
+          "id": "crt",
+          "label_fa": "CRT Range",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "sw",
+          "label_fa": "Liquidity Sweep",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "div",
+          "label_fa": "Divergence",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rc",
+          "label_fa": "Reclaim",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "dp",
+          "label_fa": "Displacement",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "mss",
+          "label_fa": "MSS/BOS",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "zo",
+          "label_fa": "FVG / OB",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        },
+        {
+          "id": "lt",
+          "label_fa": "هدف نقدینگی",
+          "score": 1,
+          "max": 2,
+          "pct": 0.5
+        },
+        {
+          "id": "rr",
+          "label_fa": "R:R",
+          "score": 2,
+          "max": 2,
+          "pct": 1.0
+        }
+      ],
+      "outcome_status": "closed",
+      "result_fa": "برد",
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "exit_time": {
+        "gregorian": "2023-03-03 00:00",
+        "jalali": "1401/12/12 00:00",
+        "label": "2023-03-03 00:00 · 1401/12/12 00:00"
+      },
+      "pnl_r": 0.5,
+      "win": true,
       "source": "historical_seed",
       "source_fa": "بک‌فیل",
       "preset": "javid"
@@ -4843,15 +6003,15 @@
         "open": 0,
         "signals": [
           {
-            "symbol": "BTCUSDT",
-            "side_fa": "فروش",
-            "score": 19,
-            "result_fa": "برد"
-          },
-          {
             "symbol": "SOLUSDT",
             "side_fa": "فروش",
             "score": 21,
+            "result_fa": "برد"
+          },
+          {
+            "symbol": "BTCUSDT",
+            "side_fa": "فروش",
+            "score": 19,
             "result_fa": "برد"
           }
         ]
@@ -4906,11 +6066,18 @@
       },
       {
         "day": 14,
-        "n": 0,
-        "wins": 0,
+        "n": 1,
+        "wins": 1,
         "losses": 0,
         "open": 0,
-        "signals": []
+        "signals": [
+          {
+            "symbol": "NAS100",
+            "side_fa": "فروش",
+            "score": 19,
+            "result_fa": "برد"
+          }
+        ]
       },
       {
         "day": 15,
@@ -5042,8 +6209,8 @@
       }
     ],
     "totals": {
-      "n": 2,
-      "wins": 2,
+      "n": 3,
+      "wins": 3,
       "losses": 0
     }
   },
