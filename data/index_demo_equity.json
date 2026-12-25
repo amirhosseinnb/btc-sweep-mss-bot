@@ -1,0 +1,108 @@
+{
+  "points": [
+    {
+      "time": "2025-05-28T16:00:00-04:00",
+      "equity": 10000.0,
+      "event": "start"
+    },
+    {
+      "time": "2025-07-23T12:00:00-04:00",
+      "equity": 10171.99,
+      "event": "close",
+      "symbol": "US500",
+      "pnl": 171.99
+    },
+    {
+      "time": "2025-08-01T04:00:00-04:00",
+      "equity": 10219.15,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 47.15
+    },
+    {
+      "time": "2025-07-31T12:00:00-04:00",
+      "equity": 10111.83,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": -107.32
+    },
+    {
+      "time": "2025-10-10T12:00:00-04:00",
+      "equity": 10158.87,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 47.04
+    },
+    {
+      "time": "2025-12-16T07:00:00-05:00",
+      "equity": 10203.73,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 44.86
+    },
+    {
+      "time": "2026-05-01T08:00:00-04:00",
+      "equity": 10380.37,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 176.63
+    },
+    {
+      "time": "2026-05-01T08:00:00-04:00",
+      "equity": 10557.99,
+      "event": "close",
+      "symbol": "US500",
+      "pnl": 177.62
+    },
+    {
+      "time": "2026-09-17T08:00:00-04:00",
+      "equity": 10605.39,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 47.4
+    },
+    {
+      "time": "2026-10-30T12:00:00-04:00",
+      "equity": 10492.53,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": -112.86
+    },
+    {
+      "time": "2026-11-23T07:00:00-05:00",
+      "equity": 10543.86,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 51.33
+    }
+  ],
+  "account": {
+    "mode": "virtual_demo",
+    "orders_enabled": false,
+    "exchange": null,
+    "preset": "javid",
+    "initial_equity": 10000.0,
+    "equity": 10543.86,
+    "total_pnl": 543.86,
+    "max_drawdown": 0.0106,
+    "n_trades": 10,
+    "n_closed": 10,
+    "n_open": 0,
+    "n_wins": 8,
+    "win_rate": 0.8,
+    "profit_factor": 3.4701,
+    "risk_per_trade": 0.01,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0,
+    "spread_bps": 2.0,
+    "updated_at": {
+      "gregorian": "2026-12-25 21:26",
+      "jalali": "1405/10/04 21:26",
+      "label": "2026-12-25 21:26 · 1405/10/04 21:26"
+    },
+    "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
+    "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
+    "universe": "index",
+    "note_fa": "حساب Demo مجازی شاخص‌ها روی NAS100 / US500 / US30 با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست."
+  }
+}

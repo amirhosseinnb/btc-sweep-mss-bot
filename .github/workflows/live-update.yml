@@ -83,7 +83,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python notify_telegram.py --notify-signals
+        run: |
+          python notify_telegram.py --notify-signals
+          python notify_telegram.py --notify-index-demo
         continue-on-error: true
 
       - name: Demo daily Telegram (once per UTC day)
@@ -130,11 +132,13 @@ jobs:
             docs/paper_readiness.json share/paper_readiness.json \
             docs/paper_journal.json share/paper_journal.json \
             docs/demo_account.json share/demo_account.json \
+            docs/index_demo_account.json share/index_demo_account.json \
             docs/testnet_status.json share/testnet_status.json \
             data/testnet_status.json data/testnet_state.json data/testnet_orders.csv \
             data/paper_signals.csv data/paper_checks.csv \
             data/paper_outcomes.json data/paper_readiness.json \
             data/demo_account.json data/demo_equity.json data/demo_trades.csv \
+            data/index_demo_account.json data/index_demo_equity.json data/index_demo_trades.csv \
             data/paper_state.json data/telegram_notified.json
           shopt -s nullglob
           add_if_exists data/paper_state_*.json
@@ -143,10 +147,21 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh paper journal + live market + performance"
+          SNAP=/tmp/ajv-snap
+          rm -rf "$SNAP"
+          mkdir -p "$SNAP"
+          cp -a docs share data "$SNAP/"
           for i in 1 2 3 4 5; do
             if git push origin HEAD:main; then
               exit 0
             fi
-            git pull --rebase origin main
+            git rebase --abort >/dev/null 2>&1 || true
+            git fetch origin main
+            git reset --hard origin/main
+            cp -a "$SNAP/docs/." docs/
+            cp -a "$SNAP/share/." share/
+            cp -a "$SNAP/data/." data/
+            git add docs share data
+            git commit -m "chore: refresh paper journal + live market + performance" || true
           done
           exit 1

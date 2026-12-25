@@ -1,0 +1,278 @@
+{
+  "mode": "virtual_demo",
+  "orders_enabled": false,
+  "exchange": null,
+  "preset": "javid",
+  "initial_equity": 10000.0,
+  "equity": 10543.86,
+  "total_pnl": 543.86,
+  "max_drawdown": 0.0106,
+  "n_trades": 10,
+  "n_closed": 10,
+  "n_open": 0,
+  "n_wins": 8,
+  "win_rate": 0.8,
+  "profit_factor": 3.4701,
+  "risk_per_trade": 0.01,
+  "fee_bps": 4.0,
+  "slippage_bps": 2.0,
+  "spread_bps": 2.0,
+  "updated_at": {
+    "gregorian": "2026-12-25 21:26",
+    "jalali": "1405/10/04 21:26",
+    "label": "2026-12-25 21:26 · 1405/10/04 21:26"
+  },
+  "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
+  "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
+  "universe": "index",
+  "note_fa": "حساب Demo مجازی شاخص‌ها روی NAS100 / US500 / US30 با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست.",
+  "recent_trades": [
+    {
+      "symbol": "NAS100",
+      "side": "short",
+      "status": "closed",
+      "entry_fill": 26971.656075,
+      "exit_fill": 26987.843925,
+      "pnl_usdt": 51.3288,
+      "pnl_r": 0.4892,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2026-11-05 07:00",
+        "jalali": "1405/08/14 07:00",
+        "label": "2026-11-05 07:00 · 1405/08/14 07:00"
+      },
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "score": 19
+    },
+    {
+      "symbol": "US30",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 52701.8058,
+      "exit_fill": 52033.3853,
+      "pnl_usdt": -112.8599,
+      "pnl_r": -1.0642,
+      "win": false,
+      "signal_time": {
+        "gregorian": "2026-10-20 08:00",
+        "jalali": "1405/07/28 08:00",
+        "label": "2026-10-20 08:00 · 1405/07/28 08:00"
+      },
+      "exit_reason": "stop_loss",
+      "score": 20
+    },
+    {
+      "symbol": "US30",
+      "side": "short",
+      "status": "closed",
+      "entry_fill": 52479.2515,
+      "exit_fill": 52510.7485,
+      "pnl_usdt": 47.4008,
+      "pnl_r": 0.449,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2026-09-09 04:00",
+        "jalali": "1405/06/18 04:00",
+        "label": "2026-09-09 04:00 · 1405/06/18 04:00"
+      },
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "score": 21
+    },
+    {
+      "symbol": "US500",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 6923.326375,
+      "exit_fill": 7279.065625,
+      "pnl_usdt": 177.6195,
+      "pnl_r": 1.7111,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2026-04-13 12:00",
+        "jalali": "1405/01/24 12:00",
+        "label": "2026-04-13 12:00 · 1405/01/24 12:00"
+      },
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "score": 20
+    },
+    {
+      "symbol": "NAS100",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 25058.265225,
+      "exit_fill": 27815.527838,
+      "pnl_usdt": 176.633,
+      "pnl_r": 1.7311,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2026-04-07 16:00",
+        "jalali": "1405/01/18 16:00",
+        "label": "2026-04-07 16:00 · 1405/01/18 16:00"
+      },
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "score": 19
+    },
+    {
+      "symbol": "US30",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 48163.4447,
+      "exit_fill": 48134.5553,
+      "pnl_usdt": 44.8604,
+      "pnl_r": 0.4416,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2025-12-10 11:00",
+        "jalali": "1404/09/19 11:00",
+        "label": "2025-12-10 11:00 · 1404/09/19 11:00"
+      },
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "score": 19
+    },
+    {
+      "symbol": "US30",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 45802.7367,
+      "exit_fill": 45775.2633,
+      "pnl_usdt": 47.044,
+      "pnl_r": 0.4652,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2025-08-22 08:00",
+        "jalali": "1404/05/31 08:00",
+        "label": "2025-08-22 08:00 · 1404/05/31 08:00"
+      },
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "score": 20
+    },
+    {
+      "symbol": "NAS100",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 23732.1175,
+      "exit_fill": 23349.49305,
+      "pnl_usdt": -107.3151,
+      "pnl_r": -1.0501,
+      "win": false,
+      "signal_time": {
+        "gregorian": "2025-07-30 16:00",
+        "jalali": "1404/05/08 16:00",
+        "label": "2025-07-30 16:00 · 1404/05/08 16:00"
+      },
+      "exit_reason": "stop_loss",
+      "score": 19
+    },
+    {
+      "symbol": "NAS100",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 23088.674525,
+      "exit_fill": 23074.825475,
+      "pnl_usdt": 47.1529,
+      "pnl_r": 0.4636,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2025-07-03 08:00",
+        "jalali": "1404/04/12 08:00",
+        "label": "2025-07-03 08:00 · 1404/04/12 08:00"
+      },
+      "exit_reason": "stop_loss|partial_tp,breakeven",
+      "score": 19
+    },
+    {
+      "symbol": "US500",
+      "side": "long",
+      "status": "closed",
+      "entry_fill": 5993.547525,
+      "exit_fill": 6397.330225,
+      "pnl_usdt": 171.9925,
+      "pnl_r": 1.7199,
+      "win": true,
+      "signal_time": {
+        "gregorian": "2025-05-28 16:00",
+        "jalali": "1404/03/07 16:00",
+        "label": "2025-05-28 16:00 · 1404/03/07 16:00"
+      },
+      "exit_reason": "take_profit|partial_tp,breakeven",
+      "score": 21
+    }
+  ],
+  "equity_points": [
+    {
+      "time": "2025-05-28T16:00:00-04:00",
+      "equity": 10000.0,
+      "event": "start"
+    },
+    {
+      "time": "2025-07-23T12:00:00-04:00",
+      "equity": 10171.99,
+      "event": "close",
+      "symbol": "US500",
+      "pnl": 171.99
+    },
+    {
+      "time": "2025-08-01T04:00:00-04:00",
+      "equity": 10219.15,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 47.15
+    },
+    {
+      "time": "2025-07-31T12:00:00-04:00",
+      "equity": 10111.83,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": -107.32
+    },
+    {
+      "time": "2025-10-10T12:00:00-04:00",
+      "equity": 10158.87,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 47.04
+    },
+    {
+      "time": "2025-12-16T07:00:00-05:00",
+      "equity": 10203.73,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 44.86
+    },
+    {
+      "time": "2026-05-01T08:00:00-04:00",
+      "equity": 10380.37,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 176.63
+    },
+    {
+      "time": "2026-05-01T08:00:00-04:00",
+      "equity": 10557.99,
+      "event": "close",
+      "symbol": "US500",
+      "pnl": 177.62
+    },
+    {
+      "time": "2026-09-17T08:00:00-04:00",
+      "equity": 10605.39,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": 47.4
+    },
+    {
+      "time": "2026-10-30T12:00:00-04:00",
+      "equity": 10492.53,
+      "event": "close",
+      "symbol": "US30",
+      "pnl": -112.86
+    },
+    {
+      "time": "2026-11-23T07:00:00-05:00",
+      "equity": 10543.86,
+      "event": "close",
+      "symbol": "NAS100",
+      "pnl": 51.33
+    }
+  ]
+}

@@ -1078,8 +1078,28 @@
         </table>
       </div>
 
+      <div class="demo-panel" id="indexDemoPanel">
+        <h3>Demo مجازی شاخص‌ها · نزدک / اس‌اند‌پی / داو</h3>
+        <p class="demo-note" id="indexDemoLead">در حال بارگذاری حساب مجازی شاخص‌ها…</p>
+        <div class="warn-banner" id="indexDemoWarn">سفارش واقعی خاموش است؛ این حساب فقط شبیه‌سازی است.</div>
+        <div class="demo-kpis" id="indexDemoKpis"></div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>زمان</th><th>نماد</th><th>سمت</th><th>ورود</th>
+                <th>خروج</th><th>PnL</th><th>نتیجه</th>
+              </tr>
+            </thead>
+            <tbody id="indexDemoTradesBody">
+              <tr><td colspan="7">در حال بارگذاری معاملات Demo شاخص…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="demo-panel" id="demoPanel">
-        <h3>حساب Demo مجازی</h3>
+        <h3>حساب Demo مجازی کریپتو · پایهٔ شواهد</h3>
         <p class="demo-note" id="demoLead">در حال بارگذاری حساب مجازی…</p>
         <div class="warn-banner" id="demoWarn">آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.</div>
         <div class="demo-kpis" id="demoKpis"></div>
@@ -2204,6 +2224,51 @@
         '<div class="kpi"><span>موجودی USDT</span><b class="mono">' + bal + '</b></div>';
     }
 
+    function renderIndexDemoAccount(demo) {
+      const lead = document.getElementById('indexDemoLead');
+      const kpis = document.getElementById('indexDemoKpis');
+      const body = document.getElementById('indexDemoTradesBody');
+      if (!lead || !kpis || !body) return;
+      if (!demo) {
+        lead.textContent = 'حساب Demo مجازی شاخص‌ها هنوز ساخته نشده.';
+        body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
+        return;
+      }
+      lead.textContent = demo.note_fa || 'حساب Demo مجازی روی NAS100 / US500 / US30.';
+      const pnlCls = (demo.total_pnl || 0) >= 0 ? 'up' : 'down';
+      kpis.innerHTML =
+        '<div class="kpi"><span>سرمایه مجازی</span><b class="mono">' + fmtNum(demo.equity, 0) + '</b></div>' +
+        '<div class="kpi"><span>سود/زیان</span><b class="mono ' + pnlCls + '">' +
+          ((demo.total_pnl >= 0 ? '+' : '') + fmtNum(demo.total_pnl, 0)) + '</b></div>' +
+        '<div class="kpi"><span>برد بسته‌شده</span><b>' + fmtPct(demo.win_rate || 0) +
+          ' · ' + (demo.n_closed || 0) + '</b></div>' +
+        '<div class="kpi"><span>قدرت سود</span><b class="mono">' +
+          (demo.profit_factor == null ? '∞' : fmtNum(demo.profit_factor, 2)) + '</b></div>';
+      const rows = demo.recent_trades || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7">هنوز معاملهٔ Demo شاخص نیست</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function (t) {
+        const sideFa = t.side === 'long' ? 'خرید' : 'فروش';
+        const g = (t.signal_time && t.signal_time.gregorian) || '—';
+        const j = (t.signal_time && t.signal_time.jalali) || '';
+        const pnl = t.pnl_usdt;
+        const pnlTxt = pnl == null ? '—' : ((pnl >= 0 ? '+' : '') + fmtNum(pnl, 2));
+        const pnlC = pnl == null ? '' : (pnl >= 0 ? 'up' : 'down');
+        const res = t.status === 'open' ? 'باز' : (t.win ? 'برد' : (t.win === false ? 'باخت' : t.status));
+        return '<tr>' +
+          '<td>' + dualHtml(g, j) + '</td>' +
+          '<td>' + (t.symbol || '—') + '</td>' +
+          '<td>' + sideFa + '</td>' +
+          '<td class="mono">' + (t.entry_fill != null ? fmtNum(t.entry_fill, 2) : '—') + '</td>' +
+          '<td class="mono">' + (t.exit_fill != null ? fmtNum(t.exit_fill, 2) : '—') + '</td>' +
+          '<td class="mono ' + pnlC + '">' + pnlTxt + '</td>' +
+          '<td>' + res + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
     function renderDemoAccount(demo, readiness) {
       const lead = document.getElementById('demoLead');
       const warn = document.getElementById('demoWarn');
@@ -2308,6 +2373,7 @@
         renderScoreBreakdown(data.score_breakdown || null);
         if (data.readiness) renderReadiness(data.readiness);
         if (data.paper_journal) renderJournal(data.paper_journal);
+        renderIndexDemoAccount(data.index_demo_account || null);
         renderDemoAccount(data.demo_account || null, data.readiness || null);
         renderTestnet(data.testnet || null);
         renderNoTrade(data.no_trade || null);

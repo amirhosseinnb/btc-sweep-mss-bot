@@ -17,8 +17,14 @@ import pandas as pd
 from backtester import _adverse_fill, _apply_fee, _position_size
 from core_strategy import Side
 from jalali import dual_date
-from market_symbols import is_crypto_symbol
-from paper_journal import SIGNALS_PATH, load_signal_log, resolve_signal_outcome, update_signal_outcomes
+from market_symbols import INDEX_SYMBOLS, is_crypto_symbol, is_index_symbol
+from paper_journal import (
+    SIGNALS_PATH,
+    load_signal_log,
+    resolve_signal_outcome,
+    seed_historical_signals,
+    update_signal_outcomes,
+)
 from paper_trader import fetch_closed_ohlcv
 from run import load_ohlcv
 
@@ -32,6 +38,9 @@ SPREAD_BPS = 2.0
 TRADES_PATH = Path("data/demo_trades.csv")
 ACCOUNT_PATH = Path("data/demo_account.json")
 EQUITY_PATH = Path("data/demo_equity.json")
+INDEX_TRADES_PATH = Path("data/index_demo_trades.csv")
+INDEX_ACCOUNT_PATH = Path("data/index_demo_account.json")
+INDEX_EQUITY_PATH = Path("data/index_demo_equity.json")
 
 
 def _side(side: str) -> Side:
@@ -60,12 +69,51 @@ def _ohlcv_for(symbol: str, timeframe: str, days: int, cache: dict[str, pd.DataF
     return cache[key]
 
 
+def ensure_index_paper_history(*, days: int = 700) -> int:
+    """Seed historical javid index signals once so the index Demo has a ledger."""
+    signals = load_signal_log(SIGNALS_PATH)
+    has_index = False
+    if not signals.empty and "symbol" in signals.columns:
+        has_index = bool(signals["symbol"].astype(str).map(is_index_symbol).any())
+    added = 0
+    if not has_index:
+        added = seed_historical_signals(
+            symbols=INDEX_SYMBOLS,
+            days=days,
+            preset=DEMO_PRESET,
+            max_per_symbol=40,
+        )
+    update_signal_outcomes(days=days)
+    return added
+
+
+def sync_index_demo_account(
+    *,
+    days: int = 700,
+    resolve_paper: bool = True,
+) -> dict:
+    ensure_index_paper_history(days=days)
+    return sync_demo_account(
+        days=days,
+        resolve_paper=resolve_paper,
+        universe="index",
+        trades_path=INDEX_TRADES_PATH,
+        account_path=INDEX_ACCOUNT_PATH,
+        equity_path=INDEX_EQUITY_PATH,
+        public_name="index_demo_account.json",
+    )
+
+
 def sync_demo_account(
     *,
     signals_path: Path = SIGNALS_PATH,
     trades_path: Path = TRADES_PATH,
     days: int = 400,
     resolve_paper: bool = True,
+    universe: str = "crypto",
+    account_path: Path = ACCOUNT_PATH,
+    equity_path: Path = EQUITY_PATH,
+    public_name: str = "demo_account.json",
 ) -> dict:
     """
     Replay javid paper signals into a virtual demo ledger (chronological).
@@ -78,14 +126,24 @@ def sync_demo_account(
 
     signals = load_signal_log(signals_path)
     if signals.empty:
-        account = _empty_account()
-        return _write_outputs(account, trades=pd.DataFrame(), equity_points=[])
+        account = _empty_account(universe=universe)
+        return _write_outputs(
+            account,
+            trades=pd.DataFrame(),
+            equity_points=[],
+            account_path=account_path,
+            equity_path=equity_path,
+            trades_path=trades_path,
+            public_name=public_name,
+        )
 
     if "preset" in signals.columns:
         signals = signals[signals["preset"].astype(str).str.lower() == DEMO_PRESET].copy()
     if "symbol" in signals.columns:
-        # Demo equity stays on the original crypto book; indices are monitored separately.
-        signals = signals[signals["symbol"].map(lambda s: is_crypto_symbol(str(s)))].copy()
+        if universe == "index":
+            signals = signals[signals["symbol"].map(lambda s: is_index_symbol(str(s)))].copy()
+        else:
+            signals = signals[signals["symbol"].map(lambda s: is_crypto_symbol(str(s)))].copy()
     signals = signals.sort_values("signal_time").reset_index(drop=True)
 
     cache: dict[str, pd.DataFrame] = {}
@@ -286,12 +344,25 @@ def sync_demo_account(
         "updated_at": now,
         "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
         "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
-        "note_fa": "حساب Demo مجازی روی سیگنال‌های javid با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست.",
+        "universe": universe,
+        "note_fa": (
+            "حساب Demo مجازی شاخص‌ها روی NAS100 / US500 / US30 با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست."
+            if universe == "index"
+            else "حساب Demo مجازی روی سیگنال‌های javid با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست."
+        ),
     }
-    return _write_outputs(account, trades=trades_df, equity_points=equity_points)
+    return _write_outputs(
+        account,
+        trades=trades_df,
+        equity_points=equity_points,
+        account_path=account_path,
+        equity_path=equity_path,
+        trades_path=trades_path,
+        public_name=public_name,
+    )
 
 
-def _empty_account() -> dict:
+def _empty_account(*, universe: str = "crypto") -> dict:
     now = dual_date(datetime.now(timezone.utc), with_time=True)
     return {
         "mode": "virtual_demo",
@@ -315,22 +386,36 @@ def _empty_account() -> dict:
         "updated_at": now,
         "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
         "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
-        "note_fa": "هنوز سیگنال javid برای Demo مجازی نیست.",
+        "universe": universe,
+        "note_fa": (
+            "هنوز سیگنال javid برای Demo مجازی شاخص‌ها نیست."
+            if universe == "index"
+            else "هنوز سیگنال javid برای Demo مجازی نیست."
+        ),
     }
 
 
-def _write_outputs(account: dict, *, trades: pd.DataFrame, equity_points: list[dict]) -> dict:
-    ACCOUNT_PATH.parent.mkdir(parents=True, exist_ok=True)
+def _write_outputs(
+    account: dict,
+    *,
+    trades: pd.DataFrame,
+    equity_points: list[dict],
+    account_path: Path = ACCOUNT_PATH,
+    equity_path: Path = EQUITY_PATH,
+    trades_path: Path = TRADES_PATH,
+    public_name: str = "demo_account.json",
+) -> dict:
+    account_path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(account, ensure_ascii=False, indent=2)
-    ACCOUNT_PATH.write_text(text, encoding="utf-8")
-    EQUITY_PATH.write_text(
+    account_path.write_text(text, encoding="utf-8")
+    equity_path.write_text(
         json.dumps({"points": equity_points, "account": account}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     if trades is not None and not trades.empty:
-        trades.to_csv(TRADES_PATH, index=False)
-    elif not TRADES_PATH.exists():
-        pd.DataFrame().to_csv(TRADES_PATH, index=False)
+        trades.to_csv(trades_path, index=False)
+    elif not trades_path.exists():
+        pd.DataFrame().to_csv(trades_path, index=False)
 
     public = {
         **account,
@@ -340,7 +425,7 @@ def _write_outputs(account: dict, *, trades: pd.DataFrame, equity_points: list[d
     public_text = json.dumps(public, ensure_ascii=False, indent=2)
     for folder in (Path("docs"), Path("share")):
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "demo_account.json").write_text(public_text, encoding="utf-8")
+        (folder / public_name).write_text(public_text, encoding="utf-8")
     return public
 
 
@@ -378,17 +463,34 @@ def load_demo_account() -> dict | None:
     return None
 
 
+def load_index_demo_account() -> dict | None:
+    if INDEX_ACCOUNT_PATH.exists():
+        return json.loads(INDEX_ACCOUNT_PATH.read_text(encoding="utf-8"))
+    public = Path("docs/index_demo_account.json")
+    if public.exists():
+        return json.loads(public.read_text(encoding="utf-8"))
+    return None
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Virtual Demo account sync (no exchange orders)")
     p.add_argument("--days", type=int, default=400)
     p.add_argument("--no-resolve", action="store_true", help="Skip paper outcome refresh")
     args = p.parse_args()
     account = sync_demo_account(days=args.days, resolve_paper=not args.no_resolve)
+    index_account = sync_index_demo_account(days=max(args.days, 700), resolve_paper=False)
     pf = account.get("profit_factor")
+    ipf = index_account.get("profit_factor")
     print(
         f"Demo virtual | equity={account['equity']} pnl={account['total_pnl']} "
         f"closed={account['n_closed']} open={account['n_open']} "
         f"WR={account['win_rate']:.1%} PF={pf if pf is not None else 'inf'} "
+        f"| orders_enabled=False"
+    )
+    print(
+        f"Index Demo virtual | equity={index_account['equity']} pnl={index_account['total_pnl']} "
+        f"closed={index_account['n_closed']} open={index_account['n_open']} "
+        f"WR={index_account['win_rate']:.1%} PF={ipf if ipf is not None else 'inf'} "
         f"| orders_enabled=False"
     )
 

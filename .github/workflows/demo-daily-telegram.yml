@@ -70,6 +70,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python notify_telegram.py --notify-signals
+          python notify_telegram.py --notify-index-demo
           MODE="${{ inputs.mode }}"
           if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
             MODE="daily"
@@ -99,8 +100,10 @@ jobs:
           git add \
             data/telegram_notified.json \
             data/demo_account.json data/demo_equity.json data/demo_trades.csv \
+            data/index_demo_account.json data/index_demo_equity.json data/index_demo_trades.csv \
             data/paper_signals.csv data/paper_outcomes.json data/paper_readiness.json \
-            docs/demo_account.json share/demo_account.json || true
+            docs/demo_account.json share/demo_account.json \
+            docs/index_demo_account.json share/index_demo_account.json || true
           if git diff --staged --quiet; then
             echo "No changes"
             exit 0

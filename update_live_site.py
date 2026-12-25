@@ -19,7 +19,7 @@ from live_diagnostics import (
     paper_journal_rows,
     paper_journal_summary,
 )
-from demo_trader import load_demo_account, sync_demo_account
+from demo_trader import load_demo_account, load_index_demo_account, sync_demo_account, sync_index_demo_account
 from market_symbols import INDEX_SYMBOLS, NAME_FA
 from nobitex_client import compare_public_prices, public_last_price
 from notify_telegram import maybe_notify_paper_signal, notify_pending_live_signals
@@ -178,6 +178,11 @@ def build_snapshot(
         demo_account = load_demo_account()
 
     try:
+        index_demo_account = sync_index_demo_account(days=max(days, 700), resolve_paper=False)
+    except Exception:
+        index_demo_account = load_index_demo_account()
+
+    try:
         testnet = write_testnet_status({"symbol": symbol})
     except Exception as exc:  # noqa: BLE001
         testnet = {
@@ -217,6 +222,7 @@ def build_snapshot(
         "paper_journal": journal,
         "readiness": readiness,
         "demo_account": demo_account,
+        "index_demo_account": index_demo_account,
         "testnet": testnet,
         "focus": "indices",
         "focus_symbols": list(INDEX_SYMBOLS),

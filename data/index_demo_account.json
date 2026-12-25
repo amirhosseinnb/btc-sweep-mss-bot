@@ -1,0 +1,29 @@
+{
+  "mode": "virtual_demo",
+  "orders_enabled": false,
+  "exchange": null,
+  "preset": "javid",
+  "initial_equity": 10000.0,
+  "equity": 10543.86,
+  "total_pnl": 543.86,
+  "max_drawdown": 0.0106,
+  "n_trades": 10,
+  "n_closed": 10,
+  "n_open": 0,
+  "n_wins": 8,
+  "win_rate": 0.8,
+  "profit_factor": 3.4701,
+  "risk_per_trade": 0.01,
+  "fee_bps": 4.0,
+  "slippage_bps": 2.0,
+  "spread_bps": 2.0,
+  "updated_at": {
+    "gregorian": "2026-12-25 21:26",
+    "jalali": "1405/10/04 21:26",
+    "label": "2026-12-25 21:26 · 1405/10/04 21:26"
+  },
+  "phase2_ready_note_fa": "این حساب Demo مجازی است و گیت آمادگی Testnet را دور نمی‌زند.",
+  "warning_fa": "آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.",
+  "universe": "index",
+  "note_fa": "حساب Demo مجازی شاخص‌ها روی NAS100 / US500 / US30 با کارمزد و اسلیپیج شبیه‌سازی‌شده؛ پول واقعی نیست."
+}

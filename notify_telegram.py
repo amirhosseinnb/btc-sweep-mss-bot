@@ -19,6 +19,8 @@ from urllib import parse, request
 
 STATE_PATH = Path("data/telegram_notified.json")
 DEMO_ACCOUNT_PATH = Path("data/demo_account.json")
+INDEX_DEMO_ACCOUNT_PATH = Path("data/index_demo_account.json")
+INDEX_DEMO_TRADES_PATH = Path("data/index_demo_trades.csv")
 READINESS_PATH = Path("data/paper_readiness.json")
 MIN_SCORE_DEFAULT = 16  # javid rejects Weak; live engine signals at/above this are eligible
 SITE_URL = "https://amirhosseinnb.github.io/btc-sweep-mss-bot/"
@@ -207,7 +209,34 @@ def _index_focus_block() -> str:
         "🎯  تمرکز پایش:  نزدک / اس‌اند‌پی / داو\n"
         f"{body}\n"
         "بیت‌کوین پایهٔ شواهد و گیت فاز ۲ می‌ماند.\n"
-        "Demo مجازی فعلاً روی کریپتو است."
+        f"{_index_demo_block()}"
+    )
+
+
+def _index_demo_block() -> str:
+    account = None
+    for path in (INDEX_DEMO_ACCOUNT_PATH, Path("docs/index_demo_account.json")):
+        if path.exists():
+            try:
+                account = json.loads(path.read_text(encoding="utf-8"))
+                break
+            except json.JSONDecodeError:
+                account = None
+    if not account:
+        return "🎮  Demo مجازی شاخص‌ها هنوز ساخته نشده."
+    equity = account.get("equity")
+    pnl = account.get("total_pnl")
+    start = account.get("initial_equity") or 10_000
+    n_open = account.get("n_open") or 0
+    n_closed = account.get("n_closed") or 0
+    pnl_s = f"{float(pnl):+,.2f}" if pnl is not None else "—"
+    return (
+        "🎮  Demo مجازی شاخص‌ها · نزدک / اس‌اند‌پی / داو\n"
+        f"💰  شروع:  {float(start):,.0f} مجازی\n"
+        f"💼  سرمایه فعلی:  {float(equity):,.2f}\n"
+        f"📈  سود / زیان:  {pnl_s}\n"
+        f"📂  باز:  {n_open}   ·   بسته‌شده:  {n_closed}\n"
+        "سفارش واقعی خاموش است."
     )
 
 
@@ -334,7 +363,7 @@ def format_demo_daily_report(
         f"{_index_focus_block()}\n"
         "\n"
         "────────────────────\n"
-        "حساب Demo مجازی — بدون پول واقعی\n"
+        "حساب Demo مجازی کریپتو · پایهٔ شواهد — بدون پول واقعی\n"
         "\n"
         f"📘  قوانین فعال:  {preset_fa}\n"
         f"💰  سرمایه شروع:  {float(start):,.0f} USDT\n"
@@ -743,6 +772,152 @@ def send_project_briefing(
     return status
 
 
+def format_index_demo_launch(account: dict) -> str:
+    return (
+        "🎮  AJV  ·  Demo مجازی شاخص‌ها فعال شد\n"
+        "────────────────────\n"
+        "\n"
+        "تمرکز اجرا:  NAS100 / US500 / US30\n"
+        f"💰  سرمایه شروع:  {float(account.get('initial_equity') or 10000):,.0f} مجازی\n"
+        f"💼  سرمایه فعلی:  {float(account.get('equity') or 0):,.2f}\n"
+        f"📂  معاملات بسته‌شده:  {account.get('n_closed') or 0}\n"
+        f"📈  سود / زیان تاریخی شبیه‌سازی:  {float(account.get('total_pnl') or 0):+,.2f}\n"
+        "\n"
+        "از این به بعد هر ورود و خروج مجازی همین سه نماد جداگانه خبر داده می‌شود.\n"
+        "🚫  سفارش واقعی و پول واقعی خاموش است.\n"
+        f"🔗  {SITE_URL}"
+    )
+
+
+def format_index_demo_trade(row: dict, account: dict, *, event: str) -> str:
+    symbol = str(row.get("symbol") or "")
+    side = "خرید" if str(row.get("side") or "").lower() == "long" else "فروش"
+    entry = row.get("entry_fill")
+    if event == "open":
+        return (
+            "🟢  AJV  ·  ورود Demo مجازی شاخص\n"
+            "────────────────────\n"
+            "\n"
+            f"🪙  نماد:  {symbol}\n"
+            f"📐  سمت:  {side}\n"
+            f"▶️  ورود مجازی:  {float(entry):,.2f}\n"
+            f"🛡  حد ضرر:  {float(row.get('stop_loss')):,.2f}\n"
+            f"🎯  حد سود:  {float(row.get('take_profit')):,.2f}\n"
+            f"💼  سرمایه Demo شاخص:  {float(account.get('equity') or 0):,.2f}\n"
+            "\n"
+            "🚫  این معامله مجازی است؛ سفارش واقعی ارسال نشد.\n"
+            f"🔗  {SITE_URL}"
+        )
+    pnl = row.get("pnl_usdt")
+    pnl_s = f"{float(pnl):+,.2f}" if pnl is not None and str(pnl) != "nan" else "—"
+    result = "برد" if str(row.get("win")).lower() in {"true", "1"} else "باخت"
+    exit_fill = row.get("exit_fill")
+    exit_s = f"{float(exit_fill):,.2f}" if exit_fill is not None and str(exit_fill) != "nan" else "—"
+    return (
+        "🏁  AJV  ·  خروج Demo مجازی شاخص\n"
+        "────────────────────\n"
+        "\n"
+        f"🪙  نماد:  {symbol}\n"
+        f"📐  سمت:  {side}\n"
+        f"⏹  خروج مجازی:  {exit_s}\n"
+        f"📈  سود / زیان:  {pnl_s}\n"
+        f"📌  نتیجه:  {result}\n"
+        f"💼  سرمایه Demo شاخص:  {float(account.get('equity') or 0):,.2f}\n"
+        "\n"
+        "🚫  این معامله مجازی است؛ سفارش واقعی ارسال نشد.\n"
+        f"🔗  {SITE_URL}"
+    )
+
+
+def maybe_notify_index_demo_events() -> dict:
+    """Notify launch once, then every new virtual index Demo open/close."""
+    status = {
+        "attempted": False,
+        "sent": 0,
+        "skipped_reason": None,
+        "at_utc": datetime.now(timezone.utc).isoformat(),
+        "kind": "index_demo",
+    }
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        status["skipped_reason"] = "missing_telegram_secrets"
+        return status
+    if not INDEX_DEMO_ACCOUNT_PATH.exists():
+        status["skipped_reason"] = "missing_index_demo_account"
+        return status
+
+    status["attempted"] = True
+    account = json.loads(INDEX_DEMO_ACCOUNT_PATH.read_text(encoding="utf-8"))
+    state = _load_state()
+    seen = set(state.get("index_demo_events") or [])
+    sent = 0
+
+    try:
+        import pandas as pd
+
+        trades = (
+            pd.read_csv(INDEX_DEMO_TRADES_PATH)
+            if INDEX_DEMO_TRADES_PATH.exists()
+            else pd.DataFrame()
+        )
+    except Exception as exc:  # noqa: BLE001
+        status["skipped_reason"] = f"bad_index_demo_trades:{exc}"
+        return status
+
+    current_keys: list[str] = []
+    if not trades.empty:
+        for _, row in trades.iterrows():
+            key_base = str(row.get("trade_key") or f"{row.get('symbol')}|{row.get('signal_time')}")
+            st = str(row.get("status") or "")
+            current_keys.append(f"{key_base}|{st}")
+
+    if not state.get("index_demo_launched"):
+        try:
+            launched = send_telegram_message(format_index_demo_launch(account))
+        except Exception as exc:  # noqa: BLE001
+            status["skipped_reason"] = f"error:{exc}"
+            return status
+        if launched:
+            sent += 1
+            state["index_demo_launched"] = True
+            seen.update(current_keys)
+            state["index_demo_events"] = sorted(seen)
+            _save_state(state)
+        else:
+            status["skipped_reason"] = "telegram_http_failed"
+            return status
+
+    if not trades.empty:
+        trades = trades.sort_values("signal_time")
+        for _, row in trades.iterrows():
+            key_base = str(row.get("trade_key") or f"{row.get('symbol')}|{row.get('signal_time')}")
+            st = str(row.get("status") or "")
+            event_key = f"{key_base}|{st}"
+            if event_key in seen:
+                continue
+            event = "open" if st == "open" else "close"
+            if st not in {"open", "closed"}:
+                seen.add(event_key)
+                continue
+            try:
+                ok = send_telegram_message(format_index_demo_trade(row.to_dict(), account, event=event))
+            except Exception as exc:  # noqa: BLE001
+                status["skipped_reason"] = f"error:{exc}"
+                break
+            if ok:
+                sent += 1
+                seen.add(event_key)
+            else:
+                status["skipped_reason"] = "telegram_http_failed"
+                break
+
+    state["index_demo_events"] = sorted(seen)[-400:]
+    _save_state(state)
+    status["sent"] = sent
+    return status
+
+
 def maybe_notify_demo_daily(
     *,
     account_path: Path = DEMO_ACCOUNT_PATH,
@@ -937,6 +1112,11 @@ def main() -> None:
         help="Send Telegram alerts for new live paper signals",
     )
     p.add_argument(
+        "--notify-index-demo",
+        action="store_true",
+        help="Notify index virtual Demo launch and trade events",
+    )
+    p.add_argument(
         "--project-briefing",
         action="store_true",
         help="Send full project status briefing to the group",
@@ -1016,12 +1196,26 @@ def main() -> None:
         print(st)
         raise SystemExit(0 if st.get("skipped_reason") in {None, "missing_telegram_secrets", "missing_signals"} else 1)
 
+    if args.notify_index_demo:
+        try:
+            from demo_trader import sync_index_demo_account
+
+            sync_index_demo_account(days=700, resolve_paper=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"index demo sync skipped: {exc}")
+        st = maybe_notify_index_demo_events()
+        print(st)
+        raise SystemExit(0 if st.get("skipped_reason") in {None, "missing_telegram_secrets"} else 1)
+
     if args.demo_daily:
         # Sync demo numbers first when possible.
         try:
             from demo_trader import sync_demo_account
 
+            from demo_trader import sync_index_demo_account
+
             sync_demo_account(days=400, resolve_paper=True)
+            sync_index_demo_account(days=700, resolve_paper=False)
         except Exception as exc:  # noqa: BLE001
             print(f"demo sync skipped: {exc}")
         st = maybe_notify_demo_daily(force=bool(args.force))

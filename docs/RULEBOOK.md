@@ -90,7 +90,7 @@ python validate.py
 Paper/Demo برای خروج از معامله همان مدیریت javid را اعمال می‌کنند (breakeven + partial) تا با بک‌تست هم‌تراز باشند — `paper_journal.resolve_signal_outcome`.  
 نمادهای Paper: BTC / ETH / SOL / BNB / LINK.  
 شاخص‌های مقایسه‌ای (Pepperstone): NAS100 نزدک · US500 اس‌اند‌پی · US30 داوجونز.  
-حساب Demo مجازی فعلاً فقط روی نمادهای کریپتو می‌ماند.
+Demo مجازی شاخص‌ها روی NAS100 / US500 / US30 جدا از Demo کریپتو اجرا می‌شود. سفارش واقعی خاموش است.
 
 ```bash
 python demo_trader.py --days 400
