@@ -177,6 +177,14 @@ def _answer_free_text(question: str) -> str:
     ):
         return format_demo_daily_report(account=account, readiness=readiness)
 
+    if any(k in q for k in ("نزدک", "nasdaq", "nas100", "اس اند پی", "اس‌اند‌پی", "us500", "داوجونز", "us30", "شاخص")):
+        try:
+            from notify_telegram import _index_focus_block
+
+            return _index_focus_block()
+        except Exception as exc:  # noqa: BLE001
+            return f"وضعیت شاخص‌ها الان خوانده نشد: {str(exc)[:120]}"
+
     if any(k in q for k in ("نوبیتکس", "nobitex", "قیمت نوبیتکس")):
         try:
             from nobitex_client import format_compare_lines

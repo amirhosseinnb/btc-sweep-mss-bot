@@ -182,6 +182,23 @@
     .term-grid {
       display: grid; grid-template-columns: 1.4fr 1fr; gap: 0;
     }
+    .index-focus {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border-top: 1px solid var(--line);
+    }
+    .index-card {
+      background: rgba(7,9,13,0.62); padding: 18px 16px;
+    }
+    .index-card .label {
+      display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 8px;
+    }
+    .index-card b {
+      display: block; font-family: "IBM Plex Mono", monospace; font-size: 1.35rem;
+      direction: ltr; unicode-bidi: plaintext; font-weight: 600;
+    }
+    .index-card p {
+      margin: 8px 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.6;
+    }
     .term-metrics {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
       background: var(--line);
@@ -613,6 +630,7 @@
         grid-template-columns: 1fr;
       }
       .term-metrics { border-left: 0; border-top: 1px solid var(--line); }
+      .index-focus { grid-template-columns: 1fr; }
       .hero-brand { font-size: clamp(2.8rem, 16vw, 4.5rem); }
       .hero { min-height: 92vh; }
       .refresh-btn { width: 100%; }
@@ -943,9 +961,9 @@
       </div>
       <div class="prose">
         <p>
-          AJV الان در فاز ۱ تحقیقاتی است: سیستم قانون‌محور روی BTCUSDT تایم‌فریم ۴ساعته،
-          با بک‌تست، Walk-Forward و مانیتور فقط‌خواندنی. شاخص‌های نزدک (NAS100)، اس‌اند‌پی (US500)
-          و داوجونز (US30) هم برای مقایسه اضافه شده‌اند. سفارش واقعی هنوز خاموش است.
+          AJV سیستم قانون‌محور روی تایم‌فریم ۴ساعته است. تمرکز پایش زنده روی نزدک (NAS100)،
+          اس‌اند‌پی (US500) و داوجونز (US30) است. بیت‌کوین پایهٔ شواهد و گیت فاز ۲ می‌ماند.
+          سفارش واقعی هنوز خاموش است.
         </p>
         <h4>وضعیت فعلی</h4>
         <ul>
@@ -984,13 +1002,30 @@
       <div class="term-bar">
         <div>
           <h2>وضعیت زنده بازار</h2>
-          <div class="term-meta">بیت‌کوین · چارت ۴ ساعته · همگام‌سازی خودکار هر ۲ ساعت</div>
+          <div class="term-meta">تمرکز پایش: نزدک / اس‌اند‌پی / داو · چارت ۴ ساعته</div>
         </div>
         <button type="button" class="refresh-btn" id="refreshBtn">به‌روزرسانی قیمت الان</button>
       </div>
+      <div class="index-focus" id="indexFocus">
+        <div class="index-card" id="cardNAS100">
+          <div class="label">نزدک · NAS100</div>
+          <b id="idxNAS100">—</b>
+          <p id="stNAS100">در حال بررسی…</p>
+        </div>
+        <div class="index-card" id="cardUS500">
+          <div class="label">اس‌اند‌پی · US500</div>
+          <b id="idxUS500">—</b>
+          <p id="stUS500">در حال بررسی…</p>
+        </div>
+        <div class="index-card" id="cardUS30">
+          <div class="label">داوجونز · US30</div>
+          <b id="idxUS30">—</b>
+          <p id="stUS30">در حال بررسی…</p>
+        </div>
+      </div>
       <div class="term-grid">
         <div class="signal-pane">
-          <div class="label">سیگنال الان</div>
+          <div class="label">پایهٔ شواهد · بیت‌کوین</div>
           <div class="state wait" id="signalState">در حال بررسی</div>
           <div class="detail" id="signalDetail">در حال خواندن آخرین وضعیت از بازار…</div>
           <div class="score-line" id="signalScore">امتیاز: —</div>
@@ -1012,13 +1047,8 @@
         <div class="metric"><span>نوبیتکس · BNBUSDT</span><b id="nxBNBUSDT">—</b></div>
         <div class="metric"><span>نوبیتکس · LINKUSDT</span><b id="nxLINKUSDT">—</b></div>
       </div>
-      <div class="term-metrics" id="indexWatch" style="margin-top:14px">
-        <div class="metric"><span>نزدک · NAS100</span><b id="idxNAS100">—</b></div>
-        <div class="metric"><span>اس‌اند‌پی · US500</span><b id="idxUS500">—</b></div>
-        <div class="metric"><span>داوجونز · US30</span><b id="idxUS30">—</b></div>
-      </div>
       <div class="no-trade-box" id="noTradeBox">
-        <h4>چرا الان No-Trade؟</h4>
+        <h4>چرا بیت‌کوین الان No-Trade؟</h4>
         <p class="muted" id="noTradeLead">در حال بررسی آخرین کندل بسته‌شده…</p>
         <ul id="noTradeReasons"></ul>
         <div class="check-pills" id="noTradeChecks"></div>
@@ -1804,10 +1834,11 @@
       }).join('');
 
       cards.innerHTML = rows.map(function (r) {
-        const featured = r.name === 'BTC' ? ' featured' : '';
+        const featured = (r.name === 'NAS100' || r.name === 'US500' || r.name === 'US30') ? ' featured' : '';
         const caution = r.caution ? ' caution' : '';
         const cls = r.pnl >= 0 ? 'up' : 'down';
-        const note = r.name === 'BTC' ? 'تمرکز اصلی' : (r.caution ? 'هشدار مقایسه‌ای' : 'بررسی مقایسه‌ای');
+        const indexFocus = r.name === 'NAS100' || r.name === 'US500' || r.name === 'US30';
+        const note = indexFocus ? 'تمرکز پایش' : (r.name === 'BTC' ? 'پایه شواهد' : (r.caution ? 'هشدار مقایسه‌ای' : 'بررسی مقایسه‌ای'));
         return '<article class="result-card' + featured + caution + '">' +
           '<div class="result-top"><strong>' + r.name_fa + '</strong><span>' + note +
           ' · ' + r.preset + '</span></div>' +
@@ -2251,10 +2282,23 @@
         document.getElementById('lastClose').textContent = fmtPrice(data.last_close);
         (data.index_watch || []).forEach(function (row) {
           const el = document.getElementById('idx' + row.symbol);
+          const st = document.getElementById('st' + row.symbol);
           if (!el) return;
-          if (row.error) { el.textContent = '—'; return; }
-          const sig = row.active_signal ? (row.active_signal.side === 'long' ? ' · سیگنال خرید' : ' · سیگنال فروش') : '';
-          el.textContent = fmtIndexPrice(row.mark_price) + sig;
+          if (row.error) {
+            el.textContent = '—';
+            if (st) st.textContent = 'داده شاخص الان نیامد';
+            return;
+          }
+          el.textContent = fmtIndexPrice(row.mark_price);
+          if (!st) return;
+          if (row.active_signal) {
+            const sideFa = row.active_signal.side === 'long' ? 'سیگنال خرید' : 'سیگنال فروش';
+            const score = row.active_signal.score != null ? (' · امتیاز ' + row.active_signal.score) : '';
+            st.textContent = sideFa + score;
+          } else {
+            const reason = (row.no_trade_reasons_fa && row.no_trade_reasons_fa[0]) || row.no_trade_status_fa || 'بدون معامله';
+            st.textContent = reason;
+          }
         });
         document.getElementById('systemMode').textContent = data.orders_enabled
           ? 'معامله واقعی'

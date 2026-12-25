@@ -218,6 +218,8 @@ def build_snapshot(
         "readiness": readiness,
         "demo_account": demo_account,
         "testnet": testnet,
+        "focus": "indices",
+        "focus_symbols": list(INDEX_SYMBOLS),
         "index_watch": _index_watch(timeframe=timeframe, days=days, preset=preset),
         "nobitex": _nobitex_compare(mark),
         "nobitex_markets": _nobitex_markets(),
@@ -243,8 +245,36 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
             active = [s for s in signals if s.index == len(ohlcv) - 1]
             no_trade = diagnose_no_trade(ohlcv, cfg)
             sig = None
+            notify_status = None
             if active:
                 sig = _signal_public(active[0], last_bar.isoformat())
+                sig["signal_time"] = last_bar.isoformat()
+                log_path = Path("data/paper_signals.csv")
+                if not already_logged(log_path, last_bar, symbol=symbol):
+                    append_signal_log(
+                        log_path,
+                        signal_to_row(
+                            sig=active[0],
+                            last_bar_time=last_bar,
+                            checked_at=datetime.now(timezone.utc).isoformat(),
+                            symbol=symbol,
+                            timeframe=timeframe,
+                            mark=mark,
+                            preset=preset,
+                        ),
+                    )
+                notify_status = maybe_notify_paper_signal(
+                    symbol=symbol,
+                    side=active[0].side.value,
+                    entry=float(active[0].entry),
+                    stop_loss=float(active[0].stop_loss),
+                    take_profit=float(active[0].take_profit),
+                    score=active[0].score,
+                    score_quality=active[0].score_quality,
+                    signal_time=last_bar.isoformat(),
+                    preset=preset,
+                )
+            last_dual = dual_date(last_bar, with_time=True)
             rows.append(
                 {
                     "symbol": symbol,
@@ -252,9 +282,14 @@ def _index_watch(*, timeframe: str, days: int, preset: str) -> list[dict]:
                     "mark_price": round(float(mark), 2),
                     "last_close": round(float(ohlcv["close"].iloc[-1]), 2),
                     "last_closed_bar": last_bar.isoformat(),
+                    "last_closed_bar_label": last_dual["label"],
                     "active_signal": sig,
                     "no_trade_status": no_trade.get("status"),
                     "no_trade_status_fa": no_trade.get("status_fa"),
+                    "no_trade_reasons_fa": no_trade.get("reasons_fa") or [],
+                    "score": None if not sig else sig.get("score"),
+                    "telegram_notify": notify_status,
+                    "focus": True,
                 }
             )
         except Exception as exc:  # noqa: BLE001

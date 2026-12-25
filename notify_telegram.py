@@ -171,6 +171,46 @@ def _fmt_gate_value(gate_id: str, value) -> str:
     return str(value)
 
 
+def _index_focus_block() -> str:
+    try:
+        from core_strategy import generate_signals
+        from live_diagnostics import diagnose_no_trade
+        from market_symbols import INDEX_SYMBOLS, NAME_FA
+        from paper_trader import fetch_closed_ohlcv, latest_mark_price, strategy_for_preset
+
+        cfg = strategy_for_preset("javid")
+        lines: list[str] = []
+        for symbol in INDEX_SYMBOLS:
+            name = NAME_FA.get(symbol, symbol)
+            try:
+                ohlcv = fetch_closed_ohlcv(symbol, "4h", 400)
+                mark = latest_mark_price(symbol)
+                _, signals = generate_signals(ohlcv, cfg)
+                last_i = len(ohlcv) - 1
+                active = [s for s in signals if s.index == last_i]
+                no_trade = diagnose_no_trade(ohlcv, cfg)
+                if active:
+                    sig = active[0]
+                    side = "خرید" if sig.side.value == "long" else "فروش"
+                    lines.append(
+                        f"{name} · {symbol}:  {mark:,.2f}  ·  سیگنال {side}  ·  امتیاز {int(sig.score)}"
+                    )
+                else:
+                    reason = (no_trade.get("reasons_fa") or ["بدون معامله"])[0]
+                    lines.append(f"{name} · {symbol}:  {mark:,.2f}  ·  {reason}")
+            except Exception as exc:  # noqa: BLE001
+                lines.append(f"{name} · {symbol}:  خوانده نشد ({str(exc)[:80]})")
+        body = "\n".join(lines) if lines else "وضعیت شاخص‌ها موجود نیست"
+    except Exception as exc:  # noqa: BLE001
+        body = f"شاخص‌ها الان خوانده نشد: {str(exc)[:120]}"
+    return (
+        "🎯  تمرکز پایش:  نزدک / اس‌اند‌پی / داو\n"
+        f"{body}\n"
+        "بیت‌کوین پایهٔ شواهد و گیت فاز ۲ می‌ماند.\n"
+        "Demo مجازی فعلاً روی کریپتو است."
+    )
+
+
 def _nobitex_report_block() -> str:
     try:
         from nobitex_client import format_compare_lines
@@ -183,6 +223,17 @@ def _nobitex_report_block() -> str:
         f"{body}\n"
         "سفارش واقعی روی نوبیتکس خاموش است."
     )
+
+
+def _index_signal_line(symbol: str) -> str:
+    try:
+        from market_symbols import is_index_symbol
+
+        if is_index_symbol(symbol):
+            return "🎯  این سیگنال از تمرکز پایش شاخص است.\n"
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
 
 
 def _nobitex_signal_line(symbol: str, entry: float) -> str:
@@ -239,6 +290,7 @@ def format_group_signal(
         "\n"
         f"📘  قوانین:  {preset_fa}\n"
         f"🕒  زمان کندل:  {signal_time}\n"
+        f"{_index_signal_line(symbol)}"
         f"{_nobitex_signal_line(symbol, float(entry))}"
         "\n"
         "────────────────────\n"
@@ -276,10 +328,13 @@ def format_demo_daily_report(
     preset_fa = "قوانین کامل (javid)" if str(preset).lower() == "javid" else str(preset)
     engine = _engine_status_lines()
     return (
-        "📊  AJV  ·  گزارش روزانه Demo مجازی\n"
+        "📊  AJV  ·  گزارش روزانه\n"
         "────────────────────\n"
         "\n"
-        "حساب آزمایشی — بدون پول واقعی\n"
+        f"{_index_focus_block()}\n"
+        "\n"
+        "────────────────────\n"
+        "حساب Demo مجازی — بدون پول واقعی\n"
         "\n"
         f"📘  قوانین فعال:  {preset_fa}\n"
         f"💰  سرمایه شروع:  {float(start):,.0f} USDT\n"
@@ -401,7 +456,8 @@ def format_project_briefing(
         "AJV مخفف Amir · Javid · Vahid است.\n"
         "یک سیستم معاملاتی قانون‌محور روی بازار کریپتو.\n"
         "\n"
-        "🎯  تمرکز اصلی:  BTCUSDT\n"
+        "🎯  تمرکز پایش:  NAS100 / US500 / US30\n"
+        "📎  پایهٔ شواهد:  BTCUSDT\n"
         "⏱  تایم‌فریم:  ۴ ساعته\n"
         "🌍  ساعت مرجع:  America/New_York\n"
         "\n"
@@ -431,7 +487,7 @@ def format_project_briefing(
         "• مسیر پژوهشی جدید:  SFP (Swing Failure Pattern)\n"
         "• بک‌تست چندساله + Walk-Forward\n"
         "• ژورنال Paper چندنماد (BTC / ETH / SOL / BNB / LINK)\n"
-        "• شاخص‌های مقایسه‌ای: NAS100 / US500 / US30\n"
+        "• تمرکز پایش زنده: NAS100 / US500 / US30\n"
         "• حساب Demo مجازی با کارمزد و اسلیپیج\n"
         "• گزارش سایت + هشدار تلگرام\n"
         f"\n🔗  {SITE_URL}"
