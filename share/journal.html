@@ -5,49 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="AJV — سامانه قانون‌محور با تمرکز پایش روی نزدک، اس‌اند‌پی و داوجونز." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>AJV — ژورنال Paper</title>
+  <title>AJV — ژورنال</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
-
-  <header class="page-top">
-    <div class="logo">
-      <div class="mark" aria-hidden="true">AJV</div>
-      <div class="logo-text">
-        <strong>AJV</strong>
-        <span>Amir · Javid · Vahid</span>
+  <a class="skip-link" href="#main">رفتن به محتوا</a>
+  <div class="app-chrome">
+    <header class="page-top">
+      <div class="topbar-left">
+        <a class="logo" href="./index.html">
+          <div class="mark" aria-hidden="true">AJV</div>
+          <div class="logo-text">
+            <strong>AJV</strong>
+            <span>Amir · Javid · Vahid</span>
+          </div>
+        </a>
+        <div class="top-update" aria-label="آخرین آپدیت پروژه">
+          <span class="label">آخرین آپدیت</span>
+          <div id="projectUpdateDate">—</div>
+        </div>
       </div>
-    </div>
-    <div class="top-update" aria-label="آخرین آپدیت پروژه">
-      <span class="label">آخرین آپدیت</span>
-      <div id="projectUpdateDate">—</div>
-    </div>
-    <div class="status-pill" id="statusChip"><i></i> CONNECTING</div>
-  </header>
-  <div class="wrap">
-
+      <div class="status-pill" id="statusChip"><i></i> در حال اتصال</div>
+    </header>
     <nav class="site-nav" aria-label="صفحات AJV">
       <a href="./index.html">خانه</a>
       <a href="./live.html">عملیات زنده</a>
-      <a href="./demo.html">Demo</a>
+      <a href="./demo.html">دمو مجازی</a>
       <a href="./journal.html">ژورنال</a>
       <a href="./markets.html">بازارها</a>
       <a href="./smt.html">SMT</a>
       <a href="./rules.html">قوانین</a>
       <a href="./learn.html">آموزش</a>
     </nav>
+  </div>
 
-
+  <div class="wrap" id="main">
     <div class="page-hero">
-      <h1>ژورنال Paper</h1>
-      <p class="muted">سیگنال‌های ثبت‌شده با نتیجهٔ فرضی حد ضرر و حد سود.</p>
+      <h1>ژورنال</h1>
+      <p>هر ردیف یک سیگنال ثبت‌شده است. نتیجه با حد ضرر و حد سود فرضی حساب شده.</p>
     </div>
     <section class="chapter">
-      <h3 class="sec-title" style="font-size:1.2rem; margin-top:28px">ژورنال Paper</h3>
-      <p class="sec-lead">سیگنال‌های ثبت‌شده با نتیجهٔ فرضی SL/TP — آمار live و seed جدا.</p>
       <div class="split-stats" id="journalSplitStats"></div>
       <div class="journal-kpis" id="journalKpis"></div>
       <div class="journal-filters" id="journalFilters">
@@ -61,7 +61,7 @@
         </select>
         <select id="fltQuality" aria-label="کیفیت">
           <option value="all">همه کیفیت‌ها</option>
-          <option value="a_plus">A+</option>
+          <option value="a_plus">عالی</option>
           <option value="good">خوب</option>
           <option value="review">متوسط</option>
           <option value="weak">ضعیف</option>
@@ -73,7 +73,7 @@
           <thead>
             <tr>
               <th>زمان</th><th>نماد</th><th>سمت</th><th>ورود</th>
-              <th>امتیاز</th><th>نتیجه</th><th>R</th><th>منبع</th>
+              <th>امتیاز</th><th>نتیجه</th><th>بازده R</th><th>منبع</th>
             </tr>
           </thead>
           <tbody id="journalBody">
@@ -82,14 +82,13 @@
         </table>
       </div>
       <h4 style="margin:22px 0 6px; font-size:1rem" id="calTitle">تقویم شمسی سیگنال‌ها</h4>
-      <p class="sec-lead" id="calLead">روزهای دارای سیگنال Paper در ماه جاری.</p>
+      <p class="sec-lead" id="calLead">روزهای دارای سیگنال در ماه جاری.</p>
       <div class="jalali-cal" id="jalaliCal"></div>
-      
     </section>
 
     <footer>
       <div><span class="brand-en">AJV</span> · Amir · Javid · Vahid</div>
-      <div>Read-only · No live orders</div>
+      <div>فقط خواندنی · سفارش واقعی خاموش</div>
     </footer>
   </div>
 

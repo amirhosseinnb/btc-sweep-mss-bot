@@ -12,47 +12,41 @@
   <link rel="stylesheet" href="./site.css" />
 </head>
 <body>
-
-  <header class="page-top">
-    <div class="logo">
-      <div class="mark" aria-hidden="true">AJV</div>
-      <div class="logo-text">
-        <strong>AJV</strong>
-        <span>Amir · Javid · Vahid</span>
+  <a class="skip-link" href="#main">رفتن به محتوا</a>
+  <div class="app-chrome">
+    <header class="page-top">
+      <div class="topbar-left">
+        <a class="logo" href="./index.html">
+          <div class="mark" aria-hidden="true">AJV</div>
+          <div class="logo-text">
+            <strong>AJV</strong>
+            <span>Amir · Javid · Vahid</span>
+          </div>
+        </a>
+        <div class="top-update" aria-label="آخرین آپدیت پروژه">
+          <span class="label">آخرین آپدیت</span>
+          <div id="projectUpdateDate">—</div>
+        </div>
       </div>
-    </div>
-    <div class="top-update" aria-label="آخرین آپدیت پروژه">
-      <span class="label">آخرین آپدیت</span>
-      <div id="projectUpdateDate">—</div>
-    </div>
-    <div class="status-pill" id="statusChip"><i></i> CONNECTING</div>
-  </header>
-  <div class="wrap">
-
+      <div class="status-pill" id="statusChip"><i></i> در حال اتصال</div>
+    </header>
     <nav class="site-nav" aria-label="صفحات AJV">
       <a href="./index.html">خانه</a>
       <a href="./live.html">عملیات زنده</a>
-      <a href="./demo.html">Demo</a>
+      <a href="./demo.html">دمو مجازی</a>
       <a href="./journal.html">ژورنال</a>
       <a href="./markets.html">بازارها</a>
       <a href="./smt.html">SMT</a>
       <a href="./rules.html">قوانین</a>
       <a href="./learn.html">آموزش</a>
     </nav>
+  </div>
 
-
+  <div class="wrap" id="main">
     <div class="page-hero">
       <h1>عملیات زنده</h1>
-      <p class="muted">وضعیت لحظه‌ای شاخص‌ها و پایهٔ شواهد بیت‌کوین. سفارش واقعی خاموش است.</p>
+      <p>اول سه شاخص را ببینید. پایین‌تر پایهٔ شواهد بیت‌کوین و جدول سیگنال‌های اخیر است.</p>
     </div>
-    <section class="chapter" id="ops">
-      <div class="chapter-head">
-        <div>
-          <div class="chapter-badge">SECTION A · OPERATIONS</div>
-          <h2>عملیات زنده پروژه</h2>
-        </div>
-        <p>این بخش فقط وضعیت فعلی بازار و سیستم را نشان می‌دهد. آموزش و جزئیات تحقیق این‌جا نیست.</p>
-      </div>
 
     <section class="terminal" id="live" aria-live="polite">
       <div class="term-bar">
@@ -85,7 +79,7 @@
           <div class="state wait" id="signalState">در حال بررسی</div>
           <div class="detail" id="signalDetail">در حال خواندن آخرین وضعیت از بازار…</div>
           <div class="score-line" id="signalScore">امتیاز: —</div>
-          <div class="preset-chip" id="presetChip">Preset: قوانین کامل</div>
+          <div class="preset-chip" id="presetChip">قوانین کامل</div>
           <div class="preset-chip" id="readinessChip" style="margin-top:10px">آمادگی فاز ۲: در حال سنجش</div>
         </div>
         <div class="term-metrics">
@@ -95,7 +89,7 @@
           <div class="metric"><span>حالت سیستم</span><b id="systemMode">فقط نمایش</b></div>
         </div>
       </div>
-      <div class="term-metrics" id="nobitexWatch" style="margin-top:14px">
+      <div class="term-metrics" id="nobitexWatch">
         <div class="metric"><span>قیمت نوبیتکس · BTCUSDT</span><b id="nobitexPrice">—</b></div>
         <div class="metric"><span>اختلاف با قیمت موتور</span><b id="nobitexDiff">—</b></div>
         <div class="metric"><span>نوبیتکس · ETHUSDT</span><b id="nxETHUSDT">—</b></div>
@@ -104,39 +98,40 @@
         <div class="metric"><span>نوبیتکس · LINKUSDT</span><b id="nxLINKUSDT">—</b></div>
       </div>
       <div class="no-trade-box" id="noTradeBox">
-        <h4>چرا بیت‌کوین الان No-Trade؟</h4>
+        <h4>چرا بیت‌کوین الان بدون معامله است؟</h4>
         <p class="muted" id="noTradeLead">در حال بررسی آخرین کندل بسته‌شده…</p>
         <ul id="noTradeReasons"></ul>
         <div class="check-pills" id="noTradeChecks"></div>
       </div>
       <div class="score-board" id="scoreBoard">
-        <h3>داشبورد امتیاز ۲۴تایی طبق قوانین</h3>
+        <h3>امتیاز ۲۴تایی و سیگنال‌های اخیر</h3>
         <div class="score-bands" id="scoreBands"></div>
         <div id="scoreBreakdownBox">
           <h4 style="margin:14px 0 6px; font-size:0.95rem">تجزیهٔ ۱۲ فاکتور</h4>
           <p class="muted" id="scoreBreakdownLead">در حال بارگذاری…</p>
           <div class="score-factors" id="scoreFactors"></div>
         </div>
-        <table class="recent-signals" id="recentSignalsTable">
-          <thead>
-            <tr>
-              <th>زمان</th>
-              <th>نماد</th>
-              <th>سمت</th>
-              <th>ورود</th>
-              <th>امتیاز</th>
-              <th>کیفیت</th>
-              <th>هدف</th>
-            </tr>
-          </thead>
-          <tbody id="recentSignalsBody">
-            <tr><td colspan="7">در حال بارگذاری سیگنال‌های اخیر…</td></tr>
-          </tbody>
-        </table>
+        <div class="table-shell" style="margin-top:14px">
+          <table class="recent-signals" id="recentSignalsTable">
+            <thead>
+              <tr>
+                <th>زمان</th>
+                <th>نماد</th>
+                <th>سمت</th>
+                <th>ورود</th>
+                <th>امتیاز</th>
+                <th>کیفیت</th>
+                <th>هدف</th>
+              </tr>
+            </thead>
+            <tbody id="recentSignalsBody">
+              <tr><td colspan="7">در حال بارگذاری سیگنال‌های اخیر…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      
-    <div class="refresh-strip">
+      <div class="refresh-strip">
         <div class="refresh-item">
           <span>ساعت آخرین به‌روزرسانی</span>
           <b id="updatedAt">—</b>
@@ -146,23 +141,19 @@
           <b id="nextCountdown">—</b>
         </div>
         <p class="refresh-note">
-          دکمه «به‌روزرسانی قیمت الان» قیمت لحظه‌ای را از منابع عمومی می‌گیرد
-          (اگر بایننس در دسترس نباشد، از CoinGecko / Coinbase / Kraken استفاده می‌شود).
-          قیمت نوبیتکس جدا خوانده می‌شود و کنار قیمت موتور می‌نشیند. سفارش واقعی خاموش است.
-          با هر آپدیت دستی موفق، شمارندهٔ ۴ ساعته از نو شروع می‌شود.
+          دکمهٔ به‌روزرسانی فقط قیمت لحظه‌ای را از منابع عمومی می‌خواند.
+          قیمت نوبیتکس جدا نشان داده می‌شود. سفارش واقعی خاموش است.
         </p>
       </div>
       <div class="term-foot">
-        <span>این بخش فقط قیمت را می‌خواند. خرید و فروش واقعی انجام نمی‌شود.</span>
+        <span>این صفحه فقط قیمت را می‌خواند. خرید و فروش واقعی انجام نمی‌شود.</span>
         <span class="badge" id="ordersBadge">سفارش خاموش</span>
       </div>
     </section>
-    </section>
-
 
     <footer>
       <div><span class="brand-en">AJV</span> · Amir · Javid · Vahid</div>
-      <div>Read-only · No live orders</div>
+      <div>فقط خواندنی · سفارش واقعی خاموش</div>
     </footer>
   </div>
 

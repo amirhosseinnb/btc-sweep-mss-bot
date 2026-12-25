@@ -24,6 +24,7 @@
     let priceState = { value: null, at: 0, source: '—' };
     let perfData = null;
     let activePreset = 'best';
+    let wfMarket = 'NAS100';
     const COUNTDOWN_MS = 4 * 60 * 60 * 1000; // 4 hours
     const COUNTDOWN_KEY = 'ajv_countdown_ends_at';
     let countdownEndsAt = null;
@@ -108,7 +109,46 @@
     }
 
     function dualHtml(g, j) {
-      return '<div class="dual-date"><span class="g">' + g + '</span><span class="j">' + j + '</span></div>';
+      return '<div class="dual-date"><span class="j">' + (j || '—') + '</span><span class="g">' + (g || '—') + '</span></div>';
+    }
+
+    function resultPill(text, kind) {
+      return '<span class="pill ' + (kind || 'neutral') + '">' + text + '</span>';
+    }
+
+    function tpFa(reason) {
+      const raw = String(reason || '');
+      if (!raw || raw === '—') return '—';
+      if (raw.indexOf('liquidity') >= 0) return 'نقدینگی';
+      if (raw.indexOf('fixed_rr') >= 0) return 'نسبت ثابت';
+      return raw;
+    }
+
+    function faUi(text) {
+      let out = String(text == null ? '' : text);
+      const pairs = [
+        ['Liquidity Sweep', 'شکار نقدینگی'],
+        ['Key Zone / PD', 'ناحیه کلیدی'],
+        ['CRT Range', 'رنج CRT'],
+        ['Displacement', 'حرکت پرقدرت'],
+        ['Divergence', 'واگرایی'],
+        ['Reclaim', 'بازگشت به رنج'],
+        ['MSS/BOS', 'تغییر ساختار'],
+        ['FVG / OB', 'گپ / اردر بلاک'],
+        ['جهت HTF', 'جهت تایم بالاتر'],
+        ['HTF', 'تایم بالاتر'],
+        ['Sweep', 'شکار نقدینگی'],
+        ['London/NY', 'لندن / نیویورک'],
+        ['R:R', 'نسبت سود به ضرر'],
+        ['Demo', 'دمو'],
+        ['Testnet', 'تست‌نت'],
+        ['ENABLE_TESTNET_ORDERS', 'سفارش تست‌نت'],
+        ['javid', 'قوانین کامل']
+      ];
+      pairs.forEach(function (pair) {
+        out = out.split(pair[0]).join(pair[1]);
+      });
+      return out;
     }
 
     function setPrice(value, atMs, source) {
@@ -283,13 +323,15 @@
         return '<div class="score-band"><b>' + b.range + '</b> · ' + b.label_fa + '</div>';
       }).join('') +
         '<div class="score-band"><b>حداقل</b> · ' + (board.min_score != null ? board.min_score : '—') +
-        (board.reject_weak ? ' · Weak رد می‌شود' : '') + '</div>';
+        (board.reject_weak ? ' · ضعیف رد می‌شود' : '') + '</div>';
 
       const presetLabel = (data.preset === 'javid' || !data.preset)
         ? 'قوانین کامل'
-        : data.preset;
-      presetEl.textContent = 'Preset: ' + presetLabel +
-        ' · سیگنال‌های اخیر شاخص و پایه: ' + ((data.recent_signals || []).length);
+        : presetLabelFa(data.preset);
+      if (presetEl) {
+        presetEl.textContent = presetLabel +
+          ' · سیگنال‌های اخیر شاخص و پایه: ' + ((data.recent_signals || []).length);
+      }
 
       const recent = data.recent_signals || [];
       if (!recent.length) {
@@ -310,7 +352,7 @@
           '<td class="mono">' + (s.entry != null ? s.entry : '—') + '</td>' +
           '<td class="mono">' + scoreTxt + '</td>' +
           '<td><span class="q-pill ' + q + '">' + qFa + '</span></td>' +
-          '<td class="mono">' + (s.tp_reason || '—') + '</td>' +
+          '<td>' + tpFa(s.tp_reason) + '</td>' +
           '</tr>';
       }).join('');
     }
@@ -329,14 +371,20 @@
 
     function presetLabelFa(preset) {
       if (preset === 'javid') return 'قوانین کامل';
-      if (preset === 'sfp') return 'SFP (Swing Failure)';
-      return 'پایه (best)';
+      if (preset === 'sfp') return 'الگوی SFP';
+      return 'پایه';
     }
 
     function marketsForPreset(preset) {
-      if (preset === 'javid') return perfData.markets_javid || [];
-      if (preset === 'sfp') return perfData.markets_sfp || [];
-      return perfData.markets_best || [];
+      const rows = preset === 'javid'
+        ? (perfData.markets_javid || [])
+        : (preset === 'sfp' ? (perfData.markets_sfp || []) : (perfData.markets_best || []));
+      const order = { NAS100: 0, US500: 1, US30: 2, BTC: 3, ETH: 4, SOL: 5 };
+      return rows.slice().sort(function (a, b) {
+        const ai = order[a.name] == null ? 99 : order[a.name];
+        const bi = order[b.name] == null ? 99 : order[b.name];
+        return ai - bi;
+      });
     }
 
     function renderMarkets(preset) {
@@ -374,7 +422,7 @@
 
       if (!rows.length) {
         kpis.innerHTML = '';
-        cards.innerHTML = '<p class="muted">برای این preset هنوز داده نیست.</p>';
+        cards.innerHTML = '<p class="muted">برای این حالت هنوز داده نیست.</p>';
         table.innerHTML = '<tr><td colspan="8">داده‌ای نیست</td></tr>';
         return;
       }
@@ -394,7 +442,7 @@
         const note = indexFocus ? 'تمرکز پایش' : (r.name === 'BTC' ? 'پایه شواهد' : (r.caution ? 'هشدار مقایسه‌ای' : 'بررسی مقایسه‌ای'));
         return '<article class="result-card' + featured + caution + '">' +
           '<div class="result-top"><strong>' + r.name_fa + '</strong><span>' + note +
-          ' · ' + r.preset + '</span></div>' +
+          ' · ' + presetLabelFa(preset) + '</span></div>' +
           '<div class="result-pnl ' + cls + '">' + (r.pnl >= 0 ? '+' : '') +
           fmtNum(r.pnl, 0) + ' USDT</div>' +
           '<div class="result-grid">' +
@@ -411,7 +459,8 @@
 
       table.innerHTML = rows.map(function (r) {
         const cls = r.pnl >= 0 ? 'up' : 'down';
-        return '<tr' + (r.name === 'BTC' ? ' class="featured"' : '') + '>' +
+        const focus = r.name === 'NAS100' || r.name === 'US500' || r.name === 'US30';
+        return '<tr' + (focus ? ' class="featured"' : '') + '>' +
           '<td><strong>' + r.name_fa + '</strong> <span class="muted">(' + r.name + ')</span></td>' +
           '<td>' + dualHtml(r.start.gregorian + ' → ' + r.end.gregorian, r.start.jalali + ' → ' + r.end.jalali) + '</td>' +
           '<td class="mono ' + cls + '">' + (r.pnl >= 0 ? '+' : '') + fmtNum(r.pnl, 2) + '</td>' +
@@ -442,6 +491,7 @@
           const wf = pack[name];
           if (!wf) return;
           bits.push(names[name] + ' ' + wf.positive_folds + '/' + wf.total_folds);
+          if (wfMarket !== 'all' && wfMarket !== name) return;
           (wf.folds || []).forEach(function (f) {
             rows.push({ name: name, fold: f });
           });
@@ -457,23 +507,25 @@
           (wf.folds || []).forEach(function (f) { rows.push({ name: 'BTC', fold: f }); });
         }
       }
+      document.querySelectorAll('#wfFilters button').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-market') === wfMarket);
+      });
       if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
+        body.innerHTML = '<tr><td colspan="6">داده‌ای نیست</td></tr>';
         return;
       }
       const label = presetLabelFa(preset);
       lead.textContent = 'تکه‌های حدود ۹۰ روزه · تکه مثبت: ' + bits.join(' · ') +
-        ' · preset ' + label + '. بیت‌کوین پایهٔ شواهد است.';
+        ' · ' + label + '. برای دیدن یک بازار، دکمهٔ همان نماد را بزنید.';
       body.innerHTML = rows.map(function (item) {
         const f = item.fold;
         const cls = f.pnl >= 0 ? 'up' : 'down';
         return '<tr>' +
           '<td>' + (names[item.name] || item.name) + '</td>' +
-          '<td class="mono">' + f.start.gregorian + ' → ' + f.end.gregorian + '</td>' +
-          '<td><span class="dual-date"><span class="j">' + f.start.jalali + ' → ' + f.end.jalali + '</span></span></td>' +
-          '<td>' + f.trades + '</td>' +
-          '<td>' + fmtPct(f.win_rate) + '</td>' +
-          '<td class="' + cls + '">' + (f.pnl >= 0 ? '+' : '') + fmtNum(f.pnl, 2) + '</td>' +
+          '<td>' + dualHtml(f.start.gregorian + ' → ' + f.end.gregorian, f.start.jalali + ' → ' + f.end.jalali) + '</td>' +
+          '<td class="mono">' + f.trades + '</td>' +
+          '<td class="mono">' + fmtPct(f.win_rate) + '</td>' +
+          '<td class="mono ' + cls + '">' + (f.pnl >= 0 ? '+' : '') + fmtNum(f.pnl, 2) + '</td>' +
           '<td class="mono">' + (f.profit_factor == null ? '∞' : fmtNum(f.profit_factor, 2)) + '</td>' +
           '</tr>';
       }).join('');
@@ -511,7 +563,7 @@
         if (chip) chip.textContent = 'آمادگی فاز ۲: نامشخص';
         return;
       }
-      if (lead) lead.textContent = ready.verdict_fa || '';
+      if (lead) lead.textContent = faUi(ready.verdict_fa || '');
       const pct = ready.progress_pct != null
         ? ready.progress_pct
         : Math.round((ready.progress_overall || 0) * 100);
@@ -539,11 +591,11 @@
       const list = document.getElementById('noTradeReasons');
       const pills = document.getElementById('noTradeChecks');
       if (!nt) {
-        if (lead) lead.textContent = 'دادهٔ تشخیص No-Trade نیست.';
+        if (lead) lead.textContent = 'دادهٔ تشخیص بدون‌معامله نیست.';
         return;
       }
       if (nt.status === 'signal') {
-        if (lead) lead.textContent = 'الان سیگنال فعال است — No-Trade نیست.';
+        if (lead) lead.textContent = 'الان سیگنال فعال است.';
         if (list) list.innerHTML = '';
         if (pills) pills.innerHTML = '';
         return;
@@ -554,13 +606,13 @@
       }
       if (list) {
         list.innerHTML = (nt.reasons_fa || []).map(function (r) {
-          return '<li>' + r + '</li>';
+          return '<li>' + faUi(r) + '</li>';
         }).join('');
       }
       if (pills) {
         pills.innerHTML = (nt.checks || []).map(function (c) {
           return '<span class="check-pill ' + (c.ok ? 'ok' : 'bad') + '">' +
-            (c.ok ? '✓ ' : '✗ ') + c.label_fa + '</span>';
+            (c.ok ? '✓ ' : '✗ ') + faUi(c.label_fa) + '</span>';
         }).join('');
       }
     }
@@ -584,7 +636,7 @@
       }
       box.innerHTML = sb.parts.map(function (p) {
         const pct = Math.round((p.pct || 0) * 100);
-        return '<div class="score-factor"><div class="top"><span>' + p.label_fa +
+        return '<div class="score-factor"><div class="top"><span>' + faUi(p.label_fa) +
           '</span><b class="mono">' + p.score + '/' + p.max + '</b></div>' +
           '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
       }).join('');
@@ -641,10 +693,10 @@
       const seed = s.seed || {};
       if (split) {
         split.innerHTML =
-          '<div class="box"><h4>زنده (live)</h4><div class="muted">ردیف ' + (live.n_rows || 0) +
+          '<div class="box"><h4>زنده</h4><div class="muted">ردیف ' + (live.n_rows || 0) +
           ' · بسته ' + (live.n_closed || 0) + ' · برد ' + fmtPct(live.win_rate || 0) +
           '</div></div>' +
-          '<div class="box"><h4>بک‌فیل (seed)</h4><div class="muted">ردیف ' + (seed.n_rows || 0) +
+          '<div class="box"><h4>بک‌فیل</h4><div class="muted">ردیف ' + (seed.n_rows || 0) +
           ' · بسته ' + (seed.n_closed || 0) + ' · برد ' + fmtPct(seed.win_rate || 0) +
           '</div></div>';
       }
@@ -653,7 +705,7 @@
           '<div class="kpi"><span>کل ردیف</span><b>' + (s.n_rows || 0) + '</b></div>' +
           '<div class="kpi"><span>بسته‌شده</span><b>' + (s.n_closed || 0) + '</b></div>' +
           '<div class="kpi"><span>برد کل</span><b>' + fmtPct(s.win_rate || 0) + '</b></div>' +
-          '<div class="kpi"><span>میانگین R</span><b class="mono">' +
+          '<div class="kpi"><span>میانگین بازده</span><b class="mono">' +
           fmtNum(s.avg_pnl_r || 0, 2) + '</b></div>';
       }
       if (symSel) {
@@ -686,7 +738,7 @@
             '<td>' + (r.side_fa || r.side || '—') + '</td>' +
             '<td class="mono">' + (r.entry != null ? r.entry : '—') + '</td>' +
             '<td class="mono">' + (r.score != null ? (r.score + '/24') : '—') + '</td>' +
-            '<td class="' + cls + '">' + (r.result_fa || '—') + '</td>' +
+            '<td>' + resultPill(r.result_fa || '—', r.win === true ? 'win' : (r.win === false ? 'loss' : 'neutral')) + '</td>' +
             '<td class="mono ' + cls + '">' + rTxt + '</td>' +
             '<td>' + (r.source_fa || r.source || '—') + '</td>' +
             '</tr>';
@@ -729,8 +781,8 @@
       const series = pack.BTC || [];
       if (lead) {
         lead.textContent = series.length
-          ? ('منحنی سرمایه بیت‌کوین · preset ' + presetLabelFa(preset))
-          : 'برای این preset هنوز منحنی سرمایه نیست.';
+          ? ('منحنی سرمایه بیت‌کوین · ' + presetLabelFa(preset))
+          : 'برای این حالت هنوز منحنی سرمایه نیست.';
       }
       if (!series.length) {
         svg.innerHTML = '';
@@ -767,19 +819,19 @@
       const kpis = document.getElementById('testnetKpis');
       if (!lead || !kpis) return;
       if (!tn) {
-        lead.textContent = 'وضعیت Testnet هنوز نیست.';
+        lead.textContent = 'وضعیت تست‌نت هنوز نیست.';
         kpis.innerHTML = '';
         return;
       }
-      lead.textContent = tn.note_fa || 'Futures Testnet';
+      lead.textContent = faUi(tn.note_fa || 'تست‌نت فیوچرز');
       if (warn) {
         warn.textContent = tn.orders_enabled
-          ? 'سفارش Testnet مسلح است — هنوز mainnet نیست.'
-          : 'برای سفارش: کلید Testnet + ENABLE_TESTNET_ORDERS=1';
+          ? 'سفارش تست‌نت مسلح است — هنوز شبکه اصلی نیست.'
+          : 'سفارش تست‌نت خاموش است.';
       }
       const bal = tn.usdt_balance != null ? fmtNum(tn.usdt_balance, 2) : '—';
       kpis.innerHTML =
-        '<div class="kpi"><span>شبکه</span><b>Testnet</b></div>' +
+        '<div class="kpi"><span>شبکه</span><b>تست‌نت</b></div>' +
         '<div class="kpi"><span>کلید</span><b>' + (tn.credentials_present ? 'هست' : 'نیست') + '</b></div>' +
         '<div class="kpi"><span>سفارش</span><b>' + (tn.orders_enabled ? 'مسلح' : 'خاموش') + '</b></div>' +
         '<div class="kpi"><span>موجودی USDT</span><b class="mono">' + bal + '</b></div>';
@@ -795,7 +847,7 @@
         body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
         return;
       }
-      lead.textContent = demo.note_fa || 'حساب Demo مجازی روی NAS100 / US500 / US30.';
+      lead.textContent = faUi(demo.note_fa || 'حساب دمو مجازی روی نزدک، اس‌اند‌پی و داوجونز.');
       const pnlCls = (demo.total_pnl || 0) >= 0 ? 'up' : 'down';
       kpis.innerHTML =
         '<div class="kpi"><span>سرمایه مجازی</span><b class="mono">' + fmtNum(demo.equity, 0) + '</b></div>' +
@@ -825,7 +877,7 @@
           '<td class="mono">' + (t.entry_fill != null ? fmtNum(t.entry_fill, 2) : '—') + '</td>' +
           '<td class="mono">' + (t.exit_fill != null ? fmtNum(t.exit_fill, 2) : '—') + '</td>' +
           '<td class="mono ' + pnlC + '">' + pnlTxt + '</td>' +
-          '<td>' + res + '</td>' +
+          '<td>' + resultPill(res, t.win ? 'win' : (t.win === false ? 'loss' : 'neutral')) + '</td>' +
           '</tr>';
       }).join('');
     }
@@ -841,12 +893,12 @@
         body.innerHTML = '<tr><td colspan="7">داده‌ای نیست</td></tr>';
         return;
       }
-      lead.textContent = demo.note_fa || 'حساب Demo مجازی روی سیگنال‌های javid.';
+      lead.textContent = faUi(demo.note_fa || 'حساب دمو مجازی روی سیگنال‌های قوانین کامل.');
       if (warn) {
         const ready = readiness && readiness.phase2_ready;
         warn.textContent = ready
-          ? (demo.phase2_ready_note_fa || 'گیت آمادگی سبز است؛ هنوز Testnet وصل نشده.')
-          : (demo.warning_fa || 'آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی/Testnet خاموش است.');
+          ? faUi(demo.phase2_ready_note_fa || 'گیت آمادگی سبز است؛ هنوز تست‌نت وصل نشده.')
+          : faUi(demo.warning_fa || 'آمادگی فاز ۲ هنوز تأیید نشده — سفارش صرافی خاموش است.');
       }
       const pnlCls = (demo.total_pnl || 0) >= 0 ? 'up' : 'down';
       kpis.innerHTML =
@@ -878,7 +930,7 @@
           '<td class="mono">' + (t.entry_fill != null ? fmtNum(t.entry_fill, 2) : '—') + '</td>' +
           '<td class="mono">' + (t.exit_fill != null ? fmtNum(t.exit_fill, 2) : '—') + '</td>' +
           '<td class="mono ' + pnlC + '">' + pnlTxt + '</td>' +
-          '<td>' + res + '</td>' +
+          '<td>' + resultPill(res, t.win ? 'win' : (t.win === false ? 'loss' : 'neutral')) + '</td>' +
           '</tr>';
       }).join('');
     }
@@ -910,13 +962,16 @@
         (data.index_watch || []).forEach(function (row) {
           const el = document.getElementById('idx' + row.symbol);
           const st = document.getElementById('st' + row.symbol);
+          const card = document.getElementById('card' + row.symbol);
           if (!el) return;
           if (row.error) {
             el.textContent = '—';
             if (st) st.textContent = 'داده شاخص الان نیامد';
+            if (card) card.classList.remove('hot');
             return;
           }
           el.textContent = fmtIndexPrice(row.mark_price);
+          if (card) card.classList.toggle('hot', !!row.active_signal);
           if (!st) return;
           if (row.active_signal) {
             const sideFa = row.active_signal.side === 'long' ? 'سیگنال خرید' : 'سیگنال فروش';
@@ -924,14 +979,14 @@
             st.textContent = sideFa + score;
           } else {
             const reason = (row.no_trade_reasons_fa && row.no_trade_reasons_fa[0]) || row.no_trade_status_fa || 'بدون معامله';
-            st.textContent = reason;
+            st.textContent = faUi(reason);
           }
         });
         const modeEl = document.getElementById('systemMode');
         if (modeEl) {
           modeEl.textContent = data.orders_enabled
             ? 'معامله واقعی'
-            : (data.demo_account ? 'Demo مجازی' : 'فقط نمایش');
+            : (data.demo_account ? 'دمو مجازی' : 'فقط نمایش');
         }
         const ordersEl = document.getElementById('ordersBadge');
         if (ordersEl) ordersEl.textContent = data.orders_enabled ? 'سفارش روشن' : 'سفارش خاموش';
@@ -949,6 +1004,13 @@
         renderIndexDemoAccount(indexDemo);
         renderDemoAccount(data.demo_account || null, data.readiness || null);
         renderTestnet(data.testnet || null);
+        const homeFacts = document.getElementById('homeFacts');
+        if (homeFacts) {
+          homeFacts.innerHTML =
+            '<div class="fact"><span>وضعیت سفارش</span><b>' + (data.orders_enabled ? 'روشن' : 'خاموش') + '</b></div>' +
+            '<div class="fact"><span>حالت سامانه</span><b>' + (data.orders_enabled ? 'معامله واقعی' : 'دمو مجازی') + '</b></div>' +
+            '<div class="fact"><span>تمرکز پایش</span><b>نزدک · اس‌اند‌پی · داو</b></div>';
+        }
         renderNoTrade(data.no_trade || null);
         if (state && detail && scoreEl && data.active_signal) {
           const s = data.active_signal;
@@ -965,7 +1027,7 @@
           state.textContent = 'الان سیگنال فعالی نیست';
           const reasons = (data.no_trade && data.no_trade.reasons_fa) || [];
           detail.textContent = reasons.length
-            ? ('No-Trade: ' + reasons[0])
+            ? ('بدون معامله: ' + faUi(reasons[0]))
             : 'سیستم آنلاین است و منتظر شرایط بعدی می‌ماند';
           scoreEl.textContent = 'امتیاز: — (بدون سیگنال فعال)';
         }
@@ -1028,6 +1090,12 @@
         renderMarkets(btn.getAttribute('data-preset'));
       });
     });
+    document.querySelectorAll('#wfFilters button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        wfMarket = btn.getAttribute('data-market') || 'NAS100';
+        renderWalkForward(activePreset);
+      });
+    });
     wireJournalFilters();
     countdownEndsAt = readStoredCountdown();
     loadLive();
@@ -1046,17 +1114,17 @@
         if (!res.ok) throw new Error('missing');
         const data = await res.json();
         const overall = data.overall || {};
-        lead.textContent = data.definition_fa || '';
+        lead.textContent = faUi(data.definition_fa || '');
         const kpis = document.getElementById('smtKpis');
         if (kpis) {
           kpis.innerHTML =
             '<div class="kpi"><span>تعداد SMT</span><b class="mono">' + (overall.n || 0) + '</b></div>' +
             '<div class="kpi"><span>برخورد جهت ۶ کندل</span><b>' + (overall.hit_rate_6 == null ? '—' : fmtPct(overall.hit_rate_6)) + '</b></div>' +
             '<div class="kpi"><span>برخورد جهت ۱۲ کندل</span><b>' + (overall.hit_rate_12 == null ? '—' : fmtPct(overall.hit_rate_12)) + '</b></div>' +
-            '<div class="kpi"><span>بازه</span><b>' + ((data.sample_start && data.sample_start.jalali) || '—') + '</b></div>';
+            '<div class="kpi"><span>شروع نمونه</span><b>' + ((data.sample_start && data.sample_start.jalali) || '—') + '</b></div>';
         }
         const verdict = document.getElementById('smtVerdict');
-        if (verdict) verdict.textContent = (data.verdict_fa || '') + ' — ' + (data.note_fa || '');
+        if (verdict) verdict.textContent = faUi((data.verdict_fa || '') + ' — ' + (data.note_fa || ''));
         const pairs = document.getElementById('smtPairs');
         if (pairs) {
           pairs.innerHTML = (data.pairs || []).map(function (p) {
@@ -1077,8 +1145,11 @@
           body.innerHTML = rows.slice(0, 12).map(function (r) {
             const side = r.side === 'bullish' ? 'صعودی' : 'نزولی';
             const hit = r.hit_6 == null ? '—' : (r.hit_6 ? 'هم‌جهت' : 'خلاف جهت');
-            return '<tr><td>' + (r.time_label || r.time || '—') + '</td><td>' + r.pair + '</td><td>' +
-              side + '</td><td>' + r.leader + '</td><td>' + r.laggard + '</td><td>' + hit + '</td></tr>';
+            const hitKind = r.hit_6 == null ? 'neutral' : (r.hit_6 ? 'win' : 'loss');
+            const parts = String(r.time_label || '').split(' · ');
+            const when = parts.length === 2 ? dualHtml(parts[0], parts[1]) : (r.time_label || r.time || '—');
+            return '<tr><td>' + when + '</td><td>' + r.pair + '</td><td>' +
+              side + '</td><td>' + r.leader + '</td><td>' + r.laggard + '</td><td>' + resultPill(hit, hitKind) + '</td></tr>';
           }).join('') || '<tr><td colspan="6">رویدادی نیست</td></tr>';
         }
       } catch (e) {
