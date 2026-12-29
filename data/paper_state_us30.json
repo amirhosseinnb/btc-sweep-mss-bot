@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-29T03:01:33.740707+00:00",
+  "checked_at_utc": "2026-12-29T12:40:07.620968+00:00",
   "symbol": "US30",
   "timeframe": "4h",
   "preset": "javid",
-  "last_closed_bar": "2026-12-28 19:00:00-05:00",
+  "last_closed_bar": "2026-12-29 07:00:00-05:00",
   "last_close": 50811.0,
   "mark_price": 50811.0,
   "n_bars": 1682,
