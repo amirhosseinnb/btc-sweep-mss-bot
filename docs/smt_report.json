@@ -1,8 +1,8 @@
 {
   "generated_at": {
-    "gregorian": "2026-12-30 19:39",
-    "jalali": "1405/10/09 19:39",
-    "label": "2026-12-30 19:39 · 1405/10/09 19:39"
+    "gregorian": "2026-12-31 01:07",
+    "jalali": "1405/10/10 01:07",
+    "label": "2026-12-31 01:07 · 1405/10/10 01:07"
   },
   "timeframe": "4h",
   "symbols": [
@@ -18,29 +18,29 @@
     12
   ],
   "overall": {
-    "n": 544,
-    "n_6": 540,
-    "hit_rate_6": 0.5111,
-    "avg_ret_6": -0.000414,
-    "baseline_hit_6": 0.545,
+    "n": 546,
+    "n_6": 544,
+    "hit_rate_6": 0.511,
+    "avg_ret_6": -0.000486,
+    "baseline_hit_6": 0.5443,
     "n_12": 540,
     "hit_rate_12": 0.4759,
     "avg_ret_12": 0.000204,
-    "baseline_hit_12": 0.5585
+    "baseline_hit_12": 0.5578
   },
   "pairs": [
     {
       "pair": "NAS100/US500",
       "summary": {
         "n": 120,
-        "n_6": 119,
-        "hit_rate_6": 0.4538,
-        "avg_ret_6": 0.000122,
-        "baseline_hit_6": 0.545,
+        "n_6": 120,
+        "hit_rate_6": 0.45,
+        "avg_ret_6": 4e-05,
+        "baseline_hit_6": 0.5443,
         "n_12": 119,
         "hit_rate_12": 0.4706,
         "avg_ret_12": -5.9e-05,
-        "baseline_hit_12": 0.5585
+        "baseline_hit_12": 0.5578
       },
       "recent": [
         {
@@ -133,8 +133,8 @@
           "side": "bullish",
           "leader": "US500",
           "laggard": "NAS100",
-          "ret_6": null,
-          "hit_6": null,
+          "ret_6": -0.009757,
+          "hit_6": false,
           "ret_12": null,
           "hit_12": null,
           "time_label": "2026-12-29 19:00 · 1405/10/08 19:00"
@@ -144,29 +144,17 @@
     {
       "pair": "NAS100/US30",
       "summary": {
-        "n": 235,
-        "n_6": 234,
-        "hit_rate_6": 0.5171,
-        "avg_ret_6": -0.000556,
-        "baseline_hit_6": 0.545,
+        "n": 236,
+        "n_6": 235,
+        "hit_rate_6": 0.5191,
+        "avg_ret_6": -0.000599,
+        "baseline_hit_6": 0.5443,
         "n_12": 234,
         "hit_rate_12": 0.4786,
         "avg_ret_12": 0.00027,
-        "baseline_hit_12": 0.5585
+        "baseline_hit_12": 0.5578
       },
       "recent": [
-        {
-          "time": "2026-12-02T15:00:00-05:00",
-          "pair": "NAS100/US30",
-          "side": "bearish",
-          "leader": "US30",
-          "laggard": "NAS100",
-          "ret_6": 0.001449,
-          "hit_6": false,
-          "ret_12": -0.00515,
-          "hit_12": true,
-          "time_label": "2026-12-02 15:00 · 1405/09/11 15:00"
-        },
         {
           "time": "2026-12-03T23:00:00-05:00",
           "pair": "NAS100/US30",
@@ -245,40 +233,40 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "NAS100",
+          "ret_6": -0.010663,
+          "hit_6": true,
+          "ret_12": null,
+          "hit_12": null,
+          "time_label": "2026-12-29 15:00 · 1405/10/08 15:00"
+        },
+        {
+          "time": "2026-12-30T15:00:00-05:00",
+          "pair": "NAS100/US30",
+          "side": "bearish",
+          "leader": "US30",
+          "laggard": "NAS100",
           "ret_6": null,
           "hit_6": null,
           "ret_12": null,
           "hit_12": null,
-          "time_label": "2026-12-29 15:00 · 1405/10/08 15:00"
+          "time_label": "2026-12-30 15:00 · 1405/10/09 15:00"
         }
       ]
     },
     {
       "pair": "US500/US30",
       "summary": {
-        "n": 189,
-        "n_6": 187,
-        "hit_rate_6": 0.5401,
-        "avg_ret_6": -0.000576,
-        "baseline_hit_6": 0.5414,
+        "n": 190,
+        "n_6": 189,
+        "hit_rate_6": 0.5397,
+        "avg_ret_6": -0.000678,
+        "baseline_hit_6": 0.5407,
         "n_12": 187,
         "hit_rate_12": 0.4759,
         "avg_ret_12": 0.00029,
-        "baseline_hit_12": 0.5577
+        "baseline_hit_12": 0.5574
       },
       "recent": [
-        {
-          "time": "2026-12-04T15:00:00-05:00",
-          "pair": "US500/US30",
-          "side": "bearish",
-          "leader": "US30",
-          "laggard": "US500",
-          "ret_6": -0.00803,
-          "hit_6": true,
-          "ret_12": -0.000413,
-          "hit_12": true,
-          "time_label": "2026-12-04 15:00 · 1405/09/13 15:00"
-        },
         {
           "time": "2026-12-08T19:00:00-05:00",
           "pair": "US500/US30",
@@ -345,8 +333,8 @@
           "side": "bearish",
           "leader": "US30",
           "laggard": "US500",
-          "ret_6": null,
-          "hit_6": null,
+          "ret_6": -0.010663,
+          "hit_6": true,
           "ret_12": null,
           "hit_12": null,
           "time_label": "2026-12-29 15:00 · 1405/10/08 15:00"
@@ -357,24 +345,36 @@
           "side": "bullish",
           "leader": "US500",
           "laggard": "US30",
+          "ret_6": -0.009757,
+          "hit_6": false,
+          "ret_12": null,
+          "hit_12": null,
+          "time_label": "2026-12-29 19:00 · 1405/10/08 19:00"
+        },
+        {
+          "time": "2026-12-30T15:00:00-05:00",
+          "pair": "US500/US30",
+          "side": "bearish",
+          "leader": "US30",
+          "laggard": "US500",
           "ret_6": null,
           "hit_6": null,
           "ret_12": null,
           "hit_12": null,
-          "time_label": "2026-12-29 19:00 · 1405/10/08 19:00"
+          "time_label": "2026-12-30 15:00 · 1405/10/09 15:00"
         }
       ]
     }
   ],
   "verdict_fa": "فعلاً برتری پایداری نسبت به جهت تصادفی دیده نشد؛ فیلتر ورود نمی‌شود",
   "sample_start": {
-    "gregorian": "2025-01-29 11:00",
-    "jalali": "1403/11/10 11:00",
-    "label": "2025-01-29 11:00 · 1403/11/10 11:00"
+    "gregorian": "2025-01-29 19:00",
+    "jalali": "1403/11/10 19:00",
+    "label": "2025-01-29 19:00 · 1403/11/10 19:00"
   },
   "sample_end": {
-    "gregorian": "2026-12-30 11:00",
-    "jalali": "1405/10/09 11:00",
-    "label": "2026-12-30 11:00 · 1405/10/09 11:00"
+    "gregorian": "2026-12-30 19:00",
+    "jalali": "1405/10/09 19:00",
+    "label": "2026-12-30 19:00 · 1405/10/09 19:00"
   }
 }
