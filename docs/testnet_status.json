@@ -5,9 +5,9 @@
   "orders_enabled": false,
   "note_fa": "کلید Testnet یا فلگ ENABLE_TESTNET_ORDERS هنوز فعال نیست",
   "updated_at": {
-    "gregorian": "2026-12-31 23:41",
-    "jalali": "1405/10/10 23:41",
-    "label": "2026-12-31 23:41 · 1405/10/10 23:41"
+    "gregorian": "2027-01-01 07:02",
+    "jalali": "1405/10/11 07:02",
+    "label": "2027-01-01 07:02 · 1405/10/11 07:02"
   },
   "preset": "javid",
   "risk_per_trade": 0.01,
